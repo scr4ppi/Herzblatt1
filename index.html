@@ -424,103 +424,41 @@
         }
 
         /* ==========================================================================
-           3B. DYNAMISCH MORPHENDE ÜBERSCHRIFTEN BEIM SCROLLEN (KEIN RAND-BALKEN)
-           Zwei überlagerte Text-Ebenen verschmelzen 1:1 mit dem Scroll-Fortschritt
+           3B. WANDERNDE ÜBERSCHRIFT (FLIEGT IM BOGEN ÜBER DEN RECHTEN RAND ZUR NÄCHSTEN)
+           Keine doppelte Überschrift – die echte Überschrift reist selbst weiter
            ========================================================================== */
-        .morph-stage {
+        .wander-titel {
             position: fixed;
-            top: 94px;
-            left: 50%;
-            transform: translate3d(-50%, -12px, 0);
-            z-index: 860;
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 8px 26px 10px;
-            border-radius: 999px;
-            background-color: rgba(255, 253, 249, 0.90);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(212, 170, 112, 0.45);
-            box-shadow: 0 10px 26px rgba(11, 37, 69, 0.08);
-            opacity: 0;
+            top: 0;
+            left: 0;
+            z-index: 840;
             pointer-events: none;
-            transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-            max-width: calc(100vw - 32px);
-            overflow: hidden;
-        }
-
-        .morph-stage.sichtbar {
-            opacity: 1;
-            transform: translate3d(-50%, 0, 0);
-        }
-
-        .morph-eyebrow-stack {
-            position: relative;
             display: grid;
             place-items: center;
-            height: 1.05rem;
-            margin-bottom: 1px;
+            visibility: hidden;
+            opacity: 0;
+            padding: 8px 20px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            transform-origin: center center;
+            will-change: transform, opacity;
         }
 
-        .morph-eyebrow-layer {
-            grid-area: 1 / 1;
-            font-size: 0.66rem;
-            font-weight: 700;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--gold-dunkel);
-            white-space: nowrap;
-            will-change: transform, opacity, filter;
-        }
-
-        .morph-titel-stack {
-            position: relative;
-            display: grid;
-            place-items: center;
-            min-height: 1.6rem;
-        }
-
-        .morph-titel-layer {
+        .wander-ebene {
             grid-area: 1 / 1;
             font-family: var(--font-serif);
-            font-size: clamp(0.95rem, 1.5vw, 1.18rem);
+            font-size: clamp(2rem, 4vw, 2.85rem);
             font-weight: 600;
+            line-height: 1.25;
             color: var(--blau);
-            white-space: nowrap;
+            text-align: center;
             will-change: transform, opacity, filter, letter-spacing;
         }
 
-        .morph-progress-line {
-            position: absolute;
-            left: 16px;
-            right: 16px;
-            bottom: 0;
-            height: 2px;
-            border-radius: 999px;
-            background-color: rgba(11, 37, 69, 0.08);
-            overflow: hidden;
-        }
-
-        .morph-progress-fill {
-            display: block;
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--gold), var(--blau));
-            border-radius: 999px;
-        }
-
-        /* Scroll-gekoppeltes Ein- & Aus-Morphen der Sektions-Überschriften */
-        .sektion-eyebrow,
-        .sektion-titel {
-            will-change: transform, opacity, filter;
-        }
-
         @media (prefers-reduced-motion: reduce) {
-            .sektion-titel,
-            .sektion-eyebrow,
-            .morph-titel-layer,
-            .morph-eyebrow-layer,
+            .wander-titel {
+                display: none !important;
+            }
             .brand-logo,
             .brand-logo-img {
                 animation: none !important;
@@ -2381,18 +2319,6 @@
             .site-header.gescrollt .brand-logo-img {
                 height: 76px;
             }
-
-            .morph-stage {
-                padding: 6px 18px 8px;
-            }
-
-            .morph-eyebrow-layer {
-                font-size: 0.6rem;
-            }
-
-            .morph-titel-layer {
-                font-size: 0.9rem;
-            }
         }
 
         @media (max-width: 980px) {
@@ -2534,19 +2460,10 @@
         </div>
     </header>
 
-    <!-- Dynamisch beim Scrollen ineinander morphendes Überschriften-Band -->
-    <div class="morph-stage" id="kapitelMorph" aria-live="polite" aria-atomic="true">
-        <div class="morph-eyebrow-stack">
-            <span class="morph-eyebrow-layer" id="morphEyebrowAlt">Über uns</span>
-            <span class="morph-eyebrow-layer" id="morphEyebrowNeu" aria-hidden="true"></span>
-        </div>
-        <div class="morph-titel-stack">
-            <span class="morph-titel-layer" id="morphTitelAlt">Ganz ohne Schnickschnack</span>
-            <span class="morph-titel-layer" id="morphTitelNeu" aria-hidden="true"></span>
-        </div>
-        <div class="morph-progress-line" aria-hidden="true">
-            <span class="morph-progress-fill" id="kapitelMorphProgress"></span>
-        </div>
+    <!-- Einzelne wandernde Überschrift: schwingt beim Scrollen rechts im Bogen zur nächsten -->
+    <div class="wander-titel" id="wanderTitel" aria-hidden="true">
+        <span class="wander-ebene" id="wanderAlt"></span>
+        <span class="wander-ebene" id="wanderNeu"></span>
     </div>
 
     <main>
@@ -3913,7 +3830,7 @@
                             obs.unobserve(eintrag.target);
                         }
                     });
-                }, { threshold: 0.12 });
+                }, { threshold: 0.08, rootMargin: '260px 0px' });
 
                 revealElemente.forEach(el => observer.observe(el));
             } else {
@@ -4156,189 +4073,249 @@
             }
 
             /* ----------------------------------------------------------------
-               10. DYNAMISCH MORPHENDE ÜBERSCHRIFTEN BEIM SCROLLEN (1:1 SCRUBBED)
-               Beim Scrollen verschmilzt jede Überschrift fließend in die nächste
+               10. EINZELNE WANDERNDE ÜBERSCHRIFT (RECHTS-BOGEN + MORPHING)
+               Die echte Überschrift hebt ab, schwingt rechts im Bogen am Rand
+               entlang, verwandelt sich dabei dynamisch in die nächste Überschrift
+               und landet exakt an deren Platz – niemals doppelt sichtbar.
                ---------------------------------------------------------------- */
-            const kapitelListe = [
-                { id: 'ueber-uns', eyebrow: 'Über uns', titel: 'Ganz ohne Schnickschnack.' },
-                { id: 'speisekarte', eyebrow: 'Unsere Speisekarte', titel: 'Tradition trifft auf neue Ideen.' },
-                { id: 'aktuelles', eyebrow: 'Aktuelles', titel: 'Was passiert im Herzblatt?' },
-                { id: 'galerie', eyebrow: 'Atmosphäre', titel: 'Einblicke ins Herzblatt' },
-                { id: 'veranstaltungen', eyebrow: 'Veranstaltungen', titel: 'Dein Anlass. Unser Herzblatt.' },
-                { id: 'kontakt', eyebrow: 'Besuch uns', titel: 'Reservierung, Zeiten & Kontakt' }
-            ].map(k => ({ ...k, el: document.getElementById(k.id) })).filter(k => k.el);
-
-            const kapitelMorph = document.getElementById('kapitelMorph');
-            const morphEyebrowAlt = document.getElementById('morphEyebrowAlt');
-            const morphEyebrowNeu = document.getElementById('morphEyebrowNeu');
-            const morphTitelAlt = document.getElementById('morphTitelAlt');
-            const morphTitelNeu = document.getElementById('morphTitelNeu');
-            const kapitelMorphProgress = document.getElementById('kapitelMorphProgress');
-            const heroSektion = document.getElementById('start');
-            const kinetikTitel = document.querySelectorAll('.sektion-titel');
-            const kinetikEyebrows = document.querySelectorAll('.sektion-eyebrow');
+            const wanderTitel = document.getElementById('wanderTitel');
+            const wanderAlt = document.getElementById('wanderAlt');
+            const wanderNeu = document.getElementById('wanderNeu');
             const navAnker = document.querySelectorAll('.nav-links a[href^="#"]');
             const reduziertBewegung = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            const sektionIds = ['ueber-uns', 'speisekarte', 'aktuelles', 'galerie', 'veranstaltungen', 'kontakt'];
+            const ziele = sektionIds.map(id => {
+                const sec = document.getElementById(id);
+                const h2 = sec ? sec.querySelector('.sektion-titel') : null;
+                return (sec && h2) ? { id, sec, h2, text: h2.textContent.trim() } : null;
+            }).filter(Boolean);
 
             function smoothstep(x) {
                 const c = Math.max(0, Math.min(1, x));
                 return c * c * (3 - 2 * c);
             }
 
-            let letzterAltIdx = -1;
-            let letzterNeuIdx = -1;
-
-            function aktualisiereMorphEbenen(altIdx, neuIdx, t) {
-                if (!morphTitelAlt || !morphTitelNeu) return;
-                const alt = kapitelListe[altIdx];
-                const neu = neuIdx >= 0 ? kapitelListe[neuIdx] : null;
-
-                if (altIdx !== letzterAltIdx && alt) {
-                    letzterAltIdx = altIdx;
-                    morphTitelAlt.textContent = alt.titel;
-                    if (morphEyebrowAlt) morphEyebrowAlt.textContent = alt.eyebrow;
+            // Unabhängig von CSS-Transforms die exakte Dokument-Position messen
+            function messeLayoutPos(el) {
+                let top = 0;
+                let left = 0;
+                let cur = el;
+                while (cur) {
+                    top += cur.offsetTop;
+                    left += cur.offsetLeft;
+                    cur = cur.offsetParent;
                 }
-                if (neuIdx !== letzterNeuIdx) {
-                    letzterNeuIdx = neuIdx;
-                    morphTitelNeu.textContent = neu ? neu.titel : '';
-                    if (morphEyebrowNeu) morphEyebrowNeu.textContent = neu ? neu.eyebrow : '';
-                }
+                const width = el.offsetWidth;
+                const height = el.offsetHeight;
+                const cs = window.getComputedStyle(el);
+                return {
+                    top,
+                    left,
+                    width,
+                    height,
+                    cx: left + width / 2,
+                    cy: top + height / 2,
+                    fontSize: cs.fontSize,
+                    textAlign: cs.textAlign
+                };
+            }
 
-                // Aktive Navigation auf die dominantere Sektion setzen
-                const dominant = (neu && t >= 0.5) ? neu : alt;
-                if (dominant) {
-                    navAnker.forEach(a => {
-                        a.classList.toggle('aktiv', a.getAttribute('href') === `#${dominant.id}`);
-                    });
-                }
+            let layoutDaten = [];
+            let flugFenster = [];
 
-                if (reduziertBewegung || !neu || t <= 0.001) {
-                    morphTitelAlt.style.opacity = '1';
-                    morphTitelAlt.style.filter = 'none';
-                    morphTitelAlt.style.transform = 'translate3d(0, 0, 0) scale(1)';
-                    morphTitelAlt.style.letterSpacing = '0em';
-                    morphTitelNeu.style.opacity = '0';
-                    morphTitelNeu.style.filter = 'none';
-                    if (morphEyebrowAlt) {
-                        morphEyebrowAlt.style.opacity = '1';
-                        morphEyebrowAlt.style.filter = 'none';
-                        morphEyebrowAlt.style.transform = 'translate3d(0, 0, 0)';
+            function berechneZiele() {
+                const vh = window.innerHeight || 800;
+                const headerH = header ? Math.max(header.offsetHeight, 76) : 80;
+                const abflugY = headerH + 34; // Ab hier hebt die Überschrift sanft ab
+                const landeY = Math.max(abflugY + 70, Math.round(vh * 0.44)); // Hier landet sie exakt im nächsten Slot
+
+                layoutDaten = ziele.map(z => messeLayoutPos(z.h2));
+                flugFenster = [];
+
+                for (let i = 0; i < layoutDaten.length - 1; i++) {
+                    const a = layoutDaten[i];
+                    const b = layoutDaten[i + 1];
+                    let startS = a.top - abflugY;
+                    let endS = b.top - landeY;
+
+                    // Sicherheitsabstand, falls zwei Abschnitte auf sehr großen Monitoren eng beieinander liegen
+                    if (endS < startS + 140) {
+                        const mitte = (startS + endS) / 2;
+                        startS = mitte - 70;
+                        endS = mitte + 70;
                     }
-                    if (morphEyebrowNeu) morphEyebrowNeu.style.opacity = '0';
+                    // Nie mit dem vorherigen Flug überlappen
+                    if (i > 0 && startS < flugFenster[i - 1].endS + 24) {
+                        startS = flugFenster[i - 1].endS + 24;
+                        if (endS < startS + 100) endS = startS + 100;
+                    }
+
+                    flugFenster.push({ startS, endS });
+                }
+            }
+
+            let letzterPaarKey = '';
+
+            function aktualisiereWanderTitel() {
+                scrollTicking = false;
+                if (ziele.length === 0) return;
+
+                const scrollY = window.scrollY;
+                const vh = window.innerHeight || 800;
+                const vw = window.innerWidth || 1280;
+
+                // Aktive Navigation synchron markieren
+                const navRefY = scrollY + vh * 0.4;
+                let navIdx = 0;
+                for (let i = 0; i < ziele.length; i++) {
+                    if (navRefY >= ziele[i].sec.offsetTop) navIdx = i;
+                }
+                navAnker.forEach(a => {
+                    a.classList.toggle('aktiv', a.getAttribute('href') === `#${ziele[navIdx].id}`);
+                });
+
+                if (reduziertBewegung || !wanderTitel || !wanderAlt || !wanderNeu || layoutDaten.length !== ziele.length) {
+                    ziele.forEach(z => { z.h2.style.opacity = '1'; });
+                    if (wanderTitel) {
+                        wanderTitel.style.visibility = 'hidden';
+                        wanderTitel.style.opacity = '0';
+                    }
                     return;
                 }
 
-                // Fließendes 1:1 Verschmelzen (Alt löst sich auf, Neu formt sich synchron daraus)
-                const ausOp = Math.pow(1 - t, 1.25);
-                const einOp = Math.pow(t, 1.25);
-                const ausBlur = (t * 8).toFixed(2);
-                const einBlur = ((1 - t) * 8).toFixed(2);
-
-                morphTitelAlt.style.opacity = ausOp.toFixed(3);
-                morphTitelAlt.style.filter = `blur(${ausBlur}px)`;
-                morphTitelAlt.style.transform = `translate3d(0, ${(-t * 14).toFixed(1)}px, 0) scale(${(1 - t * 0.08).toFixed(3)})`;
-                morphTitelAlt.style.letterSpacing = `${(t * 0.085).toFixed(3)}em`;
-
-                morphTitelNeu.style.opacity = einOp.toFixed(3);
-                morphTitelNeu.style.filter = `blur(${einBlur}px)`;
-                morphTitelNeu.style.transform = `translate3d(0, ${((1 - t) * 14).toFixed(1)}px, 0) scale(${(0.92 + t * 0.08).toFixed(3)})`;
-                morphTitelNeu.style.letterSpacing = `${((1 - t) * 0.085).toFixed(3)}em`;
-
-                if (morphEyebrowAlt && morphEyebrowNeu) {
-                    morphEyebrowAlt.style.opacity = ausOp.toFixed(3);
-                    morphEyebrowAlt.style.filter = `blur(${(t * 4).toFixed(2)}px)`;
-                    morphEyebrowAlt.style.transform = `translate3d(${(-t * 12).toFixed(1)}px, 0, 0)`;
-
-                    morphEyebrowNeu.style.opacity = einOp.toFixed(3);
-                    morphEyebrowNeu.style.filter = `blur(${((1 - t) * 4).toFixed(2)}px)`;
-                    morphEyebrowNeu.style.transform = `translate3d(${((1 - t) * 12).toFixed(1)}px, 0, 0)`;
+                // Prüfen, ob wir uns gerade im Flug zwischen Überschrift i und i+1 befinden
+                let flugIdx = -1;
+                for (let i = 0; i < flugFenster.length; i++) {
+                    if (scrollY > flugFenster[i].startS && scrollY < flugFenster[i].endS) {
+                        flugIdx = i;
+                        break;
+                    }
                 }
+
+                if (flugIdx === -1) {
+                    // RUHEPHASE: Keine fliegende Kopie – nur die echte Überschrift am Platz!
+                    wanderTitel.style.visibility = 'hidden';
+                    wanderTitel.style.opacity = '0';
+
+                    // Bestimmen, welche Sektion aktuell erreicht ist
+                    let ruheIdx = 0;
+                    for (let i = 0; i < flugFenster.length; i++) {
+                        if (scrollY >= flugFenster[i].endS) {
+                            ruheIdx = i + 1;
+                        }
+                    }
+
+                    ziele.forEach((z, idx) => {
+                        // Bereits erreichte & aktuelle Überschrift sichtbar; zukünftige warten auf den Anflug
+                        z.h2.style.opacity = idx <= ruheIdx ? '1' : '0';
+                    });
+                    return;
+                }
+
+                // FLUGPHASE: Überschrift flugIdx hebt ab, schwingt im Bogen über den rechten Rand
+                // und verwandelt sich dynamisch in Überschrift flugIdx + 1!
+                const f = flugFenster[flugIdx];
+                const a = layoutDaten[flugIdx];
+                const b = layoutDaten[flugIdx + 1];
+                const rawP = (scrollY - f.startS) / Math.max(1, f.endS - f.startS);
+                const p = smoothstep(rawP);
+
+                // Echte Start- & Ziel-Überschrift während des Flugs ausblenden (niemals doppelt!)
+                ziele.forEach((z, idx) => {
+                    if (idx === flugIdx || idx >= flugIdx + 1) {
+                        z.h2.style.opacity = '0';
+                    } else {
+                        z.h2.style.opacity = '1';
+                    }
+                });
+
+                const paarKey = `${flugIdx}-${flugIdx + 1}`;
+                if (paarKey !== letzterPaarKey) {
+                    letzterPaarKey = paarKey;
+                    wanderAlt.textContent = ziele[flugIdx].text;
+                    wanderNeu.textContent = ziele[flugIdx + 1].text;
+                    wanderAlt.style.fontSize = a.fontSize;
+                    wanderAlt.style.textAlign = a.textAlign;
+                    wanderAlt.style.width = `${Math.ceil(a.width)}px`;
+                    wanderNeu.style.fontSize = b.fontSize;
+                    wanderNeu.style.textAlign = b.textAlign;
+                    wanderNeu.style.width = `${Math.ceil(b.width)}px`;
+                }
+
+                // Quadratischer Bézier-Bogen: Startplatz (P0) -> rechter Rand (P1) -> exakter Zielplatz (P2)
+                const p0x = a.cx;
+                const p0y = a.cy - f.startS;
+                const p2x = b.cx;
+                const p2y = b.cy - scrollY; // Live-Zielposition für punktgenaue Landung!
+
+                const istMobil = vw < 768;
+                const cx = istMobil ? vw * 0.78 : Math.min(vw - 60, vw * 0.96);
+                const cy = vh * 0.48;
+
+                const inv = 1 - p;
+                const bx = inv * inv * p0x + 2 * inv * p * cx + p * p * p2x;
+                const by = inv * inv * p0y + 2 * inv * p * cy + p * p * p2y;
+
+                // Verspielter Schwung & sanftes Verkleinern entlang des rechten Bogens
+                const bogen = Math.sin(p * Math.PI); // 0 an Start & Ziel, 1 am rechten Scheitelpunkt
+                const schlenkerX = Math.sin(p * Math.PI * 3) * (istMobil ? 6 : 16) * bogen;
+                const scale = 1 - bogen * (istMobil ? 0.36 : 0.32);
+                const rot = Math.sin(p * Math.PI * 2) * (istMobil ? 3.5 : 5.5);
+
+                wanderTitel.style.visibility = 'visible';
+                wanderTitel.style.opacity = '1';
+                wanderTitel.style.backgroundColor = `rgba(255, 253, 249, ${(bogen * 0.88).toFixed(3)})`;
+                wanderTitel.style.borderColor = `rgba(212, 170, 112, ${(bogen * 0.52).toFixed(3)})`;
+                wanderTitel.style.boxShadow = bogen > 0.04
+                    ? `0 10px 28px rgba(11, 37, 69, ${(bogen * 0.12).toFixed(3)})`
+                    : 'none';
+                wanderTitel.style.transform = `translate3d(${(bx + schlenkerX).toFixed(1)}px, ${by.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+
+                // Dynamisches Morphing (Alt -> Neu) mitten im Bogen am rechten Rand
+                const m = smoothstep((p - 0.18) / 0.64);
+                const altOp = Math.pow(1 - m, 1.2);
+                const neuOp = Math.pow(m, 1.2);
+
+                wanderAlt.style.opacity = altOp.toFixed(3);
+                wanderAlt.style.filter = m > 0.02 ? `blur(${(m * 7).toFixed(2)}px)` : 'none';
+                wanderAlt.style.transform = `translate3d(0, ${(-m * 10).toFixed(1)}px, 0)`;
+                wanderAlt.style.letterSpacing = `${(m * 0.06).toFixed(3)}em`;
+
+                wanderNeu.style.opacity = neuOp.toFixed(3);
+                wanderNeu.style.filter = (1 - m) > 0.02 ? `blur(${((1 - m) * 7).toFixed(2)}px)` : 'none';
+                wanderNeu.style.transform = `translate3d(0, ${((1 - m) * 10).toFixed(1)}px, 0)`;
+                wanderNeu.style.letterSpacing = `${((1 - m) * 0.06).toFixed(3)}em`;
             }
 
             let scrollTicking = false;
-            function aktualisiereKinetik() {
-                scrollTicking = false;
-                const vh = window.innerHeight || 800;
-                const scrollY = window.scrollY;
-                const gesamtScrollbar = Math.max(document.documentElement.scrollHeight - vh, 1);
-                const seitenFortschritt = Math.min(1, Math.max(0, scrollY / gesamtScrollbar));
-
-                // Zentriertes Morph-Band direkt unterhalb des Headers einblenden sobald der Hero durchscrollt ist
-                const heroSchwelle = heroSektion ? heroSektion.offsetHeight * 0.58 : 300;
-                if (kapitelMorph) {
-                    if (header) {
-                        const headerHoehe = Math.max(header.offsetHeight, header.getBoundingClientRect().height);
-                        kapitelMorph.style.top = `${Math.round(headerHoehe + 10)}px`;
-                    }
-                    kapitelMorph.classList.toggle('sichtbar', scrollY > heroSchwelle);
-                }
-
-                if (kapitelMorphProgress) {
-                    kapitelMorphProgress.style.width = `${(seitenFortschritt * 100).toFixed(1)}%`;
-                }
-
-                // Aktuelle Sektion & kontinuierlichen Übergangs-Fortschritt (0 -> 1) zur nächsten Überschrift berechnen
-                if (kapitelListe.length > 0) {
-                    const referenzY = scrollY + vh * 0.42;
-                    let basisIdx = 0;
-                    for (let i = 0; i < kapitelListe.length; i++) {
-                        if (referenzY >= kapitelListe[i].el.offsetTop) {
-                            basisIdx = i;
-                        }
-                    }
-
-                    const naechsterIdx = basisIdx + 1 < kapitelListe.length ? basisIdx + 1 : -1;
-                    let morphT = 0;
-
-                    if (naechsterIdx !== -1) {
-                        const grenzeY = kapitelListe[naechsterIdx].el.offsetTop;
-                        const morphZone = Math.min(380, Math.max(220, vh * 0.42));
-                        const startMorphY = grenzeY - morphZone;
-                        if (referenzY > startMorphY) {
-                            morphT = smoothstep((referenzY - startMorphY) / morphZone);
-                        }
-                    }
-
-                    aktualisiereMorphEbenen(basisIdx, naechsterIdx, morphT);
-                }
-
-                // Passendes organisches Ein- & Aus-Morphen der Sektions-Überschriften direkt auf der Seite
-                if (!reduziertBewegung) {
-                    kinetikTitel.forEach(titel => {
-                        const rect = titel.getBoundingClientRect();
-                        if (rect.bottom < -120 || rect.top > vh + 120) return;
-                        const mitteNorm = ((rect.top + rect.height / 2) - vh * 0.45) / (vh * 0.55);
-                        const dist = Math.min(1, Math.abs(mitteNorm));
-                        const blur = Math.max(0, (dist - 0.48) * 5.5);
-                        const scale = 1 - dist * 0.05;
-                        const ty = mitteNorm * 14;
-                        const op = 1 - Math.max(0, (dist - 0.52) * 0.9);
-                        titel.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-                        titel.style.filter = blur > 0.1 ? `blur(${blur.toFixed(2)}px)` : 'none';
-                        titel.style.opacity = Math.max(0.25, op).toFixed(3);
-                    });
-
-                    kinetikEyebrows.forEach(eyebrow => {
-                        const rect = eyebrow.getBoundingClientRect();
-                        if (rect.bottom < -100 || rect.top > vh + 100) return;
-                        const mitteNorm = ((rect.top + rect.height / 2) - vh * 0.45) / (vh * 0.55);
-                        const geklemmt = Math.max(-1, Math.min(1, mitteNorm));
-                        eyebrow.style.transform = `translate3d(0, ${(geklemmt * -8).toFixed(1)}px, 0)`;
-                    });
-                }
-            }
-
-            window.addEventListener('scroll', () => {
+            function fordereUpdateAn() {
                 if (!scrollTicking) {
                     scrollTicking = true;
-                    window.requestAnimationFrame(aktualisiereKinetik);
+                    window.requestAnimationFrame(aktualisiereWanderTitel);
                 }
-            }, { passive: true });
-            window.addEventListener('resize', aktualisiereKinetik, { passive: true });
-            if (header) {
-                header.addEventListener('transitionend', aktualisiereKinetik);
             }
-            aktualisiereKinetik();
+
+            berechneZiele();
+            aktualisiereWanderTitel();
+
+            window.addEventListener('scroll', fordereUpdateAn, { passive: true });
+            window.addEventListener('resize', () => {
+                letzterPaarKey = '';
+                berechneZiele();
+                fordereUpdateAn();
+            }, { passive: true });
+            window.addEventListener('load', () => {
+                berechneZiele();
+                fordereUpdateAn();
+            });
+            if ('ResizeObserver' in window) {
+                const layoutObs = new ResizeObserver(() => {
+                    berechneZiele();
+                    fordereUpdateAn();
+                });
+                layoutObs.observe(document.body);
+            }
         });
     </script>
 </body>
