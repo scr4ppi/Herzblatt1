@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herzblatt Köln-Ehrenfeld – Schank- und Speisewirtschaft</title>
+    <meta name="description" content="Herzblatt in der Simrockstraße 2, Köln-Ehrenfeld: Zeitgemäße Schank- und Speisewirtschaft, saisonale Küche mit vielen veganen Gerichten, Nolte Cristall vom Fass & grüner Hinterhof-Biergarten.">
+    <link rel="icon" type="image/png" href="tranparent.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --saphir: #0B2545;
+            --saphir-tief: #07192F;
+            --saphir-weich: #173A63;
+            --gold: #C89A58;
+            --gold-hell: #DFB980;
+            --elfenbein: #F6F0E6;
+            --papier: #FCF9F4;
+            --sand: #EAE0D0;
+            --anthrazit: #23211E;
+            --gedaempft: #5F5A53;
+            --linie: rgba(11, 37, 69, 0.13);
+            --linie-gold: rgba(200, 154, 88, 0.35);
+
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --schatten: 0 16px 40px rgba(11, 37, 69, 0.08);
+            --schatten-hover: 0 22px 50px rgba(11, 37, 69, 0.15);
+            --ease: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--elfenbein);
+            background-image: radial-gradient(rgba(11, 37, 69, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+            color: var(--anthrazit);
+            line-height: 1.68;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color var(--ease), background-color var(--ease), opacity var(--ease);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            color: var(--saphir);
+            font-weight: 600;
+            line-height: 1.12;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            width: min(1200px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        .sektion {
+            padding: 96px 0;
+            scroll-margin-top: 84px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-family: var(--font-sans);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: #9A6D2F;
+            margin-bottom: 14px;
+        }
+
+        .sektion-kopf {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 32px;
+            margin-bottom: 52px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--linie);
+        }
+
+        .sektion-titel {
+            font-size: clamp(2.25rem, 4.2vw, 3.4rem);
+            max-width: 640px;
+        }
+
+        .sektion-intro {
+            max-width: 440px;
+            color: var(--gedaempft);
+            font-size: 0.98rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 26px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            transition: all var(--ease);
+        }
+
+        .btn-saphir {
+            background-color: var(--saphir);
+            color: var(--papier);
+            border-color: var(--saphir);
+        }
+
+        .btn-saphir:hover {
+            background-color: var(--saphir-weich);
+            border-color: var(--saphir-weich);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(11, 37, 69, 0.22);
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--saphir-tief);
+            border-color: var(--gold);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--gold-hell);
+            border-color: var(--gold-hell);
+            transform: translateY(-2px);
+        }
+
+        .btn-umriss {
+            background-color: transparent;
+            color: var(--saphir);
+            border-color: rgba(11, 37, 69, 0.35);
+        }
+
+        .btn-umriss:hover {
+            background-color: var(--saphir);
+            color: var(--papier);
+            border-color: var(--saphir);
+        }
+
+        /* Top Info-Zeile */
+        .top-bar {
+            background-color: var(--saphir-tief);
+            color: rgba(246, 240, 230, 0.88);
+            font-size: 0.8rem;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(200, 154, 88, 0.2);
+        }
+
+        .top-bar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .live-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .status-punkt {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #6EC287;
+        }
+
+        .status-punkt.ruhetag {
+            background-color: var(--gold);
+        }
+
+        .top-bar-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .top-bar-links a:hover {
+            color: var(--gold-hell);
+        }
+
+        /* Header / Navigation */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background-color: rgba(246, 240, 230, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--linie);
+            transition: box-shadow var(--ease), padding var(--ease);
+        }
+
+        .site-header.gescrollt {
+            box-shadow: 0 8px 30px rgba(11, 37, 69, 0.08);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 78px;
+            gap: 24px;
+        }
+
+        .brand-logo img {
+            height: 52px;
+            width: auto;
+            object-fit: contain;
+            transition: transform var(--ease);
+        }
+
+        .brand-logo:hover img {
+            transform: scale(1.03);
+        }
+
+        .nav-liste {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-liste a {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--saphir);
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-liste a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 1.5px;
+            background-color: var(--gold);
+            transition: width var(--ease);
+        }
+
+        .nav-liste a:hover::after {
+            width: 100%;
+        }
+
+        .nav-aktionen {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .burger-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--linie);
+            border-radius: var(--radius-sm);
+            padding: 9px 11px;
+            cursor: pointer;
+            color: var(--saphir);
+        }
+
+        /* Editorial Hero */
+        .hero {
+            padding: 56px 0 76px;
+            border-bottom: 1px solid var(--linie);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 54px;
+            align-items: center;
+        }
+
+        .hero-ort {
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--gedaempft);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.85rem, 5.4vw, 4.75rem);
+            margin-bottom: 24px;
+            color: var(--saphir);
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            font-weight: 500;
+            color: #8A5E24;
+        }
+
+        .hero-lead {
+            font-size: 1.08rem;
+            color: var(--gedaempft);
+            max-width: 530px;
+            margin-bottom: 34px;
+        }
+
+        .hero-cta-reihe {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 42px;
+        }
+
+        .hero-auszeichnungen {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding-top: 26px;
+            border-top: 1px solid var(--linie);
+        }
+
+        .auszeichnung-wert {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--saphir);
+            line-height: 1.1;
+        }
+
+        .auszeichnung-label {
+            font-size: 0.8rem;
+            color: var(--gedaempft);
+            margin-top: 3px;
+        }
+
+        /* Hero Bildbühne mit Diashow */
+        .hero-buehne {
+            position: relative;
+        }
+
+        .hero-rahmen {
+            position: relative;
+            aspect-ratio: 4 / 4.6;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--schatten-hover);
+            background-color: var(--saphir);
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.1s ease;
+        }
+
+        .hero-slide.aktiv {
+            opacity: 1;
+        }
+
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-bildunterschrift {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            background: rgba(252, 249, 244, 0.93);
+            backdrop-filter: blur(8px);
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-bildunterschrift span {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--saphir);
+        }
+
+        .slide-dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .slide-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(11, 37, 69, 0.24);
+            cursor: pointer;
+            transition: all var(--ease);
+        }
+
+        .slide-dot.aktiv {
+            width: 22px;
+            border-radius: 99px;
+            background: var(--saphir);
+        }
+
+        /* Über uns / Die Gute Stube */
+        .stube-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .stube-bilder {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 18px;
+            align-items: end;
+        }
+
+        .stube-bild-karte {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--schatten);
+        }
+
+        .stube-bild-karte img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .stube-text p + p {
+            margin-top: 16px;
+        }
+
+        .stube-zitat {
+            margin-top: 28px;
+            padding: 22px 26px;
+            background-color: var(--papier);
+            border-left: 3px solid var(--gold);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            box-shadow: var(--schatten);
+        }
+
+        .stube-zitat blockquote {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-style: italic;
+            color: var(--saphir);
+            line-height: 1.35;
+        }
+
+        .stube-zitat cite {
+            display: block;
+            margin-top: 8px;
+            font-style: normal;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--gedaempft);
+        }
+
+        /* Speisekarte */
+        .speisekarte-sektion {
+            background-color: var(--papier);
+            border-top: 1px solid var(--linie);
+            border-bottom: 1px solid var(--linie);
+        }
+
+        .karte-steuerleiste {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 36px;
+        }
+
+        .kategorie-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .kat-tab {
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--linie);
+            background: var(--elfenbein);
+            color: var(--saphir);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--ease);
+        }
+
+        .kat-tab.aktiv,
+        .kat-tab:hover {
+            background: var(--saphir);
+            color: var(--papier);
+            border-color: var(--saphir);
+        }
+
+        .ernaehrung-filter {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-chip {
+            padding: 7px 14px;
+            border-radius: 99px;
+            border: 1px solid var(--linie);
+            background: transparent;
+            color: var(--gedaempft);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--ease);
+        }
+
+        .filter-chip.aktiv {
+            background: var(--sand);
+            color: var(--saphir);
+            border-color: var(--gold);
+        }
+
+        .gerichte-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .gericht-karte {
+            display: grid;
+            grid-template-columns: 132px 1fr;
+            gap: 20px;
+            padding: 18px;
+            background: var(--elfenbein);
+            border: 1px solid var(--linie);
+            border-radius: var(--radius-md);
+            transition: transform var(--ease), box-shadow var(--ease);
+        }
+
+        .gericht-karte.ohne-bild {
+            grid-template-columns: 1fr;
+        }
+
+        .gericht-karte:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--schatten);
+        }
+
+        .gericht-bild-btn {
+            position: relative;
+            width: 132px;
+            height: 132px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            background: var(--saphir);
+        }
+
+        .gericht-bild-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .gericht-bild-btn:hover img {
+            transform: scale(1.07);
+        }
+
+        .zoom-badge {
+            position: absolute;
+            right: 6px;
+            bottom: 6px;
+            background: rgba(11, 37, 69, 0.82);
+            color: #fff;
+            font-size: 0.68rem;
+            padding: 3px 7px;
+            border-radius: 4px;
+        }
+
+        .gericht-kopf {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .gericht-titel {
+            font-size: 1.32rem;
+            font-weight: 700;
+        }
+
+        .gericht-preis {
+            font-weight: 700;
+            font-size: 0.96rem;
+            color: var(--saphir);
+            white-space: nowrap;
+        }
+
+        .gericht-text {
+            font-size: 0.9rem;
+            color: var(--gedaempft);
+            margin-bottom: 12px;
+        }
+
+        .tag-reihe {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: var(--papier);
+            color: var(--saphir);
+            border: 1px solid var(--linie);
+        }
+
+        .tag-signature {
+            background: var(--saphir);
+            color: var(--gold-hell);
+            border-color: var(--saphir);
+        }
+
+        .tag-vg {
+            background: #E4EFE6;
+            color: #1F5129;
+            border-color: rgba(31, 81, 41, 0.2);
+        }
+
+        .karte-hinweis {
+            margin-top: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.86rem;
+            color: var(--gedaempft);
+        }
+
+        /* Nolte Bier Editorial */
+        .nolte-sektion {
+            background-color: var(--saphir);
+            color: var(--elfenbein);
+        }
+
+        .nolte-sektion h2,
+        .nolte-sektion h3 {
+            color: #FFFFFF;
+        }
+
+        .nolte-sektion .eyebrow {
+            color: var(--gold-hell);
+        }
+
+        .nolte-grid {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .nolte-text p {
+            color: rgba(246, 240, 230, 0.85);
+            margin-bottom: 16px;
+        }
+
+        .nolte-fakten {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(246, 240, 230, 0.16);
+        }
+
+        .nolte-fakt strong {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            color: var(--gold-hell);
+        }
+
+        .nolte-fakt span {
+            font-size: 0.82rem;
+            color: rgba(246, 240, 230, 0.72);
+        }
+
+        .nolte-foto-karte {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        /* Veedel, Instagram & Events */
+        .veedel-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .veedel-karte {
+            background: var(--papier);
+            border: 1px solid var(--linie);
+            border-radius: var(--radius-md);
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+            box-shadow: var(--schatten);
+        }
+
+        .veedel-meta {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #9A6D2F;
+        }
+
+        .veedel-karte h3 {
+            font-size: 1.65rem;
+            margin-top: 6px;
+        }
+
+        .veedel-karte p {
+            color: var(--gedaempft);
+            font-size: 0.94rem;
+        }
+
+        /* Fotogalerie Raster */
+        .galerie-mosaik {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 18px;
+        }
+
+        .mosaik-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--saphir);
+            min-height: 250px;
+        }
+
+        .mosaik-item.gross { grid-column: span 7; aspect-ratio: 16 / 10; }
+        .mosaik-item.mittel { grid-column: span 5; aspect-ratio: 4 / 3.4; }
+        .mosaik-item.drittel { grid-column: span 4; aspect-ratio: 4 / 3.2; }
+
+        .mosaik-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.55s ease;
+        }
+
+        .mosaik-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .mosaik-label {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 28px 18px 14px;
+            background: linear-gradient(to top, rgba(7, 25, 47, 0.85), transparent);
+            color: #fff;
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+        }
+
+        /* Feiern & Kontakt */
+        .feiern-sektion {
+            background: var(--papier);
+            border-top: 1px solid var(--linie);
+        }
+
+        .kontakt-layout {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .info-stapel {
+            display: grid;
+            gap: 20px;
+        }
+
+        .info-box {
+            background: var(--elfenbein);
+            border: 1px solid var(--linie);
+            border-radius: var(--radius-md);
+            padding: 26px;
+        }
+
+        .info-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 14px;
+        }
+
+        .zeiten-tabelle {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+        }
+
+        .zeiten-tabelle li {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--linie);
+            font-size: 0.92rem;
+        }
+
+        .zeiten-tabelle li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .zeiten-sub {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--gedaempft);
+        }
+
+        .anfrage-formular-karte {
+            background: var(--elfenbein);
+            border: 1px solid var(--linie);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--schatten);
+        }
+
+        .anfrage-formular-karte h3 {
+            font-size: 1.85rem;
+            margin-bottom: 8px;
+        }
+
+        .form-raster {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .form-feld {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-feld.voll {
+            grid-column: 1 / -1;
+        }
+
+        .form-feld label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--saphir);
+        }
+
+        .form-feld input,
+        .form-feld select,
+        .form-feld textarea {
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(11, 37, 69, 0.22);
+            background: var(--papier);
+            font-family: inherit;
+            font-size: 0.94rem;
+            color: var(--anthrazit);
+        }
+
+        .form-feld input:focus,
+        .form-feld select:focus,
+        .form-feld textarea:focus {
+            outline: none;
+            border-color: var(--saphir);
+        }
+
+        .form-erfolg {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            background: #E4EFE6;
+            color: #1B4924;
+            font-size: 0.92rem;
+        }
+
+        .form-erfolg.sichtbar {
+            display: block;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: var(--saphir-tief);
+            color: rgba(246, 240, 230, 0.82);
+            padding: 56px 0 36px;
+        }
+
+        .footer-oben {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid rgba(246, 240, 230, 0.12);
+        }
+
+        .footer-logo img {
+            height: 48px;
+            width: auto;
+            filter: brightness(0) invert(1) sepia(0.2) saturate(1.2) hue-rotate(350deg);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-link-btn {
+            background: none;
+            border: none;
+            color: rgba(246, 240, 230, 0.85);
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .footer-link-btn:hover {
+            color: var(--gold-hell);
+        }
+
+        .footer-unten {
+            margin-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.82rem;
+            color: rgba(246, 240, 230, 0.6);
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            background: rgba(7, 25, 47, 0.78);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .modal-backdrop.offen {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--papier);
+            color: var(--anthrazit);
+            max-width: 640px;
+            width: 100%;
+            max-height: 86vh;
+            overflow-y: auto;
+            border-radius: var(--radius-md);
+            padding: 36px;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-box h3 {
+            font-size: 2rem;
+            margin-bottom: 14px;
+        }
+
+        .modal-box h4 {
+            font-size: 1.2rem;
+            margin: 18px 0 6px;
+        }
+
+        .modal-box p {
+            font-size: 0.92rem;
+            color: var(--gedaempft);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--linie);
+            background: var(--elfenbein);
+            color: var(--saphir);
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        .lightbox-box {
+            max-width: 920px;
+            padding: 0;
+            background: var(--saphir-tief);
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .lightbox-box img {
+            width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            background: #051120;
+        }
+
+        .lightbox-meta {
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lightbox-meta span {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+        }
+
+        @media (max-width: 960px) {
+            .hero-grid,
+            .stube-grid,
+            .nolte-grid,
+            .kontakt-layout,
+            .gerichte-grid,
+            .veedel-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mosaik-item.gross,
+            .mosaik-item.mittel,
+            .mosaik-item.drittel {
+                grid-column: span 6;
+            }
+
+            .sektion-kopf {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .burger-btn {
+                display: inline-flex;
+            }
+
+            .nav-liste {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--papier);
+                flex-direction: column;
+                padding: 24px;
+                border-bottom: 1px solid var(--linie);
+                box-shadow: var(--schatten);
+            }
+
+            .nav-liste.offen {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .sektion { padding: 68px 0; }
+            .container { width: calc(100% - 32px); }
+            .gericht-karte { grid-template-columns: 1fr; }
+            .gericht-bild-btn { width: 100%; height: 200px; }
+            .mosaik-item.gross,
+            .mosaik-item.mittel,
+            .mosaik-item.drittel { grid-column: span 12; }
+            .form-raster,
+            .hero-auszeichnungen,
+            .nolte-fakten { grid-template-columns: 1fr; }
+            .top-bar-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top-Informationsleiste -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="live-status" id="liveStatusText">
+                <span class="status-punkt" id="liveStatusDot"></span>
+                <span>Simrockstraße 2 · 50823 Köln-Ehrenfeld</span>
+            </div>
+            <div class="top-bar-links">
+                <a href="tel:+4922180132835">0221 80132835</a>
+                <a href="https://www.instagram.com/herzblatt_koeln/" target="_blank" rel="noopener noreferrer">@herzblatt_koeln</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-inner">
+            <a href="#start" class="brand-logo" aria-label="Herzblatt Startseite">
+                <img src="tranparent.webp" alt="Herzblatt – Schank- und Speisewirtschaft">
+            </a>
+
+            <nav aria-label="Hauptnavigation">
+                <ul class="nav-liste" id="navListe">
+                    <li><a href="#stube">Die Gute Stube</a></li>
+                    <li><a href="#speisekarte">Speisekarte</a></li>
+                    <li><a href="#nolte">Nolte Cristall</a></li>
+                    <li><a href="#veedel">PubQuiz & Hof</a></li>
+                    <li><a href="#galerie">Einblicke</a></li>
+                    <li><a href="#kontakt">Zeiten & Kontakt</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-aktionen">
+                <a href="#kontakt" class="btn btn-saphir" id="headerReservierenBtn">Tisch & Feier</a>
+                <button class="burger-btn" id="burgerBtn" aria-label="Menü umschalten" aria-expanded="false">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="start">
+        <!-- Editorial Hero -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <p class="hero-ort">Schank- und Speisewirtschaft · Köln-Ehrenfeld</p>
+                    <h1>Die gute Stube im Veedel – <em>ganz ohne Schnickschnack.</em></h1>
+                    <p class="hero-lead">
+                        In einer ehemaligen Ehrenfelder Brauerei aus der Jahrhundertwende verbinden wir ehrliche Schankkultur, frisch gezapftes Nolte Cristall, saisonale Küche mit kreativen veganen Tellern und einen der lauschigsten Hinterhof-Biergärten Kölns.
+                    </p>
+                    <div class="hero-cta-reihe">
+                        <a href="#speisekarte" class="btn btn-saphir" id="heroKarteBtn">Saisonkarte entdecken</a>
+                        <a href="#kontakt" class="btn btn-umriss" id="heroKontaktBtn">Zeiten & Reservierung</a>
+                    </div>
+
+                    <div class="hero-auszeichnungen">
+                        <div>
+                            <div class="auszeichnung-wert">91 Pkt.</div>
+                            <div class="auszeichnung-label">Falstaff Guide 2026</div>
+                        </div>
+                        <div>
+                            <div class="auszeichnung-wert">~90 Plätze</div>
+                            <div class="auszeichnung-label">Grüner Hinterhof-Biergarten</div>
+                        </div>
+                        <div>
+                            <div class="auszeichnung-wert">4× im Jahr</div>
+                            <div class="auszeichnung-label">Neue saisonale Speisekarte</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-buehne">
+                    <div class="hero-rahmen">
+                        <div class="hero-slide aktiv" data-caption="Unser Gastraum in der Simrockstraße 2">
+                            <img src="room.webp" alt="Gemütlicher Gastraum im Herzblatt Köln-Ehrenfeld">
+                        </div>
+                        <div class="hero-slide" data-caption="Kerzenschein & gedeckte Holztische am Fenster">
+                            <img src="table.webp" alt="Gedeckter Holztisch mit Wein und Gerichten im Herzblatt">
+                        </div>
+                        <div class="hero-slide" data-caption="Wohnzimmer-Atmosphäre ohne Brauhaus-Folklore">
+                            <img src="room2.webp" alt="Abendstimmung im Herzblatt Ehrenfeld">
+                        </div>
+
+                        <div class="hero-bildunterschrift">
+                            <span id="heroCaption">Unser Gastraum in der Simrockstraße 2</span>
+                            <div class="slide-dots" id="heroDots">
+                                <button class="slide-dot aktiv" data-slide="0" aria-label="Bild 1"></button>
+                                <button class="slide-dot" data-slide="1" aria-label="Bild 2"></button>
+                                <button class="slide-dot" data-slide="2" aria-label="Bild 3"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Die Gute Stube -->
+        <section class="sektion" id="stube">
+            <div class="container stube-grid">
+                <div class="stube-bilder">
+                    <div class="stube-bild-karte" style="aspect-ratio: 3 / 3.8;">
+                        <img src="room2.webp" alt="Kerzenschein und Holztische im Herzblatt">
+                    </div>
+                    <div class="stube-bild-karte" style="aspect-ratio: 3 / 3.2;">
+                        <img src="dish4.webp" alt="Herzhafte Kartoffelwaffel mit Schmorgulasch">
+                    </div>
+                </div>
+
+                <div class="stube-text">
+                    <span class="eyebrow">Unsere Philosophie</span>
+                    <h2 class="sektion-titel" style="margin-bottom: 22px;">Wo Alteingesessene und Neu-Kölner an einem Tisch sitzen.</h2>
+                    <p>
+                        Abseits vom lauten Trubel der Venloer Straße versteckt sich in der Simrockstraße 2 unser Herzblatt: eine zeitgemäße Schank- und Speisewirtschaft mit dunkler Holzvertäfelung, warmem Dielenboden, Kerzenschein und echtem Wohnzimmer-Gefühl.
+                    </p>
+                    <p>
+                        Unsere Küche interpretiert beliebte Brauhaus-Klassiker leichter, moderner und überraschend pflanzenbasiert: Vom knusprigen Sellerieschnitzel mit zitronigem Linsensalat über unsere gebratene Rote-Bete-Polenta bis zu den herzhaften Kartoffelwaffeln mit klassischem oder veganem Gulasch wird alles frisch gekocht.
+                    </p>
+                    <p>
+                        Ob auf ein kühles Nolte Cristall an der Theke, eine Runde Kniffel mit Freunden oder laue Sommerabende unter Bäumen im Hinterhof (auch Hunde sind herzlich willkommen!) – komm vorbei und fühl dich wie zu Hause.
+                    </p>
+
+                    <div class="stube-zitat">
+                        <blockquote>
+                            „Schank- und Speisewirtschaft mit lauschigem Ehrenfelder Hinterhof – 91 Punkte im Falstaff Streetfood Guide 2026.“
+                        </blockquote>
+                        <cite>55/60 Essen · 18/20 Service · 18/20 Ambiente</cite>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interaktive Speisekarte -->
+        <section class="sektion speisekarte-sektion" id="speisekarte">
+            <div class="container">
+                <div class="sektion-kopf">
+                    <div>
+                        <span class="eyebrow">Küche & Schank</span>
+                        <h2 class="sektion-titel">Bewusst kleine Karte. Mit Liebe frisch gekocht.</h2>
+                    </div>
+                    <p class="sektion-intro">
+                        Unsere warme Küche kocht Mittwoch & Donnerstag von 16:00 bis 21:00 Uhr sowie Freitag & Samstag bis 22:00 Uhr. Klick auf ein Foto für die Großansicht.
+                    </p>
+                </div>
+
+                <div class="karte-steuerleiste">
+                    <div class="kategorie-tabs" id="kategorieTabs" role="tablist">
+                        <button class="kat-tab aktiv" data-kat="hauptgerichte" id="tabHauptgerichte">Hauptgerichte & Waffeln</button>
+                        <button class="kat-tab" data-kat="vorspeisen" id="tabVorspeisen">Salate & Kleinigkeiten</button>
+                        <button class="kat-tab" data-kat="getraenke" id="tabGetraenke">Fassbier, Spritz & Wein</button>
+                        <button class="kat-tab" data-kat="desserts" id="tabDesserts">Süßes Finale</button>
+                    </div>
+
+                    <div class="ernaehrung-filter" id="ernaehrungFilter">
+                        <button class="filter-chip aktiv" data-filter="alle" id="filterAlle">Alle</button>
+                        <button class="filter-chip" data-filter="V" id="filterV">Vegetarisch (V)</button>
+                        <button class="filter-chip" data-filter="VG" id="filterVG">Vegan (VG)</button>
+                        <button class="filter-chip" data-filter="GF" id="filterGF">Glutenfrei (GF)</button>
+                    </div>
+                </div>
+
+                <div class="gerichte-grid" id="gerichteGrid" aria-live="polite"></div>
+
+                <div class="karte-hinweis">
+                    <span><strong>Legende:</strong> V = Vegetarisch · VG = Vegan · GF = Glutenfrei · Saisonale Wechsel vorbehalten.</span>
+                    <a href="https://www.instagram.com/herzblatt_koeln/" target="_blank" rel="noopener noreferrer" class="btn btn-umriss">Aktuelle Wochenspecials auf Instagram →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nolte Cristall Editorial -->
+        <section class="sektion nolte-sektion" id="nolte">
+            <div class="container nolte-grid">
+                <div class="nolte-text">
+                    <span class="eyebrow">Ehrenfelder Braugeschichte vom Fass</span>
+                    <h2 class="sektion-titel" style="color: #fff; margin-bottom: 20px;">Nolte Cristall – Köln kann mehr als Kölsch.</h2>
+                    <p>
+                        Bereits in den 1920er-Jahren wurde hier in Ehrenfeld in der traditionsreichen Sester-Brauerei von Hermann Sester „Cristall“ gebraut. Sein Enkel, Braumeister Paul Nolte, hat das fast vergessene Familienrezept wiederentdeckt und nach dem Reinheitsgebot neu aufgelegt.
+                    </p>
+                    <p>
+                        Im Glas leuchtet Nolte Cristall goldgelb und verbindet die schlanke Süffigkeit eines Hellen mit der spritzigen Frische und feinen Bitternote eines Pils. Daneben zapfen wir selbstverständlich auch frisches Kölsch, servieren unseren gelobten alkoholfreien Biergenuss und mixen den fruchtig-herben <strong>Herzblatt Spritz</strong>.
+                    </p>
+
+                    <div class="nolte-fakten">
+                        <div class="nolte-fakt">
+                            <strong>1920er</strong>
+                            <span>Ehrenfelder Familienrezept</span>
+                        </div>
+                        <div class="nolte-fakt">
+                            <strong>Untergärig</strong>
+                            <span>Zwischen Hellem & Pils</span>
+                        </div>
+                        <div class="nolte-fakt">
+                            <strong>Vom Fass</strong>
+                            <span>Eiskalt gezapft im Herzblatt</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nolte-foto-karte">
+                    <img src="Nolte.webp" alt="Frisch gezapftes Nolte Cristall im Originalglas">
+                </div>
+            </div>
+        </section>
+
+        <!-- Veedel-Leben, PubQuiz & Instagram -->
+        <section class="sektion" id="veedel">
+            <div class="container">
+                <div class="sektion-kopf">
+                    <div>
+                        <span class="eyebrow">Aus dem Veedel · @herzblatt_koeln</span>
+                        <h2 class="sektion-titel">Biergarten, PubQuiz & besondere Abende.</h2>
+                    </div>
+                    <p class="sektion-intro">
+                        Folge uns auf <a href="https://www.instagram.com/herzblatt_koeln/" target="_blank" rel="noopener noreferrer" style="color: var(--saphir); font-weight: 600; text-decoration: underline;">@herzblatt_koeln</a> für neue Saisonkarten, Quiz-Termine und Hof-Wetter.
+                    </p>
+                </div>
+
+                <div class="veedel-grid">
+                    <article class="veedel-karte">
+                        <div>
+                            <span class="veedel-meta">Versteckte Oase · ca. 90 Plätze</span>
+                            <h3>Der grüne Hinterhof-Biergarten</h3>
+                            <p style="margin-top: 10px;">
+                                Mitten in Ehrenfeld überrascht unser ruhiger Innenhof unter Bäumen. Perfekt für kühles Nolte Bier und Sommerabende abseits des Straßenlärms. Aus Rücksicht auf unsere Nachbarn feiern wir ab 22:00 Uhr drinnen an der Theke weiter.
+                            </p>
+                        </div>
+                        <span class="tag" style="align-self: flex-start;">Hunde herzlich willkommen</span>
+                    </article>
+
+                    <article class="veedel-karte">
+                        <div>
+                            <span class="veedel-meta">Regelmäßig dienstags · 19:30 Uhr</span>
+                            <h3>PubQuiz × Herzblatt</h3>
+                            <p style="margin-top: 10px;">
+                                Unser beliebter Quiz-Abend in der Schankwirtschaft: Rätseln, Lachen, Teamgeist und kalte Getränke von 19:30 bis ca. 21:45 Uhr. Auch an ruhigeren Abenden liegen Kniffel-Becher und Spiele jederzeit an der Theke bereit.
+                            </p>
+                        </div>
+                        <a href="https://www.instagram.com/herzblatt_koeln/" target="_blank" rel="noopener noreferrer" style="font-weight: 600; font-size: 0.88rem; color: var(--saphir);">Nächste Termine auf Instagram →</a>
+                    </article>
+
+                    <article class="veedel-karte">
+                        <div>
+                            <span class="veedel-meta">Exklusiv mietbar & Veedelsfeste</span>
+                            <h3>Private Feiern & Karneval</h3>
+                            <p style="margin-top: 10px;">
+                                Ob Geburtstag, Hochzeit, Sommerfest im Hof (ca. 90 Plätze) oder Weihnachtsfeier im Gastraum (ca. 50 Plätze) – oder unser Herzblatt-Karneval nach dem Motto: <em>„Et jeit nit drum, wie laut et es – sondern wie schön et sich anföhlt.“</em>
+                            </p>
+                        </div>
+                        <a href="#kontakt" style="font-weight: 600; font-size: 0.88rem; color: var(--saphir);">Veranstaltung anfragen →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Einblicke / Fotogalerie mit Originalbildern -->
+        <section class="sektion" id="galerie" style="padding-top: 0;">
+            <div class="container">
+                <div class="sektion-kopf">
+                    <div>
+                        <span class="eyebrow">Atmosphäre</span>
+                        <h2 class="sektion-titel">Echte Einblicke ins Herzblatt.</h2>
+                    </div>
+                    <p class="sektion-intro">Klick auf eine Aufnahme, um sie in voller Größe zu öffnen.</p>
+                </div>
+
+                <div class="galerie-mosaik">
+                    <figure class="mosaik-item gross" data-full="room.webp" data-title="Gastraum mit ca. 50 Sitzplätzen & Nolte-Leuchtkasten">
+                        <img src="room.webp" alt="Weitwinkel Gastraum Herzblatt">
+                        <figcaption class="mosaik-label">Unser Gastraum – ca. 50 Plätze</figcaption>
+                    </figure>
+                    <figure class="mosaik-item mittel" data-full="table.webp" data-title="Gedeckter Tisch am Fenster im Kerzenschein">
+                        <img src="table.webp" alt="Gedeckter Tisch am Fenster">
+                        <figcaption class="mosaik-label">Abendstimmung am Fenster</figcaption>
+                    </figure>
+                    <figure class="mosaik-item drittel" data-full="dish4.webp" data-title="Signature Kartoffelwaffel mit zartem Schmorgulasch">
+                        <img src="dish4.webp" alt="Kartoffelwaffel mit Schmorgulasch">
+                        <figcaption class="mosaik-label">Signature Kartoffelwaffel</figcaption>
+                    </figure>
+                    <figure class="mosaik-item drittel" data-full="dish3.webp" data-title="Gebratene Rote-Bete-Polenta mit buntem Grillgemüse">
+                        <img src="dish3.webp" alt="Rote-Bete-Polenta mit Grillgemüse">
+                        <figcaption class="mosaik-label">Rote-Bete-Polenta & Grillgemüse</figcaption>
+                    </figure>
+                    <figure class="mosaik-item drittel" data-full="dish1.webp" data-title="Knusprige Panade auf Blattspinat mit zitronigem Linsensalat">
+                        <img src="dish1.webp" alt="Knuspriges Schnitzel mit Linsensalat">
+                        <figcaption class="mosaik-label">Knusperpanade & Linsensalat</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Zeiten, Kontakt & Anfrageformular -->
+        <section class="sektion feiern-sektion" id="kontakt">
+            <div class="container">
+                <div class="sektion-kopf">
+                    <div>
+                        <span class="eyebrow">Besuch & Anfrage</span>
+                        <h2 class="sektion-titel">Öffnungszeiten, Kontakt & Feiern.</h2>
+                    </div>
+                    <p class="sektion-intro">
+                        Komm spontan auf ein frisch gezapftes Bier vorbei, ruf uns kurz an oder schick uns deine Anfrage für Gruppen und private Feiern.
+                    </p>
+                </div>
+
+                <div class="kontakt-layout">
+                    <div class="info-stapel">
+                        <div class="info-box">
+                            <h3>Öffnungs- & Küchenzeiten</h3>
+                            <ul class="zeiten-tabelle">
+                                <li>
+                                    <div>
+                                        <strong>Montag & Dienstag</strong>
+                                        <span class="zeiten-sub">Schankbetrieb & Drinks (Di: PubQuiz) · keine warme Küche</span>
+                                    </div>
+                                    <span>16:00 – 23:00 Uhr</span>
+                                </li>
+                                <li>
+                                    <div>
+                                        <strong>Mittwoch & Donnerstag</strong>
+                                        <span class="zeiten-sub">Schank- & Speisewirtschaft · Küche bis 21:00 Uhr</span>
+                                    </div>
+                                    <span>16:00 – 00:00 Uhr</span>
+                                </li>
+                                <li>
+                                    <div>
+                                        <strong>Freitag</strong>
+                                        <span class="zeiten-sub">Schank- & Speisewirtschaft · Küche bis 22:00 Uhr</span>
+                                    </div>
+                                    <span>16:00 – 00:00 Uhr</span>
+                                </li>
+                                <li>
+                                    <div>
+                                        <strong>Samstag</strong>
+                                        <span class="zeiten-sub">Schank- & Speisewirtschaft · Küche bis 22:00 Uhr</span>
+                                    </div>
+                                    <span>15:00 – 00:00 Uhr</span>
+                                </li>
+                                <li>
+                                    <div>
+                                        <strong>Sonntag</strong>
+                                        <span class="zeiten-sub">Ruhetag</span>
+                                    </div>
+                                    <span>Geschlossen</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="info-box">
+                            <h3>Adresse & Direktkontakt</h3>
+                            <p style="margin-bottom: 12px;">
+                                <strong>Herzblatt – Schank- und Speisewirtschaft</strong><br>
+                                Simrockstraße 2 · 50823 Köln-Ehrenfeld<br>
+                                <span style="font-size: 0.85rem; color: var(--gedaempft);">Seitenstraße nahe Subbelrather Str. & Venloer Str. (KVB Linien 3, 4, 5)</span>
+                            </p>
+                            <p style="margin-bottom: 16px;">
+                                <strong>Telefon:</strong> <a href="tel:+4922180132835" style="text-decoration: underline;">+49 221 80132835</a><br>
+                                <strong>E-Mail:</strong> <a href="mailto:xyzgastro@gmail.com" style="text-decoration: underline;">xyzgastro@gmail.com</a><br>
+                                <strong>Instagram:</strong> <a href="https://www.instagram.com/herzblatt_koeln/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">@herzblatt_koeln</a>
+                            </p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                <a href="tel:+4922180132835" class="btn btn-gold">Jetzt anrufen</a>
+                                <a href="https://maps.google.com/?q=Simrockstra%C3%9Fe+2,+50823+K%C3%B6ln" target="_blank" rel="noopener noreferrer" class="btn btn-umriss">Google Maps Route</a>
+                            </div>
+                            <p style="margin-top: 14px; font-size: 0.8rem; color: var(--gedaempft);">
+                                <strong>Hinweis zur Barrierefreiheit:</strong> Unser historisches Ladenlokal mit Hinterhof ist baulich bedingt leider nicht vollständig barrierefrei zugänglich. Sprecht uns vorab gerne telefonisch an.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="anfrage-formular-karte">
+                        <h3>Tisch- oder Event-Anfrage senden</h3>
+                        <p style="font-size: 0.92rem; color: var(--gedaempft);">
+                            Für kleine Runden, Gruppen ab 9 Personen oder die exklusive Miete von Gastraum (~50 Plätze) bzw. Hinterhof-Biergarten (~90 Plätze).
+                        </p>
+
+                        <form id="anfrageForm">
+                            <div class="form-raster">
+                                <div class="form-feld">
+                                    <label for="inpName">Dein Name *</label>
+                                    <input type="text" id="inpName" required placeholder="Vor- und Nachname">
+                                </div>
+                                <div class="form-feld">
+                                    <label for="inpEmail">E-Mail-Adresse *</label>
+                                    <input type="email" id="inpEmail" required placeholder="name@beispiel.de">
+                                </div>
+                                <div class="form-feld">
+                                    <label for="inpTel">Telefonnummer</label>
+                                    <input type="tel" id="inpTel" placeholder="z. B. 0170 1234567">
+                                </div>
+                                <div class="form-feld">
+                                    <label for="inpDatum">Wunschdatum *</label>
+                                    <input type="date" id="inpDatum" required>
+                                </div>
+                                <div class="form-feld">
+                                    <label for="inpGaeste">Personenanzahl *</label>
+                                    <input type="number" id="inpGaeste" min="2" max="140" required placeholder="z. B. 6">
+                                </div>
+                                <div class="form-feld">
+                                    <label for="inpAnlass">Art der Anfrage</label>
+                                    <select id="inpAnlass">
+                                        <option value="tisch">Tischreservierung (Abendessen / Drinks)</option>
+                                        <option value="pubquiz">Team-Tisch fürs Dienstags-PubQuiz</option>
+                                        <option value="hof">Sommerfest / Feier im Hinterhof (~90 Pl.)</option>
+                                        <option value="innen">Exklusive Feier im Gastraum (~50 Pl.)</option>
+                                    </select>
+                                </div>
+                                <div class="form-feld voll">
+                                    <label for="inpNachricht">Uhrzeit & besondere Wünsche *</label>
+                                    <textarea id="inpNachricht" rows="4" required placeholder="Gewünschte Uhrzeit, Anlass oder Wünsche zur Speisenauswahl..."></textarea>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-saphir" id="submitAnfrageBtn" style="width: 100%; margin-top: 18px;">Unverbindliche Anfrage absenden</button>
+                            <div class="form-erfolg" id="formErfolg" role="status">
+                                <strong>Herzlichen Dank für deine Nachricht!</strong> Wir haben deine Anfrage notiert und melden uns zeitnah bei dir zurück. Für kurzfristige Besuche heute Abend ruf uns am besten direkt unter 0221 80132835 an.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-oben">
+                <a href="#start" class="footer-logo" aria-label="Herzblatt nach oben">
+                    <img src="tranparent.webp" alt="Herzblatt Logo">
+                </a>
+                <div class="footer-links">
+                    <a href="https://www.instagram.com/herzblatt_koeln/" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Instagram (@herzblatt_koeln)</a>
+                    <button type="button" class="footer-link-btn" data-modal="impressumModal" id="openImpressumBtn">Impressum</button>
+                    <button type="button" class="footer-link-btn" data-modal="datenschutzModal" id="openDatenschutzBtn">Datenschutz</button>
+                </div>
+            </div>
+            <div class="footer-unten">
+                <span>© 2026 Herzblatt – Schank- und Speisewirtschaft (XYZ-Gastro GmbH)</span>
+                <span>Simrockstraße 2 · 50823 Köln-Ehrenfeld · Tel. +49 221 80132835</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Foto-Lightbox -->
+    <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+        <div class="modal-box lightbox-box">
+            <button type="button" class="modal-close" aria-label="Schließen">×</button>
+            <img id="lightboxImg" src="" alt="">
+            <div class="lightbox-meta">
+                <span id="lightboxTitle"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Impressum Modal -->
+    <div class="modal-backdrop" id="impressumModal" role="dialog" aria-modal="true" aria-labelledby="impressumHeading">
+        <div class="modal-box">
+            <button type="button" class="modal-close" aria-label="Schließen">×</button>
+            <h3 id="impressumHeading">Impressum</h3>
+            <p><strong>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</strong></p>
+            <h4>Betreiberin</h4>
+            <p>XYZ-Gastro GmbH<br>Sömmeringstraße 9<br>50823 Köln, Deutschland</p>
+            <h4>Betriebsstätte</h4>
+            <p>Herzblatt – Schank- und Speisewirtschaft<br>Simrockstraße 2<br>50823 Köln-Ehrenfeld</p>
+            <h4>Vertreten durch die Geschäftsführung</h4>
+            <p>Charly Alexander Mix, Nils Lenzen, Georg Schmitz-Behrenz</p>
+            <h4>Kontakt</h4>
+            <p>Telefon: +49 221 80132835<br>E-Mail: xyzgastro@gmail.com</p>
+            <h4>Registereintrag & Umsatzsteuer-ID</h4>
+            <p>Amtsgericht Köln · HRB 119932<br>USt-IdNr. gemäß § 27a UStG: DE369308521</p>
+        </div>
+    </div>
+
+    <!-- Datenschutz Modal -->
+    <div class="modal-backdrop" id="datenschutzModal" role="dialog" aria-modal="true" aria-labelledby="datenschutzHeading">
+        <div class="modal-box">
+            <button type="button" class="modal-close" aria-label="Schließen">×</button>
+            <h3 id="datenschutzHeading">Datenschutzhinweise</h3>
+            <p>Verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist die XYZ-Gastro GmbH, Sömmeringstraße 9, 50823 Köln (E-Mail: xyzgastro@gmail.com, Tel.: +49 221 80132835).</p>
+            <h4>Kontakt- und Reservierungsanfragen</h4>
+            <p>Wenn Sie uns per Formular, E-Mail oder Telefon kontaktieren, werden Ihre Angaben zwecks Bearbeitung der Anfrage sowie für den Fall von Anschlussfragen verarbeitet (Art. 6 Abs. 1 lit. b DSGVO).</p>
+            <h4>Externe Verlinkungen</h4>
+            <p>Unsere Seite enthält Links zu externen Diensten (Instagram, Google Maps). Beim Anklicken gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Live Wochentags-Status oben
+            const statusText = document.getElementById('liveStatusText');
+            const statusDot = document.getElementById('liveStatusDot');
+            const tag = new Date().getDay(); // 0 = So, 1 = Mo ...
+            const tagesInfos = {
+                0: { text: 'Sonntag: Heute Ruhetag · Ab Montag 16:00 Uhr wieder für euch da', ruhe: true },
+                1: { text: 'Montag: Heute 16:00 – 23:00 Uhr Schankbetrieb & Drinks', ruhe: false },
+                2: { text: 'Dienstag: Heute 16:00 – 23:00 Uhr Bar & PubQuiz ab 19:30 Uhr', ruhe: false },
+                3: { text: 'Mittwoch: Heute 16:00 – 00:00 Uhr · Warme Küche bis 21:00 Uhr', ruhe: false },
+                4: { text: 'Donnerstag: Heute 16:00 – 00:00 Uhr · Warme Küche bis 21:00 Uhr', ruhe: false },
+                5: { text: 'Freitag: Heute 16:00 – 00:00 Uhr · Warme Küche bis 22:00 Uhr', ruhe: false },
+                6: { text: 'Samstag: Heute 15:00 – 00:00 Uhr · Warme Küche bis 22:00 Uhr', ruhe: false }
+            };
+            const heute = tagesInfos[tag];
+            if (statusText && heute) {
+                statusText.querySelector('span:last-child').textContent = heute.text;
+                if (heute.ruhe && statusDot) statusDot.classList.add('ruhetag');
+            }
+
+            // 2. Sticky Header & Mobile Nav
+            const header = document.getElementById('siteHeader');
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('gescrollt', window.scrollY > 30);
+            }, { passive: true });
+
+            const burgerBtn = document.getElementById('burgerBtn');
+            const navListe = document.getElementById('navListe');
+            burgerBtn.addEventListener('click', () => {
+                const offen = navListe.classList.toggle('offen');
+                burgerBtn.setAttribute('aria-expanded', String(offen));
+            });
+            navListe.querySelectorAll('a').forEach(a => {
+                a.addEventListener('click', () => navListe.classList.remove('offen'));
+            });
+
+            // 3. Hero Slideshow
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.slide-dot');
+            const captionEl = document.getElementById('heroCaption');
+            let slideIdx = 0;
+
+            function zeigeSlide(idx) {
+                slides[slideIdx].classList.remove('aktiv');
+                dots[slideIdx].classList.remove('aktiv');
+                slideIdx = (idx + slides.length) % slides.length;
+                slides[slideIdx].classList.add('aktiv');
+                dots[slideIdx].classList.add('aktiv');
+                captionEl.textContent = slides[slideIdx].dataset.caption;
+            }
+
+            let slideTimer = setInterval(() => zeigeSlide(slideIdx + 1), 5200);
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    clearInterval(slideTimer);
+                    zeigeSlide(Number(dot.dataset.slide));
+                    slideTimer = setInterval(() => zeigeSlide(slideIdx + 1), 5200);
+                });
+            });
+
+            // 4. Speisekarte mit Originalbildern & authentischen Herzblatt-Gerichten
+            const speisekarte = {
+                hauptgerichte: [
+                    {
+                        name: 'Herzhafte Kartoffelwaffel & Schmorgulasch',
+                        preis: '19,80 €',
+                        text: 'Unser Signature-Gericht: Frisch gebackene, knusprige Kartoffelwaffel mit zart geschmortem Rindergulasch in kräftiger Jus, Kräuteröl und Schnittlauch.',
+                        bild: 'dish4.webp',
+                        tags: [],
+                        signature: true
+                    },
+                    {
+                        name: 'Kartoffelwaffel mit veganem Herzblatt-Gulasch',
+                        preis: '17,90 €',
+                        text: 'Knusprige Kartoffelwaffel, getoppt mit unserem dunkel geschmorten, würzigen veganen Gulasch, Tomatenwürfeln und frischem Kräuteröl.',
+                        bild: 'dish4.webp',
+                        tags: ['V', 'VG'],
+                        signature: true
+                    },
+                    {
+                        name: 'Knuspriges Sellerieschnitzel & Linsensalat',
+                        preis: '16,90 €',
+                        text: 'In goldbrauner Kräuter-Knusperpanade auf jungem Blattspinat, serviert mit zitronigem Linsensalat-Türmchen und frischer Limette.',
+                        bild: 'dish1.webp',
+                        tags: ['V', 'VG']
+                    },
+                    {
+                        name: 'Gebratene Rote-Bete-Polenta & Grillgemüse',
+                        preis: '17,40 €',
+                        text: 'Hausgemachte Rote-Bete-Polenta-Ecken mit bissfestem Ofen- und Grillgemüse (Brokkoli, Paprika, Champignons) und aufgeschlagener pflanzlicher Kräuter-Crème.',
+                        bild: 'dish3.webp',
+                        tags: ['V', 'VG', 'GF']
+                    },
+                    {
+                        name: 'Knusprig gebackenes Filet / Wiener Schnitzel',
+                        preis: '21,50 €',
+                        text: 'Goldbraun in der Pfanne ausgebacken, wahlweise klassisch mit lauwarmem Kartoffel-Gurkensalat oder Limetten-Kräutersalat.',
+                        bild: 'dish1.webp',
+                        tags: []
+                    }
+                ],
+                vorspeisen: [
+                    {
+                        name: 'Großer Herzblatt-Marktsalat & Krustenbrot',
+                        preis: '13,90 €',
+                        text: 'Knackige Saison-Blattsalate mit gerösteten Sonnenblumenkernen, bunter Paprika, überbackenem Käsetaler und frischem Ehrenfelder Körner-Krustenbrot.',
+                        bild: 'dish2.webp',
+                        tags: ['V']
+                    },
+                    {
+                        name: 'Rote-Bete-Vorspeise & Kräuter-Crème',
+                        preis: '9,50 €',
+                        text: 'Kleine Portion unserer gerösteten Rote-Bete-Ecken mit mariniertem Grillgemüse und pflanzlichem Kräuter-Dip.',
+                        bild: 'dish3.webp',
+                        tags: ['V', 'VG', 'GF']
+                    },
+                    {
+                        name: 'Ehrenfelder Sauerteigbrot & Dips',
+                        preis: '7,50 €',
+                        text: 'Ofenfrisches Krustenbrot zum Teilen mit aufgeschlagener Kräutercreme, Rote-Bete-Hummus und Meersalzflocken.',
+                        bild: 'dish2.webp',
+                        tags: ['V', 'VG']
+                    },
+                    {
+                        name: 'Halver Hahn „Herzblatt-Art“',
+                        preis: '8,50 €',
+                        text: 'Kölsches Röggelchen mit gereiftem Gouda, Senf, eingelegten roten Zwiebeln und Gewürzgurke.',
+                        bild: '',
+                        tags: ['V']
+                    }
+                ],
+                getraenke: [
+                    {
+                        name: 'Nolte Cristall vom Fass',
+                        preis: '3,80 € / 5,40 €',
+                        text: '0,3 l oder 0,5 l · Untergärige Ehrenfelder Brautradition nach 1920er Familienrezept – goldgelb, schlank, spritzig und fein gehopft.',
+                        bild: 'Nolte.webp',
+                        tags: ['V', 'VG'],
+                        signature: true
+                    },
+                    {
+                        name: 'Herzblatt Spritz',
+                        preis: '7,80 €',
+                        text: 'Unser Haus-Aperitif im Hinterhof und an der Bar: feinherb, fruchtig auf Eis mit Prosecco, Soda und frischer Zitrusnote.',
+                        bild: 'table.webp',
+                        tags: ['V', 'VG', 'GF']
+                    },
+                    {
+                        name: 'Frisch gezapftes Kölsch (0,2 l) & Alkoholfreies Bier',
+                        preis: '2,40 € / 3,60 €',
+                        text: 'Klassisch gezapfte Stange Kölsch sowie unser von Gästen besonders gelobtes alkoholfreies Bier.',
+                        bild: 'Nolte.webp',
+                        tags: ['V', 'VG']
+                    },
+                    {
+                        name: 'Ausgewählte Winzerweine & Hauslimonade',
+                        preis: 'ab 4,80 €',
+                        text: 'Offene Weiß-, Rosé- und Rotweine auf dem Holztisch serviert sowie hausgemachte Zitronen-Rosmarin-Limonade.',
+                        bild: 'table.webp',
+                        tags: ['V', 'VG', 'GF']
+                    }
+                ],
+                desserts: [
+                    {
+                        name: 'Dunkles veganes Schokoladen-Mousse',
+                        preis: '7,90 €',
+                        text: 'Luftig aufgeschlagen aus feiner Zartbitterschokolade mit marinierten Beeren und geröstetem Krokant.',
+                        bild: '',
+                        tags: ['V', 'VG', 'GF']
+                    },
+                    {
+                        name: 'Lauwarmer Apfelstrudel',
+                        preis: '7,80 €',
+                        text: 'Mit gerösteten Mandelblättchen, feiner Zimtnote und cremiger Bourbon-Vanillesoße.',
+                        bild: '',
+                        tags: ['V']
+                    }
+                ]
+            };
+
+            let aktiveKat = 'hauptgerichte';
+            let aktiverFilter = 'alle';
+            const grid = document.getElementById('gerichteGrid');
+
+            function oeffneLightbox(src, titel) {
+                const modal = document.getElementById('lightboxModal');
+                document.getElementById('lightboxImg').src = src;
+                document.getElementById('lightboxImg').alt = titel;
+                document.getElementById('lightboxTitle').textContent = titel;
+                modal.classList.add('offen');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function renderKarte() {
+                const eintraege = (speisekarte[aktiveKat] || []).filter(g =>
+                    aktiverFilter === 'alle' ? true : g.tags.includes(aktiverFilter)
+                );
+
+                if (!eintraege.length) {
+                    grid.innerHTML = '<p style="grid-column:1/-1; color:var(--gedaempft); padding:20px 0;">Für diesen Filter gibt es in dieser Kategorie aktuell keinen Eintrag – sprich unser Team gerne vor Ort an, wir passen vieles frisch für dich an!</p>';
+                    return;
+                }
+
+                grid.innerHTML = '';
+                eintraege.forEach(item => {
+                    const art = document.createElement('article');
+                    art.className = 'gericht-karte' + (item.bild ? '' : ' ohne-bild');
+
+                    const tagsHtml = [
+                        item.signature ? '<span class="tag tag-signature">Herzblatt Signature</span>' : '',
+                        ...item.tags.map(t => `<span class="tag ${t === 'VG' ? 'tag-vg' : ''}">${t}</span>`)
+                    ].join('');
+
+                    art.innerHTML = `
+                        ${item.bild ? `
+                            <button type="button" class="gericht-bild-btn" aria-label="${item.name} vergrößern">
+                                <img src="${item.bild}" alt="${item.name}" loading="lazy">
+                                <span class="zoom-badge">Foto +</span>
+                            </button>
+                        ` : ''}
+                        <div>
+                            <div class="gericht-kopf">
+                                <h3 class="gericht-titel">${item.name}</h3>
+                                <span class="gericht-preis">${item.preis}</span>
+                            </div>
+                            <p class="gericht-text">${item.text}</p>
+                            <div class="tag-reihe">${tagsHtml}</div>
+                        </div>
+                    `;
+
+                    if (item.bild) {
+                        art.querySelector('.gericht-bild-btn').addEventListener('click', () => {
+                            oeffneLightbox(item.bild, `${item.name} (${item.preis})`);
+                        });
+                    }
+                    grid.appendChild(art);
+                });
+            }
+
+            document.querySelectorAll('.kat-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    aktiveKat = btn.dataset.kat;
+                    document.querySelectorAll('.kat-tab').forEach(b => b.classList.toggle('aktiv', b === btn));
+                    renderKarte();
+                });
+            });
+
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    aktiverFilter = chip.dataset.filter;
+                    document.querySelectorAll('.filter-chip').forEach(c => c.classList.toggle('aktiv', c === chip));
+                    renderKarte();
+                });
+            });
+
+            renderKarte();
+
+            // 5. Galerie-Mosaik Lightbox
+            document.querySelectorAll('.mosaik-item').forEach(fig => {
+                fig.addEventListener('click', () => {
+                    oeffneLightbox(fig.dataset.full, fig.dataset.title);
+                });
+            });
+
+            // 6. Modals schließen & öffnen
+            document.querySelectorAll('[data-modal]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const m = document.getElementById(btn.dataset.modal);
+                    if (m) {
+                        m.classList.add('offen');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+
+            function schliesseModals() {
+                document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('offen'));
+                document.body.style.overflow = '';
+            }
+
+            document.querySelectorAll('.modal-backdrop').forEach(m => {
+                m.querySelector('.modal-close').addEventListener('click', schliesseModals);
+                m.addEventListener('click', e => { if (e.target === m) schliesseModals(); });
+            });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') schliesseModals(); });
+
+            // 7. Formular-Bestätigung
+            const form = document.getElementById('anfrageForm');
+            const erfolg = document.getElementById('formErfolg');
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                erfolg.classList.add('sichtbar');
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
