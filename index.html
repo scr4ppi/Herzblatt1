@@ -424,8 +424,8 @@
         }
 
         /* ==========================================================================
-           3B. WANDERNDE ÜBERSCHRIFT (FLIEGT IM BOGEN ÜBER DEN RECHTEN RAND ZUR NÄCHSTEN)
-           Keine doppelte Überschrift – die echte Überschrift reist selbst weiter
+           3B. WANDERNDE ÜBERSCHRIFT (DESKTOP >= 1280px: RECHTER RAND + KURZ TRANSPARENT)
+               & EIGENE IN-PLACE MORPH-ANIMATION FÜR MOBIL & TABLET (< 1280px)
            ========================================================================== */
         .wander-titel {
             position: fixed;
@@ -437,9 +437,9 @@
             place-items: center;
             visibility: hidden;
             opacity: 0;
-            padding: 8px 20px;
-            border-radius: 999px;
-            border: 1px solid transparent;
+            background: transparent;
+            border: none;
+            box-shadow: none;
             transform-origin: center center;
             will-change: transform, opacity;
         }
@@ -452,19 +452,53 @@
             line-height: 1.25;
             color: var(--blau);
             text-align: center;
+            white-space: nowrap;
             will-change: transform, opacity, filter, letter-spacing;
+        }
+
+        /* Mobil & Tablet (< 1280px): Kein Überfliegen von Text – stattdessen sanftes
+           In-Place Scroll-Morphing direkt an der Überschrift mit Goldbeige-Akzentlinie */
+        @media (max-width: 1279px) {
+            .wander-titel {
+                display: none !important;
+            }
+
+            .sektion-titel {
+                position: relative;
+                display: inline-block;
+                will-change: transform, opacity, filter;
+            }
+
+            .sektion-titel::after {
+                content: "";
+                display: block;
+                height: 2.5px;
+                width: var(--titel-linie, 0%);
+                max-width: 84px;
+                margin: 10px auto 0;
+                border-radius: 999px;
+                background: linear-gradient(90deg, var(--gold), var(--blau));
+                transition: width 0.2s ease-out;
+            }
+
+            #ueber-uns .sektion-titel::after {
+                margin-left: 0;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
             .wander-titel {
                 display: none !important;
             }
+            .sektion-titel,
+            .sektion-eyebrow,
             .brand-logo,
             .brand-logo-img {
                 animation: none !important;
                 transition: none !important;
                 transform: none !important;
                 filter: none !important;
+                opacity: 1 !important;
             }
         }
 
@@ -4175,14 +4209,53 @@
                     a.classList.toggle('aktiv', a.getAttribute('href') === `#${ziele[navIdx].id}`);
                 });
 
+                // Reduzierte Bewegung: alles statisch & klar sichtbar
                 if (reduziertBewegung || !wanderTitel || !wanderAlt || !wanderNeu || layoutDaten.length !== ziele.length) {
-                    ziele.forEach(z => { z.h2.style.opacity = '1'; });
+                    ziele.forEach(z => {
+                        z.h2.style.opacity = '1';
+                        z.h2.style.transform = '';
+                        z.h2.style.filter = '';
+                    });
                     if (wanderTitel) {
                         wanderTitel.style.visibility = 'hidden';
                         wanderTitel.style.opacity = '0';
                     }
                     return;
                 }
+
+                // MOBIL & TABLET (< 1280px): Kein Überfliegen von Text oder Karten!
+                // Stattdessen sanftes In-Place Scroll-Morphing + animierte Goldbeige-Akzentlinie direkt am Platz.
+                if (vw < 1280) {
+                    wanderTitel.style.visibility = 'hidden';
+                    wanderTitel.style.opacity = '0';
+
+                    ziele.forEach(z => {
+                        const rect = z.h2.getBoundingClientRect();
+                        if (rect.bottom < -120 || rect.top > vh + 120) {
+                            z.h2.style.opacity = '0.2';
+                            z.h2.style.setProperty('--titel-linie', '0%');
+                            return;
+                        }
+                        const norm = ((rect.top + rect.height / 2) - vh * 0.42) / (vh * 0.52);
+                        const dist = Math.min(1, Math.abs(norm));
+                        const fokus = smoothstep(1 - dist);
+                        const blur = (1 - fokus) * 4.5;
+                        const ty = norm * 16;
+                        const scale = 0.93 + fokus * 0.07;
+
+                        z.h2.style.opacity = (0.28 + fokus * 0.72).toFixed(3);
+                        z.h2.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+                        z.h2.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : 'none';
+                        z.h2.style.setProperty('--titel-linie', `${Math.round(fokus * 100)}%`);
+                    });
+                    return;
+                }
+
+                // DESKTOP (>= 1280px): Mobil-Styles sauber zurücksetzen
+                ziele.forEach(z => {
+                    z.h2.style.transform = '';
+                    z.h2.style.filter = '';
+                });
 
                 // Prüfen, ob wir uns gerade im Flug zwischen Überschrift i und i+1 befinden
                 let flugIdx = -1;
@@ -4198,7 +4271,6 @@
                     wanderTitel.style.visibility = 'hidden';
                     wanderTitel.style.opacity = '0';
 
-                    // Bestimmen, welche Sektion aktuell erreicht ist
                     let ruheIdx = 0;
                     for (let i = 0; i < flugFenster.length; i++) {
                         if (scrollY >= flugFenster[i].endS) {
@@ -4207,27 +4279,22 @@
                     }
 
                     ziele.forEach((z, idx) => {
-                        // Bereits erreichte & aktuelle Überschrift sichtbar; zukünftige warten auf den Anflug
                         z.h2.style.opacity = idx <= ruheIdx ? '1' : '0';
                     });
                     return;
                 }
 
-                // FLUGPHASE: Überschrift flugIdx hebt ab, schwingt im Bogen über den rechten Rand
-                // und verwandelt sich dynamisch in Überschrift flugIdx + 1!
+                // DESKTOP-FLUGPHASE (3 Phasen):
+                // 1) Abflug (0..0.24): kurz transparent über Inhalt nach ganz rechts außen + 90° drehen
+                // 2) Rand-Flug (0.24..0.76): schmal vertikal im freien rechten Rand entlanggleiten & morphen
+                // 3) Landung (0.76..1.0): kurz transparent zurückschwingen & exakt auf Ziel-h2 aufsetzen
                 const f = flugFenster[flugIdx];
                 const a = layoutDaten[flugIdx];
                 const b = layoutDaten[flugIdx + 1];
-                const rawP = (scrollY - f.startS) / Math.max(1, f.endS - f.startS);
-                const p = smoothstep(rawP);
+                const p = Math.max(0, Math.min(1, (scrollY - f.startS) / Math.max(1, f.endS - f.startS)));
 
-                // Echte Start- & Ziel-Überschrift während des Flugs ausblenden (niemals doppelt!)
                 ziele.forEach((z, idx) => {
-                    if (idx === flugIdx || idx >= flugIdx + 1) {
-                        z.h2.style.opacity = '0';
-                    } else {
-                        z.h2.style.opacity = '1';
-                    }
+                    z.h2.style.opacity = (idx === flugIdx || idx >= flugIdx + 1) ? '0' : '1';
                 });
 
                 const paarKey = `${flugIdx}-${flugIdx + 1}`;
@@ -4237,55 +4304,76 @@
                     wanderNeu.textContent = ziele[flugIdx + 1].text;
                     wanderAlt.style.fontSize = a.fontSize;
                     wanderAlt.style.textAlign = a.textAlign;
-                    wanderAlt.style.width = `${Math.ceil(a.width)}px`;
                     wanderNeu.style.fontSize = b.fontSize;
                     wanderNeu.style.textAlign = b.textAlign;
-                    wanderNeu.style.width = `${Math.ceil(b.width)}px`;
                 }
 
-                // Quadratischer Bézier-Bogen: Startplatz (P0) -> rechter Rand (P1) -> exakter Zielplatz (P2)
+                // Zweizeilige Start-Überschrift (#ueber-uns) nur beim direkten Abflug umbrechen, am Rand einzeilig schmal
+                const istAmRand = p > 0.14 && p < 0.86;
+                wanderAlt.style.whiteSpace = istAmRand ? 'nowrap' : 'normal';
+                wanderAlt.style.width = istAmRand ? 'auto' : `${Math.ceil(a.width)}px`;
+                wanderNeu.style.whiteSpace = istAmRand ? 'nowrap' : 'normal';
+                wanderNeu.style.width = istAmRand ? 'auto' : `${Math.ceil(b.width)}px`;
+
                 const p0x = a.cx;
                 const p0y = a.cy - f.startS;
                 const p2x = b.cx;
-                const p2y = b.cy - scrollY; // Live-Zielposition für punktgenaue Landung!
+                const p2y = b.cy - scrollY;
 
-                const istMobil = vw < 768;
-                const cx = istMobil ? vw * 0.78 : Math.min(vw - 60, vw * 0.96);
-                const cy = vh * 0.48;
+                // Ganz weit rechts in den freien Weißraum außerhalb des 1180px-Containers!
+                const randX = vw - 36;
+                const randStartY = vh * 0.34;
+                const randEndY = vh * 0.64;
 
-                const inv = 1 - p;
-                const bx = inv * inv * p0x + 2 * inv * p * cx + p * p * p2x;
-                const by = inv * inv * p0y + 2 * inv * p * cy + p * p * p2y;
+                let x, y, scale, rot, gesamtOp, m;
 
-                // Verspielter Schwung & sanftes Verkleinern entlang des rechten Bogens
-                const bogen = Math.sin(p * Math.PI); // 0 an Start & Ziel, 1 am rechten Scheitelpunkt
-                const schlenkerX = Math.sin(p * Math.PI * 3) * (istMobil ? 6 : 16) * bogen;
-                const scale = 1 - bogen * (istMobil ? 0.36 : 0.32);
-                const rot = Math.sin(p * Math.PI * 2) * (istMobil ? 3.5 : 5.5);
+                if (p < 0.24) {
+                    // Phase 1: Abflug – kurz transparent beim Überqueren des Textes
+                    const q = smoothstep(p / 0.24);
+                    x = p0x + (randX - p0x) * q;
+                    y = p0y + (randStartY - p0y) * q;
+                    scale = 1 - q * 0.56;       // 1.0 -> 0.44
+                    rot = q * 90;               // 0° -> 90° vertikal
+                    // Transparenz-Delle (1.0 -> 0.14 über Text -> 0.82 am freien rechten Rand)
+                    gesamtOp = 1 - Math.sin(q * Math.PI) * 0.86 - q * 0.18;
+                    m = 0;
+                } else if (p <= 0.76) {
+                    // Phase 2: Frei im leeren rechten Rand entlanggleiten & dynamisch verwandeln
+                    const r = (p - 0.24) / 0.52;
+                    x = randX + Math.sin(r * Math.PI * 2) * 4;
+                    y = randStartY + (randEndY - randStartY) * r;
+                    scale = 0.44;
+                    rot = 90 + Math.sin(r * Math.PI * 2) * 2.5;
+                    gesamtOp = 0.82;
+                    m = smoothstep(r);
+                } else {
+                    // Phase 3: Landung – kurz transparent beim Zurückschwingen, dann 100% klar am Zielplatz
+                    const q = smoothstep((p - 0.76) / 0.24);
+                    x = randX + (p2x - randX) * q;
+                    y = randEndY + (p2y - randEndY) * q;
+                    scale = 0.44 + q * 0.56;    // 0.44 -> 1.0
+                    rot = (1 - q) * 90;         // 90° -> 0° waagerecht
+                    gesamtOp = 0.82 - Math.sin(q * Math.PI) * 0.68 + q * 0.18;
+                    m = 1;
+                }
 
                 wanderTitel.style.visibility = 'visible';
-                wanderTitel.style.opacity = '1';
-                wanderTitel.style.backgroundColor = `rgba(255, 253, 249, ${(bogen * 0.88).toFixed(3)})`;
-                wanderTitel.style.borderColor = `rgba(212, 170, 112, ${(bogen * 0.52).toFixed(3)})`;
-                wanderTitel.style.boxShadow = bogen > 0.04
-                    ? `0 10px 28px rgba(11, 37, 69, ${(bogen * 0.12).toFixed(3)})`
-                    : 'none';
-                wanderTitel.style.transform = `translate3d(${(bx + schlenkerX).toFixed(1)}px, ${by.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+                wanderTitel.style.opacity = Math.max(0.12, Math.min(1, gesamtOp)).toFixed(3);
+                wanderTitel.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
 
-                // Dynamisches Morphing (Alt -> Neu) mitten im Bogen am rechten Rand
-                const m = smoothstep((p - 0.18) / 0.64);
+                // Dynamisches Morphing (Alt -> Neu) mitten im freien rechten Rand
                 const altOp = Math.pow(1 - m, 1.2);
                 const neuOp = Math.pow(m, 1.2);
 
                 wanderAlt.style.opacity = altOp.toFixed(3);
-                wanderAlt.style.filter = m > 0.02 ? `blur(${(m * 7).toFixed(2)}px)` : 'none';
-                wanderAlt.style.transform = `translate3d(0, ${(-m * 10).toFixed(1)}px, 0)`;
-                wanderAlt.style.letterSpacing = `${(m * 0.06).toFixed(3)}em`;
+                wanderAlt.style.filter = m > 0.02 ? `blur(${(m * 6).toFixed(2)}px)` : 'none';
+                wanderAlt.style.transform = `translate3d(0, ${(-m * 8).toFixed(1)}px, 0)`;
+                wanderAlt.style.letterSpacing = `${(m * 0.05).toFixed(3)}em`;
 
                 wanderNeu.style.opacity = neuOp.toFixed(3);
-                wanderNeu.style.filter = (1 - m) > 0.02 ? `blur(${((1 - m) * 7).toFixed(2)}px)` : 'none';
-                wanderNeu.style.transform = `translate3d(0, ${((1 - m) * 10).toFixed(1)}px, 0)`;
-                wanderNeu.style.letterSpacing = `${((1 - m) * 0.06).toFixed(3)}em`;
+                wanderNeu.style.filter = (1 - m) > 0.02 ? `blur(${((1 - m) * 6).toFixed(2)}px)` : 'none';
+                wanderNeu.style.transform = `translate3d(0, ${((1 - m) * 8).toFixed(1)}px, 0)`;
+                wanderNeu.style.letterSpacing = `${((1 - m) * 0.05).toFixed(3)}em`;
             }
 
             let scrollTicking = false;
