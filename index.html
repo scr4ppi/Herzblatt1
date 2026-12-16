@@ -1564,6 +1564,41 @@
             color: var(--text-gedaempft);
         }
 
+        .kalender-status-pill.geschlossen {
+            background-color: rgba(155, 44, 44, 0.13);
+            color: #8A2424;
+        }
+
+        .kalender-tag.geschlossen {
+            background-color: rgba(155, 44, 44, 0.08);
+            color: #8A2424;
+            font-weight: 600;
+        }
+
+        .kalender-tag.geschlossen::after {
+            content: "";
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: #9B2C2C;
+            position: absolute;
+            bottom: 4px;
+        }
+
+        .kalender-tag.geschlossen.ausgewaehlt {
+            background-color: #8A2424;
+            color: #FFFFFF;
+            border-color: #8A2424;
+        }
+
+        .kalender-tag.geschlossen.ausgewaehlt::after {
+            background-color: var(--creme-akzent);
+        }
+
+        .kal-dot-geschlossen {
+            background-color: #9B2C2C;
+        }
+
         .kalender-detail-titel {
             font-size: 1.42rem;
             color: var(--blau);
@@ -1601,6 +1636,179 @@
         .kalender-detail-fuss .btn {
             padding: 9px 18px;
             font-size: 0.84rem;
+        }
+
+        /* Verstecktes Team-Panel (nur über #team oder 5x Klick im Footer erreichbar) */
+        .team-modal-box {
+            max-width: 660px;
+        }
+
+        .team-hinweis {
+            font-size: 0.86rem;
+            color: var(--text-gedaempft);
+            margin-bottom: 18px;
+        }
+
+        .team-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .team-preset-btn {
+            padding: 7px 13px;
+            border-radius: 999px;
+            border: 1px solid rgba(11, 37, 69, 0.2);
+            background-color: var(--creme-bg);
+            color: var(--blau);
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .team-preset-btn:hover {
+            background-color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .team-preset-btn.preset-rot {
+            border-color: rgba(155, 44, 44, 0.35);
+            color: #8A2424;
+            background-color: rgba(155, 44, 44, 0.06);
+        }
+
+        .team-preset-btn.preset-rot:hover {
+            background-color: #8A2424;
+            color: #FFFFFF;
+        }
+
+        .team-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .team-form-grid .form-gruppe.voll {
+            grid-column: 1 / -1;
+        }
+
+        .team-form-grid textarea {
+            min-height: 78px;
+        }
+
+        .team-aktionen {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .team-status {
+            display: none;
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.86rem;
+        }
+
+        .team-status.erfolg {
+            display: block;
+            background-color: rgba(27, 94, 32, 0.12);
+            border: 1px solid rgba(27, 94, 32, 0.3);
+            color: #164d1a;
+        }
+
+        .team-status.fehler {
+            display: block;
+            background-color: rgba(155, 44, 44, 0.1);
+            border: 1px solid rgba(155, 44, 44, 0.3);
+            color: #8A2424;
+        }
+
+        .team-eintraege-wrap {
+            margin-top: 26px;
+            padding-top: 18px;
+            border-top: 1px solid var(--linie);
+        }
+
+        .team-eintraege-liste {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .team-eintrag-zeile {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            background-color: var(--creme-bg);
+            border: 1px solid var(--linie);
+        }
+
+        .team-eintrag-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-size: 0.86rem;
+        }
+
+        .team-eintrag-info strong {
+            color: var(--blau);
+        }
+
+        .team-eintrag-info span {
+            font-size: 0.78rem;
+            color: var(--text-gedaempft);
+        }
+
+        .team-eintrag-btns {
+            display: inline-flex;
+            gap: 6px;
+        }
+
+        .team-mini-btn {
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid rgba(11, 37, 69, 0.2);
+            background-color: var(--weiss-warm);
+            color: var(--blau);
+            font-size: 0.76rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .team-mini-btn:hover {
+            background-color: var(--blau);
+            color: var(--creme-bg);
+        }
+
+        .team-mini-btn.loeschen {
+            border-color: rgba(155, 44, 44, 0.35);
+            color: #8A2424;
+        }
+
+        .team-mini-btn.loeschen:hover {
+            background-color: #8A2424;
+            color: #FFFFFF;
+        }
+
+        @media (max-width: 600px) {
+            .team-form-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* ==========================================================================
@@ -2721,6 +2929,7 @@
                         <div class="kalender-tage" id="kalenderTage" role="grid" aria-label="Tage im Monat"></div>
 
                         <div class="kalender-legende">
+                            <span><i class="kal-dot kal-dot-geschlossen"></i> Geschlossene Gesellschaft</span>
                             <span><i class="kal-dot kal-dot-event"></i> Event / Special</span>
                             <span><i class="kal-dot kal-dot-snack"></i> Dienstags-Snackkarte</span>
                             <span><i class="kal-dot kal-dot-ruhe"></i> Ruhetag (So &amp; Mo)</span>
@@ -3054,7 +3263,7 @@
             </div>
 
             <div class="footer-bottom">
-                <span>© <span id="aktuellesJahr">2026</span> Herzblatt – Schank- und Speisewirtschaft (XYZ-Gastro GmbH)</span>
+                <span id="footerCopyright">© <span id="aktuellesJahr">2026</span> Herzblatt – Schank- und Speisewirtschaft (XYZ-Gastro GmbH)</span>
                 <span>Simrockstraße 2 · 50823 Köln</span>
             </div>
         </div>
@@ -3178,6 +3387,99 @@
                 Sömmeringstraße 9, 50823 Köln<br>
                 E-Mail: xyzgastro@gmail.com · Telefon: +49 221 80132835
             </p>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         VERSTECKTES TEAM-PANEL (KALENDER-VERWALTUNG, KEIN SICHTBARER LINK)
+         Öffnet sich nur über #team in der URL oder 5x schnelles Klicken aufs ©
+         ====================================================================== -->
+    <div class="modal-backdrop" id="teamModal" role="dialog" aria-modal="true" aria-labelledby="teamModalTitel">
+        <div class="modal-box team-modal-box">
+            <button type="button" class="modal-close" aria-label="Schließen">×</button>
+            <h3 id="teamModalTitel">Herzblatt Team-Kalender</h3>
+
+            <!-- Ansicht 1: Passwort-Login -->
+            <div id="teamLoginAnsicht">
+                <p class="team-hinweis">
+                    Interner Bereich für das Herzblatt-Team. Trag hier ganz unkompliziert eine Geschlossene Gesellschaft,
+                    besondere Events oder geänderte Öffnungszeiten ein – die Änderungen erscheinen sofort im Kalender.
+                </p>
+                <form id="teamLoginForm" autocomplete="off">
+                    <div class="form-gruppe" style="margin-bottom: 14px;">
+                        <label for="teamPasswort">Team-Passwort</label>
+                        <input type="password" id="teamPasswort" placeholder="Passwort eingeben" required>
+                    </div>
+                    <button type="submit" class="btn btn-blau" id="teamLoginBtn">Anmelden</button>
+                    <div class="team-status" id="teamLoginFehler" role="alert"></div>
+                </form>
+            </div>
+
+            <!-- Ansicht 2: Termine anlegen, bearbeiten & löschen -->
+            <div id="teamEditorAnsicht" style="display: none;">
+                <p class="team-hinweis">
+                    Wähle einfach ein Datum und eine Schnellvorlage (oder trag eigene Infos ein) und klick auf „Termin speichern“.
+                </p>
+
+                <div class="team-presets" aria-label="Schnellvorlagen">
+                    <button type="button" class="team-preset-btn preset-rot" data-preset="geschlossen">Geschlossene Gesellschaft</button>
+                    <button type="button" class="team-preset-btn" data-preset="event">Besonderes Event</button>
+                    <button type="button" class="team-preset-btn" data-preset="offen">Geänderte Zeiten</button>
+                    <button type="button" class="team-preset-btn" data-preset="ruhe">Extra Ruhetag</button>
+                </div>
+
+                <form id="teamTerminForm">
+                    <div class="team-form-grid">
+                        <div class="form-gruppe">
+                            <label for="teamDatum">Datum *</label>
+                            <input type="date" id="teamDatum" required>
+                        </div>
+
+                        <div class="form-gruppe">
+                            <label for="teamTyp">Kategorie</label>
+                            <select id="teamTyp">
+                                <option value="geschlossen">Geschlossene Gesellschaft</option>
+                                <option value="event">Event / Special</option>
+                                <option value="offen">Geänderte Öffnungszeiten</option>
+                                <option value="snack">Snackkarte / Aktion</option>
+                                <option value="ruhe">Extra Ruhetag</option>
+                            </select>
+                        </div>
+
+                        <div class="form-gruppe">
+                            <label for="teamStatusLabel">Status-Badge</label>
+                            <input type="text" id="teamStatusLabel" maxlength="60" placeholder="z. B. Geschlossene Gesellschaft">
+                        </div>
+
+                        <div class="form-gruppe">
+                            <label for="teamTitel">Überschrift *</label>
+                            <input type="text" id="teamTitel" maxlength="120" placeholder="z. B. Geschlossene Gesellschaft" required>
+                        </div>
+
+                        <div class="form-gruppe voll">
+                            <label for="teamZeiten">Zeiten / Kurzinfo</label>
+                            <input type="text" id="teamZeiten" maxlength="120" placeholder="z. B. Heute leider kein regulärer Betrieb">
+                        </div>
+
+                        <div class="form-gruppe voll">
+                            <label for="teamBeschreibung">Hinweis für Gäste</label>
+                            <textarea id="teamBeschreibung" maxlength="500" placeholder="z. B. An diesem Tag feiern wir in geschlossener Gesellschaft. Ab dem nächsten Öffnungstag sind wir wieder wie gewohnt für euch da!"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="team-aktionen">
+                        <button type="submit" class="btn btn-blau" id="teamSpeichernBtn">Termin speichern</button>
+                        <button type="button" class="btn btn-outline-dunkel" id="teamAbmeldenBtn">Abmelden</button>
+                    </div>
+
+                    <div class="team-status" id="teamStatus" role="status"></div>
+                </form>
+
+                <div class="team-eintraege-wrap">
+                    <h4>Aktuelle Sondereinträge</h4>
+                    <ul class="team-eintraege-liste" id="teamEintraegeListe"></ul>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -3825,6 +4127,9 @@
             function schliesseAlleModals() {
                 modals.forEach(modal => modal.classList.remove('offen'));
                 document.body.style.overflow = '';
+                if (window.location.hash.toLowerCase() === '#team' && window.history && window.history.replaceState) {
+                    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
             }
 
             modalTrigger.forEach(btn => {
@@ -3872,7 +4177,7 @@
             }
 
             /* ----------------------------------------------------------------
-               9. KOMPAKTER AKTUELLES-KALENDER (TAGEWEISE ANKLICKBAR)
+               9. KOMPAKTER AKTUELLES-KALENDER & VERSTECKTES TEAM-PANEL (PHP)
                ---------------------------------------------------------------- */
             const kalenderMonatEl = document.getElementById('kalenderMonat');
             const kalenderTageEl = document.getElementById('kalenderTage');
@@ -3889,9 +4194,16 @@
                 const wochentagsNamen = [
                     'Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'
                 ];
+                const typNamen = {
+                    geschlossen: 'Geschlossene Gesellschaft',
+                    event: 'Event / Special',
+                    offen: 'Geänderte Zeiten',
+                    snack: 'Snackkarte / Aktion',
+                    ruhe: 'Extra Ruhetag'
+                };
 
-                // Hier können eigene Sondertermine ganz einfach im Format 'YYYY-MM-DD' gepflegt werden:
-                const kalenderSondertermine = {};
+                // Wird live aus termine.php (bzw. termine.json) geladen
+                let kalenderSondertermine = {};
 
                 const heuteDatum = new Date();
                 heuteDatum.setHours(0, 0, 0, 0);
@@ -3900,11 +4212,26 @@
                 let ansichtMonat = heuteDatum.getMonth();
                 let ausgewaehltesDatum = new Date(heuteDatum);
 
+                function escapeHtml(text) {
+                    return String(text ?? '')
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;')
+                        .replace(/'/g, '&#39;');
+                }
+
                 function datumKey(d) {
                     const y = d.getFullYear();
                     const m = String(d.getMonth() + 1).padStart(2, '0');
                     const day = String(d.getDate()).padStart(2, '0');
                     return `${y}-${m}-${day}`;
+                }
+
+                function formatiereDeutschesDatum(isoKey) {
+                    const teile = String(isoKey).split('-');
+                    if (teile.length !== 3) return isoKey;
+                    return `${teile[2]}.${teile[1]}.${teile[0]}`;
                 }
 
                 function istGleichTag(a, b) {
@@ -3913,18 +4240,70 @@
                         && a.getDate() === b.getDate();
                 }
 
+                function normalisiereSondertermin(roh) {
+                    const typ = ['geschlossen', 'event', 'ruhe', 'offen', 'snack'].includes(roh.typ)
+                        ? roh.typ
+                        : 'event';
+
+                    const defaults = {
+                        geschlossen: {
+                            statusLabel: 'Geschlossene Gesellschaft',
+                            zeiten: 'Heute leider kein regulärer Betrieb',
+                            beschreibung: 'An diesem Tag feiern wir in geschlossener Gesellschaft. Ab dem nächsten Öffnungstag sind wir wieder wie gewohnt für euch da!',
+                            ctaText: 'Alle Öffnungszeiten',
+                            ctaHref: '#oeffnungszeiten'
+                        },
+                        ruhe: {
+                            statusLabel: 'Ruhetag',
+                            zeiten: 'Heute geschlossen',
+                            beschreibung: 'Heute machen wir eine kurze Pause und sind am nächsten Öffnungstag wieder wie gewohnt für euch da.',
+                            ctaText: 'Speisekarte ansehen',
+                            ctaHref: '#speisekarte'
+                        },
+                        event: {
+                            statusLabel: 'Event / Special',
+                            zeiten: 'Geöffnet 17:00 – 23:00 Uhr',
+                            beschreibung: 'Ein besonderer Abend im Herzblatt – wir freuen uns auf euch!',
+                            ctaText: 'Tisch reservieren',
+                            ctaHref: '#kontakt'
+                        },
+                        snack: {
+                            statusLabel: 'Snackkarte',
+                            zeiten: 'Geöffnet 17:00 – 23:00 Uhr',
+                            beschreibung: 'Besondere Snacks und kleine Gerichte frisch aus unserer Küche.',
+                            ctaText: 'Tisch reservieren',
+                            ctaHref: '#kontakt'
+                        },
+                        offen: {
+                            statusLabel: 'Geänderte Zeiten',
+                            zeiten: 'Siehe Hinweis',
+                            beschreibung: 'Bitte beachtet unsere angepassten Öffnungszeiten an diesem Tag.',
+                            ctaText: 'Tisch reservieren',
+                            ctaHref: '#kontakt'
+                        }
+                    }[typ];
+
+                    return {
+                        typ,
+                        statusLabel: (roh.statusLabel && roh.statusLabel.trim()) ? roh.statusLabel.trim() : defaults.statusLabel,
+                        titel: (roh.titel && roh.titel.trim()) ? roh.titel.trim() : defaults.statusLabel,
+                        zeiten: (roh.zeiten && roh.zeiten.trim()) ? roh.zeiten.trim() : defaults.zeiten,
+                        beschreibung: (roh.beschreibung && roh.beschreibung.trim()) ? roh.beschreibung.trim() : defaults.beschreibung,
+                        ctaText: defaults.ctaText,
+                        ctaHref: defaults.ctaHref
+                    };
+                }
+
                 function holeTagesInfo(datum) {
                     const key = datumKey(datum);
                     const dow = datum.getDay(); // 0 = So, 1 = Mo, 2 = Di, ..., 6 = Sa
-                    const tagImMonat = datum.getDate();
-                    const wocheImMonat = Math.ceil(tagImMonat / 7);
 
-                    // 1. Fest eingetragene Sondertermine haben Vorrang
+                    // 1. Vom Team eingetragene Sondertermine (termine.json) haben immer Vorrang
                     if (kalenderSondertermine[key]) {
-                        return kalenderSondertermine[key];
+                        return normalisiereSondertermin(kalenderSondertermine[key]);
                     }
 
-                    // 2. Ruhetage: Sonntag & Montag
+                    // 2. Reguläre Ruhetage: Sonntag & Montag
                     if (dow === 0 || dow === 1) {
                         return {
                             typ: 'ruhe',
@@ -3937,32 +4316,7 @@
                         };
                     }
 
-                    // 3. Wiederkehrende Event-Highlights im Monat (leicht anpassbar)
-                    if (dow === 4 && (wocheImMonat === 1 || wocheImMonat === 3)) {
-                        return {
-                            typ: 'event',
-                            statusLabel: 'Event · Ab 19:30 Uhr',
-                            titel: 'Herzblatt-Quizabend',
-                            zeiten: 'Geöffnet 17:00 – 23:00 Uhr · Quizstart 19:30 Uhr',
-                            beschreibung: 'Rätselspaß in gemütlicher Runde mit unserer kompletten Winterkarte und guten Drinks. Meldet euer Team gerne vorab telefonisch an.',
-                            ctaText: 'Tisch reservieren',
-                            ctaHref: '#kontakt'
-                        };
-                    }
-
-                    if (dow === 6 && wocheImMonat === 2) {
-                        return {
-                            typ: 'event',
-                            statusLabel: 'Special · Ab 18:00 Uhr',
-                            titel: 'Winter-Weinabend & Küche',
-                            zeiten: 'Geöffnet 17:00 – 00:00 Uhr',
-                            beschreibung: 'Ausgewählte offene Winzerweine passend zu unserer Winterkarte – entspannt genießen bis Mitternacht.',
-                            ctaText: 'Tisch reservieren',
-                            ctaHref: '#kontakt'
-                        };
-                    }
-
-                    // 4. Dienstag: Wechselnde Snackkarte
+                    // 3. Dienstag: Wechselnde Snackkarte
                     if (dow === 2) {
                         return {
                             typ: 'snack',
@@ -3975,7 +4329,7 @@
                         };
                     }
 
-                    // 5. Mittwoch & Donnerstag: 17–23 Uhr
+                    // 4. Mittwoch & Donnerstag: 17–23 Uhr
                     if (dow === 3 || dow === 4) {
                         return {
                             typ: 'offen',
@@ -3988,7 +4342,7 @@
                         };
                     }
 
-                    // 6. Freitag & Samstag: 17–00 Uhr
+                    // 5. Freitag & Samstag: 17–00 Uhr
                     return {
                         typ: 'offen',
                         statusLabel: 'Geöffnet · 17:00 – 00:00 Uhr',
@@ -4004,23 +4358,33 @@
                     const info = holeTagesInfo(datum);
                     const wochentag = wochentagsNamen[datum.getDay()];
                     const datumText = `${wochentag}, ${datum.getDate()}. ${monatsNamen[datum.getMonth()]} ${datum.getFullYear()}`;
-                    const pillKlasse = info.typ === 'event' ? 'event' : info.typ === 'ruhe' ? 'ruhe' : 'offen';
+                    const pillKlasse = info.typ === 'geschlossen'
+                        ? 'geschlossen'
+                        : info.typ === 'event'
+                            ? 'event'
+                            : info.typ === 'ruhe'
+                                ? 'ruhe'
+                                : 'offen';
+
+                    const zweitBtnHref = info.ctaHref === '#oeffnungszeiten' ? '#speisekarte' : '#oeffnungszeiten';
+                    const zweitBtnText = info.ctaHref === '#oeffnungszeiten' ? 'Zur Speisekarte' : 'Alle Zeiten';
+                    const zeitenBlock = info.zeiten
+                        ? `<div class="kalender-detail-zeiten"><strong>Zeiten:</strong> ${escapeHtml(info.zeiten)}</div>`
+                        : '';
 
                     kalenderDetailEl.innerHTML = `
                         <div>
                             <div class="kalender-detail-kopf">
-                                <span class="kalender-datum-label">${datumText}</span>
-                                <span class="kalender-status-pill ${pillKlasse}">${info.statusLabel}</span>
+                                <span class="kalender-datum-label">${escapeHtml(datumText)}</span>
+                                <span class="kalender-status-pill ${pillKlasse}">${escapeHtml(info.statusLabel)}</span>
                             </div>
-                            <h3 class="kalender-detail-titel">${info.titel}</h3>
-                            <p class="kalender-detail-text">${info.beschreibung}</p>
+                            <h3 class="kalender-detail-titel">${escapeHtml(info.titel)}</h3>
+                            <p class="kalender-detail-text">${escapeHtml(info.beschreibung)}</p>
                         </div>
-                        <div class="kalender-detail-zeiten">
-                            <strong>Zeiten:</strong> ${info.zeiten}
-                        </div>
+                        ${zeitenBlock}
                         <div class="kalender-detail-fuss">
-                            <a href="${info.ctaHref}" class="btn btn-gold">${info.ctaText}</a>
-                            <a href="#oeffnungszeiten" class="btn btn-outline-dunkel">Alle Zeiten</a>
+                            <a href="${info.ctaHref}" class="btn btn-gold">${escapeHtml(info.ctaText)}</a>
+                            <a href="${zweitBtnHref}" class="btn btn-outline-dunkel">${zweitBtnText}</a>
                         </div>
                     `;
                 }
@@ -4049,6 +4413,7 @@
                         btn.textContent = String(tag);
                         btn.setAttribute('aria-label', `${tag}. ${monatsNamen[ansichtMonat]} ${ansichtJahr} – ${info.titel}`);
 
+                        if (info.typ === 'geschlossen') btn.classList.add('geschlossen');
                         if (info.typ === 'ruhe') btn.classList.add('ruhetag');
                         if (info.typ === 'event') btn.classList.add('hat-event');
                         if (info.typ === 'snack') btn.classList.add('snacktag');
@@ -4102,8 +4467,365 @@
                     });
                 }
 
+                /* ------------------------------------------------------------
+                   VERSTECKTES TEAM-PANEL (STRATO PHP BACKEND: termine.php)
+                   Zugang: URL mit #team oder 5x schnelles Klicken aufs ©
+                   ------------------------------------------------------------ */
+                const teamModal = document.getElementById('teamModal');
+                const teamLoginAnsicht = document.getElementById('teamLoginAnsicht');
+                const teamEditorAnsicht = document.getElementById('teamEditorAnsicht');
+                const teamLoginForm = document.getElementById('teamLoginForm');
+                const teamPasswortInput = document.getElementById('teamPasswort');
+                const teamLoginFehler = document.getElementById('teamLoginFehler');
+                const teamTerminForm = document.getElementById('teamTerminForm');
+                const teamDatumInput = document.getElementById('teamDatum');
+                const teamTypInput = document.getElementById('teamTyp');
+                const teamStatusLabelInput = document.getElementById('teamStatusLabel');
+                const teamTitelInput = document.getElementById('teamTitel');
+                const teamZeitenInput = document.getElementById('teamZeiten');
+                const teamBeschreibungInput = document.getElementById('teamBeschreibung');
+                const teamStatusBox = document.getElementById('teamStatus');
+                const teamEintraegeListe = document.getElementById('teamEintraegeListe');
+                const teamAbmeldenBtn = document.getElementById('teamAbmeldenBtn');
+                const footerCopyright = document.getElementById('footerCopyright');
+
+                let teamPasswortAktiv = '';
+
+                const teamVorlagen = {
+                    geschlossen: {
+                        typ: 'geschlossen',
+                        statusLabel: 'Geschlossene Gesellschaft',
+                        titel: 'Geschlossene Gesellschaft',
+                        zeiten: 'Heute leider kein regulärer Betrieb',
+                        beschreibung: 'An diesem Tag feiern wir in geschlossener Gesellschaft. Ab dem nächsten Öffnungstag sind wir wieder wie gewohnt für euch da!'
+                    },
+                    event: {
+                        typ: 'event',
+                        statusLabel: 'Event · Ab 19:00 Uhr',
+                        titel: 'Besonderer Abend im Herzblatt',
+                        zeiten: 'Geöffnet 17:00 – 23:00 Uhr',
+                        beschreibung: 'Ein besonderer Abend im Herzblatt – reserviert euch gerne rechtzeitig einen Tisch.'
+                    },
+                    offen: {
+                        typ: 'offen',
+                        statusLabel: 'Geänderte Zeiten',
+                        titel: 'Geänderte Öffnungszeiten',
+                        zeiten: 'Heute geöffnet von 18:00 – 23:00 Uhr',
+                        beschreibung: 'Bitte beachtet unsere angepassten Öffnungszeiten an diesem Tag.'
+                    },
+                    ruhe: {
+                        typ: 'ruhe',
+                        statusLabel: 'Ruhetag',
+                        titel: 'Außerordentlicher Ruhetag',
+                        zeiten: 'Heute geschlossen',
+                        beschreibung: 'Heute machen wir eine kurze Pause und sind am nächsten Öffnungstag wieder wie gewohnt für euch da.'
+                    }
+                };
+
+                function zeigeTeamMeldung(el, typ, text) {
+                    if (!el) return;
+                    el.className = 'team-status';
+                    if (!text) {
+                        el.textContent = '';
+                        return;
+                    }
+                    el.classList.add(typ === 'erfolg' ? 'erfolg' : 'fehler');
+                    el.textContent = text;
+                }
+
+                function uebernehmeTermine(daten) {
+                    if (daten && typeof daten === 'object' && !Array.isArray(daten)) {
+                        kalenderSondertermine = daten;
+                    } else {
+                        kalenderSondertermine = {};
+                    }
+                    renderKalender();
+                    renderKalenderDetail(ausgewaehltesDatum);
+                    renderTeamListe();
+                }
+
+                async function sendeTeamAnfrage(payload) {
+                    const res = await fetch('termine.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const text = await res.text();
+                    let json;
+                    try {
+                        json = JSON.parse(text);
+                    } catch (err) {
+                        throw new Error('Auf dieser Vorschau-Seite läuft kein PHP. Sobald die Dateien auf eurem Strato-Webspace liegen, funktioniert das Speichern automatisch.');
+                    }
+                    if (!res.ok || !json.ok) {
+                        throw new Error(json.fehler || 'Anfrage konnte nicht verarbeitet werden.');
+                    }
+                    return json;
+                }
+
+                async function ladeSondertermine() {
+                    try {
+                        const res = await fetch(`termine.php?_=${Date.now()}`, { cache: 'no-store' });
+                        const text = await res.text();
+                        const json = JSON.parse(text);
+                        if (res.ok && json && json.ok && json.termine) {
+                            uebernehmeTermine(json.termine);
+                            return;
+                        }
+                    } catch (e) {
+                        // Fallback für reine HTML-Vorschau ohne PHP-Interpreter
+                    }
+
+                    try {
+                        const resJson = await fetch(`termine.json?_=${Date.now()}`, { cache: 'no-store' });
+                        if (resJson.ok) {
+                            const daten = await resJson.json();
+                            uebernehmeTermine(daten);
+                        }
+                    } catch (e) {
+                        // Kein Fehler nötig – normale Wochen-Öffnungszeiten bleiben aktiv
+                    }
+                }
+
+                function renderTeamListe() {
+                    if (!teamEintraegeListe) return;
+                    const keys = Object.keys(kalenderSondertermine).sort();
+                    teamEintraegeListe.innerHTML = '';
+
+                    if (keys.length === 0) {
+                        const leer = document.createElement('li');
+                        leer.style.fontSize = '0.85rem';
+                        leer.style.color = 'var(--text-gedaempft)';
+                        leer.style.fontStyle = 'italic';
+                        leer.textContent = 'Aktuell sind keine Sondereinträge gespeichert – es gelten die regulären Öffnungszeiten.';
+                        teamEintraegeListe.appendChild(leer);
+                        return;
+                    }
+
+                    keys.forEach((datum) => {
+                        const e = kalenderSondertermine[datum] || {};
+                        const li = document.createElement('li');
+                        li.className = 'team-eintrag-zeile';
+
+                        const infoDiv = document.createElement('div');
+                        infoDiv.className = 'team-eintrag-info';
+                        const kategorie = typNamen[e.typ] || 'Sondereintrag';
+                        infoDiv.innerHTML = `
+                            <strong>${escapeHtml(formatiereDeutschesDatum(datum))} · ${escapeHtml(e.titel || kategorie)}</strong>
+                            <span>${escapeHtml(kategorie)}${e.zeiten ? ' · ' + escapeHtml(e.zeiten) : ''}</span>
+                        `;
+
+                        const btnsDiv = document.createElement('div');
+                        btnsDiv.className = 'team-eintrag-btns';
+
+                        const bearbBtn = document.createElement('button');
+                        bearbBtn.type = 'button';
+                        bearbBtn.className = 'team-mini-btn';
+                        bearbBtn.textContent = 'Bearbeiten';
+                        bearbBtn.addEventListener('click', () => {
+                            if (teamDatumInput) teamDatumInput.value = datum;
+                            if (teamTypInput) teamTypInput.value = e.typ || 'event';
+                            if (teamStatusLabelInput) teamStatusLabelInput.value = e.statusLabel || '';
+                            if (teamTitelInput) teamTitelInput.value = e.titel || '';
+                            if (teamZeitenInput) teamZeitenInput.value = e.zeiten || '';
+                            if (teamBeschreibungInput) teamBeschreibungInput.value = e.beschreibung || '';
+                            zeigeTeamMeldung(teamStatusBox, '', '');
+                            const box = teamModal ? teamModal.querySelector('.modal-box') : null;
+                            if (box) box.scrollTop = 0;
+                        });
+
+                        const loeschBtn = document.createElement('button');
+                        loeschBtn.type = 'button';
+                        loeschBtn.className = 'team-mini-btn loeschen';
+                        loeschBtn.textContent = 'Löschen';
+                        loeschBtn.addEventListener('click', async () => {
+                            if (!teamPasswortAktiv) return;
+                            loeschBtn.disabled = true;
+                            try {
+                                const res = await sendeTeamAnfrage({
+                                    action: 'delete',
+                                    passwort: teamPasswortAktiv,
+                                    datum
+                                });
+                                uebernehmeTermine(res.termine);
+                                zeigeTeamMeldung(
+                                    teamStatusBox,
+                                    'erfolg',
+                                    `Eintrag für ${formatiereDeutschesDatum(datum)} wurde gelöscht – es gelten wieder die normalen Öffnungszeiten.`
+                                );
+                            } catch (err) {
+                                zeigeTeamMeldung(teamStatusBox, 'fehler', err.message);
+                            } finally {
+                                loeschBtn.disabled = false;
+                            }
+                        });
+
+                        btnsDiv.appendChild(bearbBtn);
+                        btnsDiv.appendChild(loeschBtn);
+                        li.appendChild(infoDiv);
+                        li.appendChild(btnsDiv);
+                        teamEintraegeListe.appendChild(li);
+                    });
+                }
+
+                function oeffneTeamPanel() {
+                    if (!teamModal) return;
+                    schliesseAlleModals();
+                    teamModal.classList.add('offen');
+                    document.body.style.overflow = 'hidden';
+
+                    if (teamDatumInput && !teamDatumInput.value) {
+                        teamDatumInput.value = datumKey(ausgewaehltesDatum);
+                    }
+
+                    if (teamPasswortAktiv) {
+                        if (teamLoginAnsicht) teamLoginAnsicht.style.display = 'none';
+                        if (teamEditorAnsicht) teamEditorAnsicht.style.display = 'block';
+                        renderTeamListe();
+                    } else {
+                        if (teamLoginAnsicht) teamLoginAnsicht.style.display = 'block';
+                        if (teamEditorAnsicht) teamEditorAnsicht.style.display = 'none';
+                        zeigeTeamMeldung(teamLoginFehler, '', '');
+                        if (teamPasswortInput) {
+                            teamPasswortInput.value = '';
+                            setTimeout(() => teamPasswortInput.focus(), 60);
+                        }
+                    }
+                }
+
+                // Versteckter Zugang 1: Direkt-URL mit #team
+                if (window.location.hash.toLowerCase() === '#team') {
+                    oeffneTeamPanel();
+                }
+                window.addEventListener('hashchange', () => {
+                    if (window.location.hash.toLowerCase() === '#team') {
+                        oeffneTeamPanel();
+                    }
+                });
+
+                // Versteckter Zugang 2: 5x schnelles Klicken (innerhalb 2,5s) auf den Copyright-Text im Footer
+                if (footerCopyright) {
+                    let klickZeiten = [];
+                    footerCopyright.addEventListener('click', () => {
+                        const jetzt = Date.now();
+                        klickZeiten = klickZeiten.filter(t => jetzt - t < 2500);
+                        klickZeiten.push(jetzt);
+                        if (klickZeiten.length >= 5) {
+                            klickZeiten = [];
+                            oeffneTeamPanel();
+                        }
+                    });
+                }
+
+                // Login absenden
+                if (teamLoginForm) {
+                    teamLoginForm.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        const pw = teamPasswortInput ? teamPasswortInput.value : '';
+                        if (!pw) return;
+
+                        const btn = document.getElementById('teamLoginBtn');
+                        if (btn) btn.disabled = true;
+                        zeigeTeamMeldung(teamLoginFehler, '', '');
+
+                        try {
+                            const res = await sendeTeamAnfrage({ action: 'login', passwort: pw });
+                            teamPasswortAktiv = pw;
+                            if (teamPasswortInput) teamPasswortInput.value = '';
+                            if (teamLoginAnsicht) teamLoginAnsicht.style.display = 'none';
+                            if (teamEditorAnsicht) teamEditorAnsicht.style.display = 'block';
+                            if (teamDatumInput && !teamDatumInput.value) {
+                                teamDatumInput.value = datumKey(ausgewaehltesDatum);
+                            }
+                            uebernehmeTermine(res.termine);
+                            zeigeTeamMeldung(teamStatusBox, '', '');
+                        } catch (err) {
+                            zeigeTeamMeldung(teamLoginFehler, 'fehler', err.message);
+                        } finally {
+                            if (btn) btn.disabled = false;
+                        }
+                    });
+                }
+
+                // Schnellvorlagen (1 Klick füllt alle Felder vor)
+                document.querySelectorAll('[data-preset]').forEach((presetBtn) => {
+                    presetBtn.addEventListener('click', () => {
+                        const vorlage = teamVorlagen[presetBtn.dataset.preset];
+                        if (!vorlage) return;
+                        if (teamTypInput) teamTypInput.value = vorlage.typ;
+                        if (teamStatusLabelInput) teamStatusLabelInput.value = vorlage.statusLabel;
+                        if (teamTitelInput) teamTitelInput.value = vorlage.titel;
+                        if (teamZeitenInput) teamZeitenInput.value = vorlage.zeiten;
+                        if (teamBeschreibungInput) teamBeschreibungInput.value = vorlage.beschreibung;
+                        zeigeTeamMeldung(teamStatusBox, '', '');
+                    });
+                });
+
+                // Termin speichern
+                if (teamTerminForm) {
+                    teamTerminForm.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        if (!teamPasswortAktiv) return;
+
+                        const datum = teamDatumInput ? teamDatumInput.value.trim() : '';
+                        const typ = teamTypInput ? teamTypInput.value : 'geschlossen';
+                        const statusLabel = teamStatusLabelInput ? teamStatusLabelInput.value.trim() : '';
+                        const titel = teamTitelInput ? teamTitelInput.value.trim() : '';
+                        const zeiten = teamZeitenInput ? teamZeitenInput.value.trim() : '';
+                        const beschreibung = teamBeschreibungInput ? teamBeschreibungInput.value.trim() : '';
+
+                        if (!datum || !titel) {
+                            zeigeTeamMeldung(teamStatusBox, 'fehler', 'Bitte mindestens Datum und Überschrift ausfüllen.');
+                            return;
+                        }
+
+                        const btn = document.getElementById('teamSpeichernBtn');
+                        if (btn) btn.disabled = true;
+
+                        try {
+                            const res = await sendeTeamAnfrage({
+                                action: 'save',
+                                passwort: teamPasswortAktiv,
+                                datum,
+                                eintrag: { typ, statusLabel, titel, zeiten, beschreibung }
+                            });
+
+                            const [j, m, t] = datum.split('-').map(Number);
+                            if (j && m && t) {
+                                ansichtJahr = j;
+                                ansichtMonat = m - 1;
+                                ausgewaehltesDatum = new Date(j, m - 1, t);
+                            }
+
+                            uebernehmeTermine(res.termine);
+                            zeigeTeamMeldung(
+                                teamStatusBox,
+                                'erfolg',
+                                `Gespeichert! Der Eintrag für den ${formatiereDeutschesDatum(datum)} ist ab sofort im Kalender sichtbar.`
+                            );
+                        } catch (err) {
+                            zeigeTeamMeldung(teamStatusBox, 'fehler', err.message);
+                        } finally {
+                            if (btn) btn.disabled = false;
+                        }
+                    });
+                }
+
+                // Abmelden
+                if (teamAbmeldenBtn) {
+                    teamAbmeldenBtn.addEventListener('click', () => {
+                        teamPasswortAktiv = '';
+                        if (teamPasswortInput) teamPasswortInput.value = '';
+                        if (teamLoginAnsicht) teamLoginAnsicht.style.display = 'block';
+                        if (teamEditorAnsicht) teamEditorAnsicht.style.display = 'none';
+                        zeigeTeamMeldung(teamStatusBox, '', '');
+                        schliesseAlleModals();
+                    });
+                }
+
                 renderKalender();
                 renderKalenderDetail(ausgewaehltesDatum);
+                ladeSondertermine();
             }
 
             /* ----------------------------------------------------------------
