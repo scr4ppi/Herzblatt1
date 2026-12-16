@@ -424,237 +424,103 @@
         }
 
         /* ==========================================================================
-           3B. VERSPIELTE RAND-LEISTE & MORPHENDE ÜBERSCHRIFTEN BEIM SCROLLEN
-           (Auf Desktop vertikal am linken Rand mitwandernd, mobil kompakte Pill)
+           3B. DYNAMISCH MORPHENDE ÜBERSCHRIFTEN BEIM SCROLLEN (KEIN RAND-BALKEN)
+           Zwei überlagerte Text-Ebenen verschmelzen 1:1 mit dem Scroll-Fortschritt
            ========================================================================== */
-        .kapitel-morph-rail {
+        .morph-stage {
             position: fixed;
-            left: 16px;
-            top: 42%;
-            transform: translate3d(-24px, -50%, 0);
+            top: 94px;
+            left: 50%;
+            transform: translate3d(-50%, -12px, 0);
             z-index: 860;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 10px;
-            border-radius: 999px;
-            background-color: rgba(255, 253, 249, 0.92);
-            backdrop-filter: blur(12px);
-            border: 1.5px solid rgba(212, 170, 112, 0.55);
-            box-shadow: 0 12px 30px rgba(11, 37, 69, 0.11);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.34, 1.45, 0.64, 1), top 0.35s ease-out;
-        }
-
-        .kapitel-morph-rail.sichtbar {
-            opacity: 1;
-            transform: translate3d(0, -50%, 0);
-            pointer-events: auto;
-        }
-
-        .kapitel-herz-btn {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: none;
-            background: linear-gradient(135deg, var(--gold), var(--creme-akzent));
-            color: var(--blau);
             display: inline-flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            flex-shrink: 0;
-            box-shadow: 0 4px 10px rgba(212, 170, 112, 0.35);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
-        }
-
-        .kapitel-herz-btn:hover {
-            transform: scale(1.16) rotate(-8deg);
-        }
-
-        .kapitel-herz-btn.herz-huepft {
-            animation: herzHuepfer 0.62s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        @keyframes herzHuepfer {
-            0%   { transform: scale(1) rotate(0deg); }
-            35%  { transform: scale(1.28) rotate(-14deg); }
-            70%  { transform: scale(0.92) rotate(8deg); }
-            100% { transform: scale(1) rotate(0deg); }
-        }
-
-        .kapitel-dots {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 7px;
-            position: relative;
-            padding: 2px 0;
-        }
-
-        .kapitel-dot {
-            width: 7px;
-            height: 7px;
+            padding: 8px 26px 10px;
             border-radius: 999px;
-            border: none;
-            padding: 0;
-            background-color: rgba(11, 37, 69, 0.22);
-            cursor: pointer;
-            transition: height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        background-color 0.25s ease,
-                        box-shadow 0.25s ease;
+            background-color: rgba(255, 253, 249, 0.90);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 170, 112, 0.45);
+            box-shadow: 0 10px 26px rgba(11, 37, 69, 0.08);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            max-width: calc(100vw - 32px);
+            overflow: hidden;
         }
 
-        .kapitel-dot:hover {
-            background-color: var(--gold-dunkel);
-            transform: scale(1.25);
+        .morph-stage.sichtbar {
+            opacity: 1;
+            transform: translate3d(-50%, 0, 0);
         }
 
-        .kapitel-dot.aktiv {
-            height: 20px;
-            width: 7px;
-            background-color: var(--blau);
-            box-shadow: 0 0 0 3px rgba(212, 170, 112, 0.38);
+        .morph-eyebrow-stack {
+            position: relative;
+            display: grid;
+            place-items: center;
+            height: 1.05rem;
+            margin-bottom: 1px;
         }
 
-        .kapitel-rand-text {
-            writing-mode: vertical-rl;
-            transform: rotate(180deg);
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px 0;
-            max-height: 280px;
-        }
-
-        .kapitel-morph-eyebrow {
-            font-size: 0.68rem;
+        .morph-eyebrow-layer {
+            grid-area: 1 / 1;
+            font-size: 0.66rem;
             font-weight: 700;
-            letter-spacing: 0.14em;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
             color: var(--gold-dunkel);
             white-space: nowrap;
+            will-change: transform, opacity, filter;
         }
 
-        .kapitel-morph-titel {
+        .morph-titel-stack {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: 1.6rem;
+        }
+
+        .morph-titel-layer {
+            grid-area: 1 / 1;
             font-family: var(--font-serif);
-            font-size: 0.98rem;
+            font-size: clamp(0.95rem, 1.5vw, 1.18rem);
             font-weight: 600;
             color: var(--blau);
             white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
-            gap: 0;
+            will-change: transform, opacity, filter, letter-spacing;
         }
 
-        .morph-wort {
-            display: inline-block;
-            will-change: transform, opacity;
-            animation: wortWelleEin 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-            animation-delay: calc(var(--wi, 0) * 55ms);
+        .morph-progress-line {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 0;
+            height: 2px;
+            border-radius: 999px;
+            background-color: rgba(11, 37, 69, 0.08);
+            overflow: hidden;
         }
 
-        .morph-wort.wort-raus {
-            animation: wortWelleAus 0.22s ease-in both;
-            animation-delay: calc(var(--wi, 0) * 25ms);
+        .morph-progress-fill {
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold), var(--blau));
+            border-radius: 999px;
         }
 
-        @keyframes wortWelleEin {
-            0% {
-                opacity: 0;
-                transform: translate3d(0, 14px, 0) rotate(-6deg) scale(0.84);
-                filter: blur(3px);
-            }
-            65% {
-                opacity: 1;
-                transform: translate3d(0, -3px, 0) rotate(2deg) scale(1.05);
-                filter: blur(0);
-            }
-            100% {
-                opacity: 1;
-                transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-                filter: blur(0);
-            }
-        }
-
-        @keyframes wortWelleAus {
-            0% {
-                opacity: 1;
-                transform: translate3d(0, 0, 0) scale(1);
-            }
-            100% {
-                opacity: 0;
-                transform: translate3d(0, -12px, 0) rotate(5deg) scale(0.88);
-                filter: blur(3px);
-            }
-        }
-
-        .kapitel-morph-progress {
-            display: none;
-        }
-
-        /* Auf schmaleren Bildschirmen (< 1320px): verspielte horizontale Pill ohne Abschneiden & ohne "Weiter"-Text */
-        @media (max-width: 1319px) {
-            .kapitel-morph-rail {
-                left: 50%;
-                top: 98px;
-                transform: translate3d(-50%, -14px, 0);
-                flex-direction: row;
-                gap: 10px;
-                padding: 7px 18px 9px 10px;
-                max-width: calc(100vw - 24px);
-                overflow: hidden;
-            }
-
-            .kapitel-morph-rail.sichtbar {
-                transform: translate3d(-50%, 0, 0);
-            }
-
-            .kapitel-dots {
-                display: none;
-            }
-
-            .kapitel-rand-text {
-                writing-mode: horizontal-tb;
-                transform: none;
-                max-height: none;
-                gap: 10px;
-                padding: 0;
-            }
-
-            .kapitel-morph-titel {
-                font-size: 0.94rem;
-            }
-
-            .kapitel-morph-progress {
-                display: block;
-                position: absolute;
-                left: 0;
-                bottom: 0;
-                height: 2.5px;
-                width: 0%;
-                background: linear-gradient(90deg, var(--gold), var(--blau));
-                transition: width 0.14s linear;
-            }
-        }
-
-        /* Kinetische, verspielte Überschriften-Bewegung beim Scrollen */
+        /* Scroll-gekoppeltes Ein- & Aus-Morphen der Sektions-Überschriften */
         .sektion-eyebrow,
         .sektion-titel {
-            will-change: transform, opacity;
+            will-change: transform, opacity, filter;
         }
 
         @media (prefers-reduced-motion: reduce) {
             .sektion-titel,
             .sektion-eyebrow,
-            .morph-wort,
-            .kapitel-herz-btn,
+            .morph-titel-layer,
+            .morph-eyebrow-layer,
             .brand-logo,
             .brand-logo-img {
                 animation: none !important;
@@ -665,17 +531,17 @@
         }
 
         /* ==========================================================================
-           4. HELLER BEIGE-HERO MIT HINTERGRUND-DIASHOW & SVG-WELLE
+           4. KOMPAKTER, HELLER BEIGE-HERO MIT SANFTER DIASHOW & SVG-WELLE
            ========================================================================== */
         .hero {
             position: relative;
-            min-height: 92vh;
+            min-height: clamp(440px, 56vh, 540px);
             display: flex;
             align-items: center;
             background-color: var(--creme-akzent);
             color: var(--blau);
             overflow: hidden;
-            padding: 138px 0 130px;
+            padding: 122px 0 78px;
         }
 
         .hero-slides {
@@ -689,7 +555,7 @@
             position: absolute;
             inset: 0;
             opacity: 0;
-            transform: scale(1.04);
+            transform: scale(1.03);
             transition: opacity 1.4s ease-in-out, transform 6.5s ease-out;
         }
 
@@ -702,69 +568,70 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: brightness(1.1) contrast(1.02) saturate(1.04);
+            filter: brightness(1.1) contrast(1.01) saturate(1.03);
         }
 
-        /* Heller, warmer Beige-Verlauf für luftige Atmosphäre & klare Lesbarkeit */
+        /* Heller, ruhiger Beige-Verlauf – freundlich & nicht erschlagend */
         .hero-overlay {
             position: absolute;
             inset: 0;
             z-index: 2;
             background: linear-gradient(
                 102deg,
-                rgba(233, 214, 190, 0.92) 0%,
-                rgba(245, 239, 230, 0.80) 46%,
-                rgba(233, 214, 190, 0.18) 100%
+                rgba(249, 245, 238, 0.94) 0%,
+                rgba(249, 245, 238, 0.80) 48%,
+                rgba(233, 214, 190, 0.28) 100%
             );
         }
 
         .hero-content {
             position: relative;
             z-index: 3;
-            max-width: 660px;
+            max-width: 620px;
         }
 
         .hero-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 6px 14px;
+            padding: 5px 14px;
             border-radius: 999px;
-            background-color: rgba(252, 249, 244, 0.88);
+            background-color: rgba(255, 253, 249, 0.9);
             border: 1px solid rgba(189, 145, 86, 0.55);
             color: var(--blau);
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             font-weight: 600;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            margin-bottom: 22px;
-            box-shadow: 0 4px 14px rgba(11, 37, 69, 0.07);
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(11, 37, 69, 0.06);
         }
 
         .hero h1 {
             color: var(--blau);
-            font-size: clamp(2.6rem, 6vw, 4.4rem);
+            font-size: clamp(2.2rem, 4.5vw, 3.55rem);
             line-height: 1.12;
-            margin-bottom: 20px;
-            text-shadow: 0 2px 18px rgba(245, 239, 230, 0.85);
+            margin-bottom: 14px;
+            text-shadow: 0 2px 16px rgba(249, 245, 238, 0.9);
         }
 
         .hero-lead {
-            font-size: clamp(1.05rem, 2vw, 1.22rem);
+            font-size: clamp(0.98rem, 1.55vw, 1.12rem);
             color: var(--anthrazit);
-            margin-bottom: 34px;
-            max-width: 580px;
+            margin-bottom: 26px;
+            max-width: 550px;
             font-weight: 400;
+            line-height: 1.65;
         }
 
         .hero-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 12px;
         }
 
         .hero .btn-outline-hell {
-            background-color: rgba(252, 249, 244, 0.82);
+            background-color: rgba(255, 253, 249, 0.85);
             color: var(--blau);
             border-color: var(--blau);
             backdrop-filter: blur(4px);
@@ -789,7 +656,7 @@
 
         .hero-welle svg {
             width: 100%;
-            height: 68px;
+            height: 46px;
             display: block;
         }
 
@@ -1769,7 +1636,7 @@
            ========================================================================== */
         .galerie-wrapper {
             position: relative;
-            max-width: 1020px;
+            max-width: 820px;
             margin: 0 auto;
         }
 
@@ -2515,22 +2382,16 @@
                 height: 76px;
             }
 
-            .kapitel-morph-rail {
-                padding: 6px 14px 8px 8px;
-                gap: 8px;
+            .morph-stage {
+                padding: 6px 18px 8px;
             }
 
-            .kapitel-herz-btn {
-                width: 26px;
-                height: 26px;
+            .morph-eyebrow-layer {
+                font-size: 0.6rem;
             }
 
-            .kapitel-morph-eyebrow {
-                font-size: 0.62rem;
-            }
-
-            .kapitel-morph-titel {
-                font-size: 0.88rem;
+            .morph-titel-layer {
+                font-size: 0.9rem;
             }
         }
 
@@ -2571,8 +2432,8 @@
             }
 
             .hero {
-                min-height: 86vh;
-                padding: 118px 0 116px;
+                min-height: auto;
+                padding: 108px 0 64px;
             }
 
             .hero-badge {
@@ -2582,7 +2443,7 @@
             }
 
             .hero-welle svg {
-                height: 44px;
+                height: 36px;
             }
 
             .zitat-karte,
@@ -2673,21 +2534,20 @@
         </div>
     </header>
 
-    <!-- Verspielte Rand-Leiste: Überschriften wandern am Rand mit & morphen zur nächsten -->
-    <aside class="kapitel-morph-rail" id="kapitelMorph" aria-label="Abschnitts-Navigation">
-        <button type="button" class="kapitel-herz-btn" id="kapitelHerzBtn" aria-label="Zum nächsten Abschnitt springen" title="Zum nächsten Abschnitt">
-            <svg width="16" height="16" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                <path d="M24.2 39.5C21.8 36.2 10.5 27.6 8.8 18.8C7.6 12.6 12.2 8.2 17.6 9.1C21.1 9.7 23.4 12.6 24.4 15.2C26.2 11.4 30.1 8.4 34.4 9.5C39.2 10.7 41.2 16.1 38.6 21.8C35.8 27.9 28.4 34.8 23.4 40.2"
-                      stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-        </button>
-        <div class="kapitel-dots" id="kapitelDots" role="tablist" aria-label="Abschnitte"></div>
-        <button type="button" class="kapitel-rand-text" id="kapitelRandText" aria-label="Zum nächsten Abschnitt">
-            <span class="kapitel-morph-eyebrow" id="kapitelMorphEyebrow">Über uns</span>
-            <span class="kapitel-morph-titel" id="kapitelMorphTitel">Ganz ohne Schnickschnack</span>
-        </button>
-        <span class="kapitel-morph-progress" id="kapitelMorphProgress" aria-hidden="true"></span>
-    </aside>
+    <!-- Dynamisch beim Scrollen ineinander morphendes Überschriften-Band -->
+    <div class="morph-stage" id="kapitelMorph" aria-live="polite" aria-atomic="true">
+        <div class="morph-eyebrow-stack">
+            <span class="morph-eyebrow-layer" id="morphEyebrowAlt">Über uns</span>
+            <span class="morph-eyebrow-layer" id="morphEyebrowNeu" aria-hidden="true"></span>
+        </div>
+        <div class="morph-titel-stack">
+            <span class="morph-titel-layer" id="morphTitelAlt">Ganz ohne Schnickschnack</span>
+            <span class="morph-titel-layer" id="morphTitelNeu" aria-hidden="true"></span>
+        </div>
+        <div class="morph-progress-line" aria-hidden="true">
+            <span class="morph-progress-fill" id="kapitelMorphProgress"></span>
+        </div>
+    </div>
 
     <main>
         <!-- ==================================================================
@@ -4296,23 +4156,23 @@
             }
 
             /* ----------------------------------------------------------------
-               10. VERSPIELTE RAND-LEISTE & MORPHENDE ÜBERSCHRIFTEN BEIM SCROLLEN
+               10. DYNAMISCH MORPHENDE ÜBERSCHRIFTEN BEIM SCROLLEN (1:1 SCRUBBED)
+               Beim Scrollen verschmilzt jede Überschrift fließend in die nächste
                ---------------------------------------------------------------- */
             const kapitelListe = [
-                { id: 'ueber-uns', eyebrow: 'Über uns', titel: 'Mit Herz' },
-                { id: 'speisekarte', eyebrow: 'Speisekarte', titel: 'Tradition trifft Ideen' },
-                { id: 'aktuelles', eyebrow: 'Aktuelles', titel: 'Was passiert?' },
-                { id: 'galerie', eyebrow: 'Atmosphäre', titel: 'Einblicke' },
-                { id: 'veranstaltungen', eyebrow: 'Veranstaltungen', titel: 'Dein Anlass' },
-                { id: 'kontakt', eyebrow: 'Besuch uns', titel: 'Zeiten & Kontakt' }
+                { id: 'ueber-uns', eyebrow: 'Über uns', titel: 'Ganz ohne Schnickschnack.' },
+                { id: 'speisekarte', eyebrow: 'Unsere Speisekarte', titel: 'Tradition trifft auf neue Ideen.' },
+                { id: 'aktuelles', eyebrow: 'Aktuelles', titel: 'Was passiert im Herzblatt?' },
+                { id: 'galerie', eyebrow: 'Atmosphäre', titel: 'Einblicke ins Herzblatt' },
+                { id: 'veranstaltungen', eyebrow: 'Veranstaltungen', titel: 'Dein Anlass. Unser Herzblatt.' },
+                { id: 'kontakt', eyebrow: 'Besuch uns', titel: 'Reservierung, Zeiten & Kontakt' }
             ].map(k => ({ ...k, el: document.getElementById(k.id) })).filter(k => k.el);
 
             const kapitelMorph = document.getElementById('kapitelMorph');
-            const kapitelHerzBtn = document.getElementById('kapitelHerzBtn');
-            const kapitelRandText = document.getElementById('kapitelRandText');
-            const kapitelDotsEl = document.getElementById('kapitelDots');
-            const kapitelMorphEyebrow = document.getElementById('kapitelMorphEyebrow');
-            const kapitelMorphTitel = document.getElementById('kapitelMorphTitel');
+            const morphEyebrowAlt = document.getElementById('morphEyebrowAlt');
+            const morphEyebrowNeu = document.getElementById('morphEyebrowNeu');
+            const morphTitelAlt = document.getElementById('morphTitelAlt');
+            const morphTitelNeu = document.getElementById('morphTitelNeu');
             const kapitelMorphProgress = document.getElementById('kapitelMorphProgress');
             const heroSektion = document.getElementById('start');
             const kinetikTitel = document.querySelectorAll('.sektion-titel');
@@ -4320,165 +4180,150 @@
             const navAnker = document.querySelectorAll('.nav-links a[href^="#"]');
             const reduziertBewegung = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            // Klickbare Kapitel-Punkte für die linke Randleiste erstellen
-            const kapitelDotBtns = [];
-            if (kapitelDotsEl) {
-                kapitelListe.forEach((kap, i) => {
-                    const dot = document.createElement('button');
-                    dot.type = 'button';
-                    dot.className = 'kapitel-dot' + (i === 0 ? ' aktiv' : '');
-                    dot.setAttribute('aria-label', `Zu ${kap.eyebrow} springen`);
-                    dot.title = `${kap.eyebrow} – ${kap.titel}`;
-                    dot.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        kap.el.scrollIntoView({ behavior: 'smooth' });
-                    });
-                    kapitelDotsEl.appendChild(dot);
-                    kapitelDotBtns.push(dot);
-                });
+            function smoothstep(x) {
+                const c = Math.max(0, Math.min(1, x));
+                return c * c * (3 - 2 * c);
             }
 
-            let aktiverKapitelIdx = -1;
-            let morphTimer = null;
+            let letzterAltIdx = -1;
+            let letzterNeuIdx = -1;
 
-            function rendereWortWelle(text) {
-                if (!kapitelMorphTitel) return;
-                kapitelMorphTitel.innerHTML = '';
-                const woerter = text.split(' ');
-                woerter.forEach((wort, idx) => {
-                    const span = document.createElement('span');
-                    span.className = 'morph-wort';
-                    span.style.setProperty('--wi', String(idx));
-                    span.textContent = idx < woerter.length - 1 ? `${wort}\u00A0` : wort;
-                    kapitelMorphTitel.appendChild(span);
-                });
-            }
+            function aktualisiereMorphEbenen(altIdx, neuIdx, t) {
+                if (!morphTitelAlt || !morphTitelNeu) return;
+                const alt = kapitelListe[altIdx];
+                const neu = neuIdx >= 0 ? kapitelListe[neuIdx] : null;
 
-            function springeZumNaechstenKapitel() {
-                const ziel = kapitelListe[aktiverKapitelIdx + 1];
-                if (ziel && ziel.el) {
-                    ziel.el.scrollIntoView({ behavior: 'smooth' });
-                } else {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (altIdx !== letzterAltIdx && alt) {
+                    letzterAltIdx = altIdx;
+                    morphTitelAlt.textContent = alt.titel;
+                    if (morphEyebrowAlt) morphEyebrowAlt.textContent = alt.eyebrow;
                 }
-            }
+                if (neuIdx !== letzterNeuIdx) {
+                    letzterNeuIdx = neuIdx;
+                    morphTitelNeu.textContent = neu ? neu.titel : '';
+                    if (morphEyebrowNeu) morphEyebrowNeu.textContent = neu ? neu.eyebrow : '';
+                }
 
-            if (kapitelHerzBtn) {
-                kapitelHerzBtn.addEventListener('click', springeZumNaechstenKapitel);
-            }
-            if (kapitelRandText) {
-                kapitelRandText.addEventListener('click', springeZumNaechstenKapitel);
-            }
+                // Aktive Navigation auf die dominantere Sektion setzen
+                const dominant = (neu && t >= 0.5) ? neu : alt;
+                if (dominant) {
+                    navAnker.forEach(a => {
+                        a.classList.toggle('aktiv', a.getAttribute('href') === `#${dominant.id}`);
+                    });
+                }
 
-            function setzeMorphKapitel(idx) {
-                if (idx === aktiverKapitelIdx || !kapitelListe[idx]) return;
-                const warErstAufruf = aktiverKapitelIdx === -1;
-                aktiverKapitelIdx = idx;
-                const akt = kapitelListe[idx];
-
-                // Aktive Navigation & Rand-Punkte synchron aktualisieren
-                navAnker.forEach(a => {
-                    a.classList.toggle('aktiv', a.getAttribute('href') === `#${akt.id}`);
-                });
-                kapitelDotBtns.forEach((dot, i) => {
-                    dot.classList.toggle('aktiv', i === idx);
-                });
-
-                if (!kapitelMorph || !kapitelMorphTitel) return;
-
-                if (warErstAufruf || reduziertBewegung) {
-                    if (kapitelMorphEyebrow) kapitelMorphEyebrow.textContent = akt.eyebrow;
-                    rendereWortWelle(akt.titel);
+                if (reduziertBewegung || !neu || t <= 0.001) {
+                    morphTitelAlt.style.opacity = '1';
+                    morphTitelAlt.style.filter = 'none';
+                    morphTitelAlt.style.transform = 'translate3d(0, 0, 0) scale(1)';
+                    morphTitelAlt.style.letterSpacing = '0em';
+                    morphTitelNeu.style.opacity = '0';
+                    morphTitelNeu.style.filter = 'none';
+                    if (morphEyebrowAlt) {
+                        morphEyebrowAlt.style.opacity = '1';
+                        morphEyebrowAlt.style.filter = 'none';
+                        morphEyebrowAlt.style.transform = 'translate3d(0, 0, 0)';
+                    }
+                    if (morphEyebrowNeu) morphEyebrowNeu.style.opacity = '0';
                     return;
                 }
 
-                // Verspielter Herz-Hüpfer beim Abschnittswechsel
-                if (kapitelHerzBtn) {
-                    kapitelHerzBtn.classList.remove('herz-huepft');
-                    void kapitelHerzBtn.offsetWidth;
-                    kapitelHerzBtn.classList.add('herz-huepft');
+                // Fließendes 1:1 Verschmelzen (Alt löst sich auf, Neu formt sich synchron daraus)
+                const ausOp = Math.pow(1 - t, 1.25);
+                const einOp = Math.pow(t, 1.25);
+                const ausBlur = (t * 8).toFixed(2);
+                const einBlur = ((1 - t) * 8).toFixed(2);
+
+                morphTitelAlt.style.opacity = ausOp.toFixed(3);
+                morphTitelAlt.style.filter = `blur(${ausBlur}px)`;
+                morphTitelAlt.style.transform = `translate3d(0, ${(-t * 14).toFixed(1)}px, 0) scale(${(1 - t * 0.08).toFixed(3)})`;
+                morphTitelAlt.style.letterSpacing = `${(t * 0.085).toFixed(3)}em`;
+
+                morphTitelNeu.style.opacity = einOp.toFixed(3);
+                morphTitelNeu.style.filter = `blur(${einBlur}px)`;
+                morphTitelNeu.style.transform = `translate3d(0, ${((1 - t) * 14).toFixed(1)}px, 0) scale(${(0.92 + t * 0.08).toFixed(3)})`;
+                morphTitelNeu.style.letterSpacing = `${((1 - t) * 0.085).toFixed(3)}em`;
+
+                if (morphEyebrowAlt && morphEyebrowNeu) {
+                    morphEyebrowAlt.style.opacity = ausOp.toFixed(3);
+                    morphEyebrowAlt.style.filter = `blur(${(t * 4).toFixed(2)}px)`;
+                    morphEyebrowAlt.style.transform = `translate3d(${(-t * 12).toFixed(1)}px, 0, 0)`;
+
+                    morphEyebrowNeu.style.opacity = einOp.toFixed(3);
+                    morphEyebrowNeu.style.filter = `blur(${((1 - t) * 4).toFixed(2)}px)`;
+                    morphEyebrowNeu.style.transform = `translate3d(${((1 - t) * 12).toFixed(1)}px, 0, 0)`;
                 }
-
-                // Bestehende Wörter fliegen verspielt weg, neue federn wellenartig herein
-                if (morphTimer) clearTimeout(morphTimer);
-                kapitelMorphTitel.querySelectorAll('.morph-wort').forEach(w => {
-                    w.classList.add('wort-raus');
-                });
-
-                morphTimer = setTimeout(() => {
-                    if (kapitelMorphEyebrow) kapitelMorphEyebrow.textContent = akt.eyebrow;
-                    rendereWortWelle(akt.titel);
-                }, 190);
             }
 
             let scrollTicking = false;
             function aktualisiereKinetik() {
                 scrollTicking = false;
                 const vh = window.innerHeight || 800;
-                const vw = window.innerWidth || 1280;
                 const scrollY = window.scrollY;
                 const gesamtScrollbar = Math.max(document.documentElement.scrollHeight - vh, 1);
                 const seitenFortschritt = Math.min(1, Math.max(0, scrollY / gesamtScrollbar));
 
-                // Rand-Leiste auf breitem Desktop am linken Rand mitwandern lassen; sonst direkt unter dem Header
-                const heroSchwelle = heroSektion ? heroSektion.offsetHeight * 0.48 : 340;
+                // Zentriertes Morph-Band direkt unterhalb des Headers einblenden sobald der Hero durchscrollt ist
+                const heroSchwelle = heroSektion ? heroSektion.offsetHeight * 0.58 : 300;
                 if (kapitelMorph) {
-                    if (vw >= 1320) {
-                        const randTopProzent = 42 + seitenFortschritt * 24; // wandert verspielt von 42% -> 66% am linken Rand mit
-                        kapitelMorph.style.top = `${randTopProzent.toFixed(1)}%`;
-                    } else if (header) {
+                    if (header) {
                         const headerHoehe = Math.max(header.offsetHeight, header.getBoundingClientRect().height);
-                        kapitelMorph.style.top = `${Math.round(headerHoehe + 12)}px`;
+                        kapitelMorph.style.top = `${Math.round(headerHoehe + 10)}px`;
                     }
                     kapitelMorph.classList.toggle('sichtbar', scrollY > heroSchwelle);
                 }
 
-                // Aktive Sektion & Fortschritt ermitteln
-                const referenzY = scrollY + vh * 0.38;
-                let gefundenerIdx = 0;
-                for (let i = 0; i < kapitelListe.length; i++) {
-                    const secTop = kapitelListe[i].el.offsetTop;
-                    if (referenzY >= secTop) {
-                        gefundenerIdx = i;
+                if (kapitelMorphProgress) {
+                    kapitelMorphProgress.style.width = `${(seitenFortschritt * 100).toFixed(1)}%`;
+                }
+
+                // Aktuelle Sektion & kontinuierlichen Übergangs-Fortschritt (0 -> 1) zur nächsten Überschrift berechnen
+                if (kapitelListe.length > 0) {
+                    const referenzY = scrollY + vh * 0.42;
+                    let basisIdx = 0;
+                    for (let i = 0; i < kapitelListe.length; i++) {
+                        if (referenzY >= kapitelListe[i].el.offsetTop) {
+                            basisIdx = i;
+                        }
                     }
-                }
-                setzeMorphKapitel(gefundenerIdx);
 
-                if (kapitelMorphProgress && kapitelListe[gefundenerIdx]) {
-                    const sec = kapitelListe[gefundenerIdx].el;
-                    const secStart = sec.offsetTop - vh * 0.38;
-                    const secHoehe = Math.max(sec.offsetHeight, 1);
-                    const fortschritt = Math.min(1, Math.max(0, (scrollY - secStart) / secHoehe));
-                    kapitelMorphProgress.style.width = `${(fortschritt * 100).toFixed(1)}%`;
+                    const naechsterIdx = basisIdx + 1 < kapitelListe.length ? basisIdx + 1 : -1;
+                    let morphT = 0;
+
+                    if (naechsterIdx !== -1) {
+                        const grenzeY = kapitelListe[naechsterIdx].el.offsetTop;
+                        const morphZone = Math.min(380, Math.max(220, vh * 0.42));
+                        const startMorphY = grenzeY - morphZone;
+                        if (referenzY > startMorphY) {
+                            morphT = smoothstep((referenzY - startMorphY) / morphZone);
+                        }
+                    }
+
+                    aktualisiereMorphEbenen(basisIdx, naechsterIdx, morphT);
                 }
 
-                // Verspieltes, lebendiges Gegen-Gleiten der Überschriften beim Scrollen
+                // Passendes organisches Ein- & Aus-Morphen der Sektions-Überschriften direkt auf der Seite
                 if (!reduziertBewegung) {
-                    const istMobil = vw < 768;
-                    const maxVersatzX = istMobil ? 14 : 44;
-                    kinetikTitel.forEach((titel, index) => {
+                    kinetikTitel.forEach(titel => {
                         const rect = titel.getBoundingClientRect();
                         if (rect.bottom < -120 || rect.top > vh + 120) return;
-                        const mitteNorm = ((rect.top + rect.height / 2) - vh * 0.46) / (vh * 0.62);
-                        const geklemmt = Math.max(-1, Math.min(1, mitteNorm));
-                        const richtung = index % 2 === 0 ? 1 : -1;
-                        // Beim Hinausscrollen nach oben zieht die Überschrift spielerisch Richtung linker Rand
-                        const randZug = geklemmt < 0 ? geklemmt * (istMobil ? 10 : 28) : 0;
-                        const tx = geklemmt * maxVersatzX * richtung + randZug;
-                        const ty = geklemmt * 12;
-                        const rot = geklemmt * (istMobil ? 0.9 : 1.8) * richtung;
-                        const scale = 1 - Math.abs(geklemmt) * 0.055;
-                        titel.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+                        const mitteNorm = ((rect.top + rect.height / 2) - vh * 0.45) / (vh * 0.55);
+                        const dist = Math.min(1, Math.abs(mitteNorm));
+                        const blur = Math.max(0, (dist - 0.48) * 5.5);
+                        const scale = 1 - dist * 0.05;
+                        const ty = mitteNorm * 14;
+                        const op = 1 - Math.max(0, (dist - 0.52) * 0.9);
+                        titel.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+                        titel.style.filter = blur > 0.1 ? `blur(${blur.toFixed(2)}px)` : 'none';
+                        titel.style.opacity = Math.max(0.25, op).toFixed(3);
                     });
 
-                    kinetikEyebrows.forEach((eyebrow, index) => {
+                    kinetikEyebrows.forEach(eyebrow => {
                         const rect = eyebrow.getBoundingClientRect();
                         if (rect.bottom < -100 || rect.top > vh + 100) return;
-                        const mitteNorm = ((rect.top + rect.height / 2) - vh * 0.46) / (vh * 0.62);
+                        const mitteNorm = ((rect.top + rect.height / 2) - vh * 0.45) / (vh * 0.55);
                         const geklemmt = Math.max(-1, Math.min(1, mitteNorm));
-                        const richtung = index % 2 === 0 ? -1 : 1; // Gegenbewegung zur Hauptüberschrift
-                        const tx = geklemmt * (istMobil ? 10 : 24) * richtung;
-                        eyebrow.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
+                        eyebrow.style.transform = `translate3d(0, ${(geklemmt * -8).toFixed(1)}px, 0)`;
                     });
                 }
             }
