@@ -1941,13 +1941,81 @@
         .feier-karte {
             background-color: var(--creme-bg);
             border-radius: var(--radius-lg);
-            padding: 36px 32px;
+            padding: 28px 30px 32px;
             border: 1px solid var(--linie);
             box-shadow: var(--schatten-weich);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feier-karte-bild-btn {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--linie);
+            padding: 0;
+            margin-bottom: 20px;
+            cursor: pointer;
+            position: relative;
+            background-color: var(--creme-akzent);
+        }
+
+        .feier-karte-bild-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+            filter: brightness(1.05) contrast(1.01);
+        }
+
+        .feier-karte-bild-btn:hover img {
+            transform: scale(1.04);
+        }
+
+        .feier-mini-galerie {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 18px;
+        }
+
+        .feier-thumb-btn {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: 1.5px solid rgba(11, 37, 69, 0.14);
+            padding: 0;
+            cursor: pointer;
+            position: relative;
+            background-color: var(--creme-akzent);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .feier-thumb-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--gold);
+            box-shadow: 0 6px 16px rgba(11, 37, 69, 0.14);
+        }
+
+        .feier-thumb-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(1.05);
+        }
+
+        .feier-thumb-btn.hochformat img {
+            object-position: center 42%;
         }
 
         .feier-zahl {
             display: inline-block;
+            align-self: flex-start;
             padding: 5px 14px;
             border-radius: 999px;
             background-color: var(--blau);
@@ -2733,6 +2801,13 @@
                          alt="Abendstimmung in unserer Schank- und Speisewirtschaft"
                          onerror="this.src='https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=80'">
                 </div>
+                <!-- Slide 4: Begrünter Innenhof & Biergarten (biergarten1.webp) -->
+                <div class="hero-slide">
+                    <img src="biergarten1.webp"
+                         alt="Begrünter Innenhof und Biergarten im Herzblatt Köln-Ehrenfeld"
+                         loading="lazy"
+                         onerror="this.src='https://placehold.co/1400x788/E9D6BE/0B2545?text=Herzblatt+Biergarten'">
+                </div>
             </div>
 
             <div class="hero-overlay"></div>
@@ -2952,7 +3027,7 @@
                     <span class="sektion-eyebrow">Atmosphäre</span>
                     <h2 class="sektion-titel">Einblicke ins Herzblatt</h2>
                     <p class="sektion-untertitel">
-                        Ob im gemütlichen Gastraum, am liebevoll gedeckten Tisch oder bei unserer modernen Brauhausküche –
+                        Ob im gemütlichen Gastraum, in unserem grünen Innenhof oder bei unserer modernen Brauhausküche –
                         klick oder wisch dich hier in Ruhe durch unsere Eindrücke.
                     </p>
                 </div>
@@ -2971,10 +3046,23 @@
                                 </figcaption>
                             </figure>
 
-                            <!-- Slide 2: table.webp -->
+                            <!-- Slide 2: biergarten1.webp -->
+                            <figure class="galerie-slide">
+                                <img src="biergarten1.webp"
+                                     alt="Biergarten im begrünten Innenhof des Herzblatt"
+                                     loading="lazy"
+                                     onerror="this.src='https://placehold.co/1400x788/E9D6BE/0B2545?text=Unser+Biergarten'">
+                                <figcaption class="galerie-caption">
+                                    <h3>Unser grüner Innenhof</h3>
+                                    <p>Rund 90 Plätze mitten in Ehrenfeld – mit Lichterketten, Kies und lauen Abenden.</p>
+                                </figcaption>
+                            </figure>
+
+                            <!-- Slide 3: table.webp -->
                             <figure class="galerie-slide">
                                 <img src="table.webp"
                                      alt="Gedeckter Tisch am Fenster im Herzblatt"
+                                     loading="lazy"
                                      onerror="this.src='https://placehold.co/1400x788/E9D6BE/0B2545?text=Platz+nehmen'">
                                 <figcaption class="galerie-caption">
                                     <h3>Platz nehmen &amp; wohlfühlen</h3>
@@ -2982,10 +3070,23 @@
                                 </figcaption>
                             </figure>
 
-                            <!-- Slide 3: room2.webp -->
+                            <!-- Slide 4: biergarten2.webp -->
+                            <figure class="galerie-slide">
+                                <img src="biergarten2.webp"
+                                     alt="Abendstimmung unter Bäumen im Herzblatt Biergarten"
+                                     loading="lazy"
+                                     onerror="this.src='https://placehold.co/1400x788/E9D6BE/0B2545?text=Abende+unter+Baeumen'">
+                                <figcaption class="galerie-caption">
+                                    <h3>Biergarten unter Bäumen</h3>
+                                    <p>Versteckt im begrünten Innenhof – entspannt draußen sitzen bis in den Abend.</p>
+                                </figcaption>
+                            </figure>
+
+                            <!-- Slide 5: room2.webp -->
                             <figure class="galerie-slide">
                                 <img src="room2.webp"
                                      alt="Blick durch den Gastraum im Herzblatt"
+                                     loading="lazy"
                                      onerror="this.src='https://placehold.co/1400x788/E9D6BE/0B2545?text=Abendstimmung'">
                                 <figcaption class="galerie-caption">
                                     <h3>Abendstimmung in Ehrenfeld</h3>
@@ -2993,10 +3094,11 @@
                                 </figcaption>
                             </figure>
 
-                            <!-- Slide 4: dish4.webp -->
+                            <!-- Slide 6: dish4.webp -->
                             <figure class="galerie-slide">
                                 <img src="dish4.webp"
                                      alt="Saisonale Brauhausküche im Herzblatt"
+                                     loading="lazy"
                                      onerror="this.src='https://placehold.co/1400x788/E9D6BE/0B2545?text=Moderne+Brauhauskueche'">
                                 <figcaption class="galerie-caption">
                                     <h3>Moderne Brauhausküche</h3>
@@ -3034,6 +3136,14 @@
 
                 <div class="feiern-karten reveal">
                     <article class="feier-karte">
+                        <button type="button"
+                                class="feier-karte-bild-btn"
+                                data-lightbox-src="room.webp"
+                                data-lightbox-titel="Innenbereich – Schank- & Speisewirtschaft"
+                                data-lightbox-sub="ca. 50 Sitzplätze"
+                                aria-label="Foto vom Innenbereich vergrößern">
+                            <img src="room.webp" alt="Gemütlicher Innenbereich im Herzblatt" loading="lazy">
+                        </button>
                         <span class="feier-zahl">ca. 50 Sitzplätze · Exklusiv mietbar</span>
                         <h3>Das Herzblatt ganz für euch</h3>
                         <p>
@@ -3044,9 +3154,43 @@
                             Von der Getränkeauswahl über die Verpflegung bis zur musikalischen Gestaltung stimmen wir
                             alles individuell mit dir ab – immer mit Rücksicht auf ein gutes Miteinander mit unserer Nachbarschaft.
                         </p>
+                        <div class="feier-mini-galerie" aria-label="Weitere Eindrücke aus unserem Innenbereich">
+                            <button type="button"
+                                    class="feier-thumb-btn"
+                                    data-lightbox-src="room.webp"
+                                    data-lightbox-titel="Unser Gastraum"
+                                    data-lightbox-sub="Innenbereich"
+                                    aria-label="Gastraum vergrößern">
+                                <img src="room.webp" alt="Gemütlicher Gastraum im Herzblatt" loading="lazy">
+                            </button>
+                            <button type="button"
+                                    class="feier-thumb-btn"
+                                    data-lightbox-src="table.webp"
+                                    data-lightbox-titel="Gedeckter Tisch am Fenster"
+                                    data-lightbox-sub="Innenbereich"
+                                    aria-label="Gedeckten Tisch vergrößern">
+                                <img src="table.webp" alt="Liebevoll gedeckter Tisch am Fenster" loading="lazy">
+                            </button>
+                            <button type="button"
+                                    class="feier-thumb-btn"
+                                    data-lightbox-src="room2.webp"
+                                    data-lightbox-titel="Abendstimmung im Gastraum"
+                                    data-lightbox-sub="Innenbereich"
+                                    aria-label="Abendstimmung im Gastraum vergrößern">
+                                <img src="room2.webp" alt="Blick durch den Gastraum am Abend" loading="lazy">
+                            </button>
+                        </div>
                     </article>
 
                     <article class="feier-karte">
+                        <button type="button"
+                                class="feier-karte-bild-btn"
+                                data-lightbox-src="biergarten1.webp"
+                                data-lightbox-titel="Außenbereich – Biergarten im Innenhof"
+                                data-lightbox-sub="ca. 90 Sitzplätze"
+                                aria-label="Foto vom Biergarten im Innenhof vergrößern">
+                            <img src="biergarten1.webp" alt="Großzügiger Biergarten im begrünten Innenhof des Herzblatt" loading="lazy">
+                        </button>
                         <span class="feier-zahl">ca. 90 Sitzplätze · Exklusiv mietbar</span>
                         <h3>Sommerfeste unter Bäumen</h3>
                         <p>
@@ -3057,6 +3201,32 @@
                         <p class="feier-hinweis">
                             Hinweis: Da sich die Veranstaltung unter freiem Himmel abspielt, ist die Nutzung des Biergartens wetterabhängig.
                         </p>
+                        <div class="feier-mini-galerie" aria-label="Weitere Eindrücke aus unserem Außenbereich">
+                            <button type="button"
+                                    class="feier-thumb-btn"
+                                    data-lightbox-src="biergarten1.webp"
+                                    data-lightbox-titel="Biergarten &amp; Holzterrasse"
+                                    data-lightbox-sub="Außenbereich"
+                                    aria-label="Biergarten und Holzterrasse vergrößern">
+                                <img src="biergarten1.webp" alt="Biergarten mit Lichterketten und Holzterrasse" loading="lazy">
+                            </button>
+                            <button type="button"
+                                    class="feier-thumb-btn"
+                                    data-lightbox-src="biergarten2.webp"
+                                    data-lightbox-titel="Abendstimmung unter Bäumen"
+                                    data-lightbox-sub="Außenbereich"
+                                    aria-label="Biergarten unter Bäumen vergrößern">
+                                <img src="biergarten2.webp" alt="Sitzplätze unter großen Bäumen im Innenhof" loading="lazy">
+                            </button>
+                            <button type="button"
+                                    class="feier-thumb-btn hochformat"
+                                    data-lightbox-src="biergarten3.webp"
+                                    data-lightbox-titel="Kiosk &amp; Durchgang zum Innenhof"
+                                    data-lightbox-sub="Außenbereich"
+                                    aria-label="Kiosk und Durchgang zum Biergarten vergrößern">
+                                <img src="biergarten3.webp" alt="Durchgang am Kiosk und der Wendeltreppe in den Biergarten" loading="lazy">
+                            </button>
+                        </div>
                     </article>
                 </div>
 
@@ -4014,6 +4184,17 @@
             });
 
             renderSpeisekarte();
+
+            // Klick-Vergrößerung für Außenbereich- & Veranstaltungsfotos
+            document.querySelectorAll('[data-lightbox-src]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    oeffneBildLightbox(
+                        btn.dataset.lightboxSrc,
+                        btn.dataset.lightboxTitel || 'Herzblatt – Außenbereich',
+                        btn.dataset.lightboxSub || ''
+                    );
+                });
+            });
 
             /* ----------------------------------------------------------------
                5. MANUELLE FOTOGALERIE (PFEILE, PUNKTE & TOUCH-SWIPE)
