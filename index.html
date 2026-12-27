@@ -3568,6 +3568,9 @@
         <div class="modal-box team-modal-box">
             <button type="button" class="modal-close" aria-label="Schließen">×</button>
             <h3 id="teamModalTitel">Herzblatt Team-Kalender</h3>
+            <div id="teamLokalHinweis" style="display:none; margin-bottom:14px; padding:10px 13px; border-radius:8px; background:rgba(212,170,112,0.18); border:1px solid rgba(212,170,112,0.55); font-size:0.82rem; color:var(--blau);">
+                <strong>Lokal-Testmodus aktiv:</strong> Kein PHP-Server erkannt – Änderungen werden zum Ausprobieren direkt in deinem Browser gespeichert (bleiben auch nach F5 erhalten). Auf eurem Strato-Webspace speichert das Panel automatisch live in <code>termine.json</code>.
+            </div>
 
             <!-- Ansicht 1: Passwort-Login -->
             <div id="teamLoginAnsicht">
@@ -4668,9 +4671,79 @@
                 const teamStatusBox = document.getElementById('teamStatus');
                 const teamEintraegeListe = document.getElementById('teamEintraegeListe');
                 const teamAbmeldenBtn = document.getElementById('teamAbmeldenBtn');
+                const teamLokalHinweis = document.getElementById('teamLokalHinweis');
                 const footerCopyright = document.getElementById('footerCopyright');
 
                 let teamPasswortAktiv = '';
+
+                // Automatischer Lokal-Testmodus (nur bei Doppelklick file:// oder localhost ohne PHP)
+                const istLokaleVorschau = window.location.protocol === 'file:'
+                    || window.location.hostname === 'localhost'
+                    || window.location.hostname === '127.0.0.1'
+                    || window.location.hostname === '';
+                const LOKAL_STORAGE_KEY = 'herzblatt_termine_lokal_test_v1';
+                const LOKAL_TEST_PASSWORT = 'Herzblatt2026!';
+                let nutztLokalTestmodus = (window.location.protocol === 'file:');
+
+                function aktualisiereLokalHinweis() {
+                    if (teamLokalHinweis) {
+                        teamLokalHinweis.style.display = nutztLokalTestmodus ? 'block' : 'none';
+                    }
+                }
+
+                function ladeLokaleTermine() {
+                    try {
+                        const gespeichert = localStorage.getItem(LOKAL_STORAGE_KEY);
+                        const parsed = gespeichert ? JSON.parse(gespeichert) : {};
+                        return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+                    } catch (e) {
+                        return {};
+                    }
+                }
+
+                function speichereLokaleTermine(daten) {
+                    try {
+                        localStorage.setItem(LOKAL_STORAGE_KEY, JSON.stringify(daten));
+                    } catch (e) {
+                        // Falls localStorage blockiert ist, bleiben Daten zumindest für diese Sitzung im Speicher
+                    }
+                }
+
+                function verarbeiteLokalAnfrage(payload) {
+                    if ((payload.passwort || '') !== LOKAL_TEST_PASSWORT) {
+                        throw new Error('Das Passwort stimmt leider nicht.');
+                    }
+                    const aktuell = ladeLokaleTermine();
+                    if (payload.action === 'login') {
+                        return { ok: true, termine: aktuell };
+                    }
+                    if (payload.action === 'save') {
+                        const datum = String(payload.datum || '').trim();
+                        if (!/^\d{4}-\d{2}-\d{2}$/.test(datum)) {
+                            throw new Error('Bitte ein gültiges Datum (JJJJ-MM-TT) wählen.');
+                        }
+                        const e = payload.eintrag || {};
+                        if (!String(e.titel || '').trim()) {
+                            throw new Error('Bitte einen Titel angeben.');
+                        }
+                        aktuell[datum] = {
+                            typ: ['geschlossen', 'event', 'ruhe', 'offen', 'snack'].includes(e.typ) ? e.typ : 'event',
+                            statusLabel: String(e.statusLabel || '').trim(),
+                            titel: String(e.titel || '').trim(),
+                            zeiten: String(e.zeiten || '').trim(),
+                            beschreibung: String(e.beschreibung || '').trim()
+                        };
+                        speichereLokaleTermine(aktuell);
+                        return { ok: true, termine: aktuell };
+                    }
+                    if (payload.action === 'delete') {
+                        const datum = String(payload.datum || '').trim();
+                        delete aktuell[datum];
+                        speichereLokaleTermine(aktuell);
+                        return { ok: true, termine: aktuell };
+                    }
+                    throw new Error('Unbekannte Aktion.');
+                }
 
                 const teamVorlagen = {
                     geschlossen: {
@@ -4726,18 +4799,41 @@
                 }
 
                 async function sendeTeamAnfrage(payload) {
-                    const res = await fetch('termine.php', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    const text = await res.text();
+                    if (nutztLokalTestmodus && istLokaleVorschau) {
+                        aktualisiereLokalHinweis();
+                        return verarbeiteLokalAnfrage(payload);
+                    }
+
+                    let res;
+                    let text;
+                    try {
+                        res = await fetch('termine.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        text = await res.text();
+                    } catch (netErr) {
+                        if (istLokaleVorschau) {
+                            nutztLokalTestmodus = true;
+                            aktualisiereLokalHinweis();
+                            return verarbeiteLokalAnfrage(payload);
+                        }
+                        throw new Error('Verbindung zu termine.php fehlgeschlagen.');
+                    }
+
                     let json;
                     try {
                         json = JSON.parse(text);
                     } catch (err) {
+                        if (istLokaleVorschau) {
+                            nutztLokalTestmodus = true;
+                            aktualisiereLokalHinweis();
+                            return verarbeiteLokalAnfrage(payload);
+                        }
                         throw new Error('Auf dieser Vorschau-Seite läuft kein PHP. Sobald die Dateien auf eurem Strato-Webspace liegen, funktioniert das Speichern automatisch.');
                     }
+
                     if (!res.ok || !json.ok) {
                         throw new Error(json.fehler || 'Anfrage konnte nicht verarbeitet werden.');
                     }
@@ -4745,16 +4841,27 @@
                 }
 
                 async function ladeSondertermine() {
-                    try {
-                        const res = await fetch(`termine.php?_=${Date.now()}`, { cache: 'no-store' });
-                        const text = await res.text();
-                        const json = JSON.parse(text);
-                        if (res.ok && json && json.ok && json.termine) {
-                            uebernehmeTermine(json.termine);
-                            return;
+                    if (window.location.protocol !== 'file:') {
+                        try {
+                            const res = await fetch(`termine.php?_=${Date.now()}`, { cache: 'no-store' });
+                            const text = await res.text();
+                            const json = JSON.parse(text);
+                            if (res.ok && json && json.ok && json.termine) {
+                                nutztLokalTestmodus = false;
+                                aktualisiereLokalHinweis();
+                                uebernehmeTermine(json.termine);
+                                return;
+                            }
+                        } catch (e) {
+                            // Kein PHP-Interpreter aktiv
                         }
-                    } catch (e) {
-                        // Fallback für reine HTML-Vorschau ohne PHP-Interpreter
+                    }
+
+                    if (istLokaleVorschau) {
+                        nutztLokalTestmodus = true;
+                        aktualisiereLokalHinweis();
+                        uebernehmeTermine(ladeLokaleTermine());
+                        return;
                     }
 
                     try {
@@ -4852,6 +4959,7 @@
                 function oeffneTeamPanel() {
                     if (!teamModal) return;
                     schliesseAlleModals();
+                    aktualisiereLokalHinweis();
                     teamModal.classList.add('offen');
                     document.body.style.overflow = 'hidden';
 
