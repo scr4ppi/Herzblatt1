@@ -1811,6 +1811,527 @@
             }
         }
 
+        /* Erweiterungen Mitarbeiterterminal: Tabs, klickbarer Kalender, Reservierungen, Außen-Schalter */
+        .team-modal-box {
+            max-width: 820px;
+        }
+
+        .team-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--linie);
+        }
+
+        .team-tab-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(11, 37, 69, 0.18);
+            background-color: var(--creme-bg);
+            color: var(--blau);
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .team-tab-btn.aktiv,
+        .team-tab-btn:hover {
+            background-color: var(--blau);
+            color: var(--creme-bg);
+            border-color: var(--blau);
+        }
+
+        .team-tab-panel {
+            display: none;
+        }
+
+        .team-tab-panel.aktiv {
+            display: block;
+        }
+
+        .team-kal-layout {
+            display: grid;
+            grid-template-columns: 290px 1fr;
+            gap: 20px;
+            align-items: start;
+            margin-bottom: 18px;
+        }
+
+        .team-kal-mini {
+            background-color: var(--creme-bg);
+            border: 1px solid var(--linie);
+            border-radius: var(--radius-md);
+            padding: 14px;
+        }
+
+        .team-kal-mini .kalender-monat {
+            font-size: 1rem;
+        }
+
+        .team-kal-mini .kalender-tage {
+            gap: 3px;
+        }
+
+        .team-kal-mini .kalender-tag {
+            font-size: 0.78rem;
+        }
+
+        .team-kal-gewaehlt {
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            background-color: var(--weiss-warm);
+            border: 1px solid var(--linie);
+            font-size: 0.8rem;
+            color: var(--blau);
+        }
+
+        .team-res-kopf {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .team-res-filter {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .team-res-filter input[type="date"] {
+            padding: 7px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--linie);
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+        }
+
+        .team-res-karte {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            background-color: var(--creme-bg);
+            border: 1px solid var(--linie);
+            margin-bottom: 10px;
+        }
+
+        .team-res-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            font-size: 0.85rem;
+        }
+
+        .team-res-meta strong {
+            color: var(--blau);
+        }
+
+        .team-res-meta span {
+            color: var(--text-gedaempft);
+            font-size: 0.79rem;
+        }
+
+        .team-toggle-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 18px 20px;
+            border-radius: var(--radius-md);
+            background-color: var(--creme-bg);
+            border: 1px solid var(--linie);
+            margin-bottom: 14px;
+        }
+
+        .team-toggle-card h4 {
+            margin: 0 0 4px;
+            color: var(--blau);
+            font-size: 1rem;
+        }
+
+        .team-toggle-card p {
+            margin: 0;
+            font-size: 0.84rem;
+            color: var(--text-gedaempft);
+        }
+
+        .team-switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .team-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .team-switch-slider {
+            position: absolute;
+            inset: 0;
+            background-color: #C7C2BA;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background-color 0.25s ease;
+        }
+
+        .team-switch-slider::before {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #FFFFFF;
+            border-radius: 50%;
+            transition: transform 0.25s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .team-switch input:checked + .team-switch-slider {
+            background-color: #1B5E20;
+        }
+
+        .team-switch input:checked + .team-switch-slider::before {
+            transform: translateX(24px);
+        }
+
+        /* ==========================================================================
+           INTERAKTIVES TISCHBUCHUNGSSYSTEM (GAST-ANSICHT MIT TISCHPLAN)
+           ========================================================================== */
+        .buchung-box {
+            background-color: var(--weiss-warm);
+            border: 1px solid var(--linie);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--schatten-weich);
+            padding: 32px 34px;
+            margin-bottom: 36px;
+        }
+
+        .buchung-kopf {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .buchung-kopf h3 {
+            font-size: 1.65rem;
+            color: var(--blau);
+            margin-bottom: 4px;
+        }
+
+        .buchung-kopf p {
+            font-size: 0.92rem;
+            color: var(--text-gedaempft);
+            margin: 0;
+        }
+
+        .buchung-filter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .buchung-bereich-gruppe {
+            display: flex;
+            gap: 8px;
+        }
+
+        .buchung-bereich-btn {
+            flex: 1;
+            padding: 11px 12px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid rgba(11, 37, 69, 0.18);
+            background-color: var(--creme-bg);
+            color: var(--blau);
+            font-family: var(--font-sans);
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .buchung-bereich-btn.aktiv {
+            background-color: var(--blau);
+            color: #FFFFFF;
+            border-color: var(--blau);
+        }
+
+        .buchung-bereich-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .buchung-hinweis-box {
+            display: none;
+            padding: 18px 20px;
+            border-radius: var(--radius-md);
+            background-color: rgba(212, 170, 112, 0.2);
+            border: 1.5px solid var(--gold);
+            color: var(--blau);
+            margin-bottom: 18px;
+            font-size: 0.92rem;
+        }
+
+        .buchung-hinweis-box.sichtbar {
+            display: block;
+        }
+
+        .buchung-hinweis-box.sperre {
+            background-color: rgba(155, 44, 44, 0.08);
+            border-color: rgba(155, 44, 44, 0.35);
+            color: #8A2424;
+        }
+
+        .buchung-hinweis-aktionen {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .tischplan-layout {
+            display: grid;
+            grid-template-columns: 1.35fr 0.95fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .tischplan-panel {
+            background-color: var(--creme-bg);
+            border: 1px solid var(--linie);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+
+        .tischplan-titelzeile {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .tischplan-titelzeile strong {
+            color: var(--blau);
+            font-size: 0.96rem;
+        }
+
+        .tischplan-legende {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.76rem;
+            color: var(--text-gedaempft);
+        }
+
+        .tischplan-legende span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tp-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .tp-dot-frei { background-color: #2E6F40; }
+        .tp-dot-aktiv { background-color: var(--gold); border: 1px solid var(--blau); }
+        .tp-dot-belegt { background-color: #9B2C2C; }
+        .tp-dot-klein { background-color: #C9C4BC; }
+
+        .tischplan-canvas {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background-color: #FFFFFF;
+            background-image:
+                linear-gradient(to right, rgba(11, 37, 69, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(11, 37, 69, 0.045) 1px, transparent 1px);
+            background-size: 20px 20px;
+            border: 1px solid rgba(11, 37, 69, 0.14);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .tisch-btn {
+            position: absolute;
+            border-radius: 7px;
+            border: 1.5px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            line-height: 1.1;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+            padding: 2px;
+        }
+
+        .tisch-btn .tisch-nr {
+            font-size: 0.84rem;
+        }
+
+        .tisch-btn .tisch-plaetze {
+            font-size: 0.68rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .tisch-btn.verfuegbar {
+            background-color: #2E6F40;
+            color: #FFFFFF;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(46, 111, 64, 0.22);
+        }
+
+        .tisch-btn.verfuegbar:hover {
+            transform: scale(1.04);
+            background-color: #235932;
+            box-shadow: 0 6px 14px rgba(46, 111, 64, 0.32);
+            z-index: 3;
+        }
+
+        .tisch-btn.ausgewaehlt {
+            background-color: var(--gold);
+            color: var(--blau);
+            border-color: var(--blau);
+            box-shadow: 0 0 0 3px rgba(11, 37, 69, 0.2);
+            transform: scale(1.05);
+            z-index: 4;
+        }
+
+        .tisch-btn.belegt {
+            background-color: rgba(155, 44, 44, 0.78);
+            color: #FFFFFF;
+            cursor: not-allowed;
+        }
+
+        .tisch-btn.zu-klein {
+            background-color: #D5D0C8;
+            color: #6B655E;
+            cursor: not-allowed;
+            opacity: 0.72;
+        }
+
+        .tischplan-fuss {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--text-gedaempft);
+        }
+
+        .buchung-form-panel {
+            background-color: var(--creme-bg);
+            border: 1px solid var(--linie);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+
+        .buchung-auswahl-badge {
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            background-color: var(--weiss-warm);
+            border: 1px solid var(--linie);
+            font-size: 0.86rem;
+            color: var(--blau);
+            margin-bottom: 14px;
+        }
+
+        .buchung-form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .buchung-erfolg-box {
+            display: none;
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+            background-color: rgba(27, 94, 32, 0.12);
+            border: 1px solid rgba(27, 94, 32, 0.35);
+            color: #164d1a;
+            font-size: 0.88rem;
+        }
+
+        .buchung-erfolg-box.sichtbar {
+            display: block;
+        }
+
+        .buchung-fehler-box {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            background-color: rgba(155, 44, 44, 0.1);
+            border: 1px solid rgba(155, 44, 44, 0.35);
+            color: #8A2424;
+            font-size: 0.85rem;
+        }
+
+        .buchung-fehler-box.sichtbar {
+            display: block;
+        }
+
+        @media (max-width: 960px) {
+            .buchung-filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tischplan-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .team-kal-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .buchung-box {
+                padding: 22px 16px;
+            }
+
+            .buchung-filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tisch-btn .tisch-nr {
+                font-size: 0.72rem;
+            }
+
+            .tisch-btn .tisch-plaetze {
+                font-size: 0.6rem;
+            }
+        }
+
         /* ==========================================================================
            8. HELLE BEIGE-FOTOGALERIE-SLIDESHOW (PFEILE, PUNKTE & TOUCH-SWIPE)
            ========================================================================== */
@@ -3309,23 +3830,138 @@
                     </p>
                 </div>
 
-                <div class="kontakt-grid reveal">
-                    <!-- Karte 1: Tischreservierung -->
-                    <div class="info-karte">
+                <!-- INTERAKTIVE ONLINE-TISCHRESERVIERUNG MIT TISCHPLAN -->
+                <div class="buchung-box reveal" id="tischReservierung" aria-label="Online-Tischreservierung">
+                    <div class="buchung-kopf">
                         <div>
-                            <h3>Tisch reservieren</h3>
-                            <p>
-                                <strong>Bis 8 Personen:</strong> Direkt online buchbar (sobald unser Reservierungssystem aktiv ist)
-                                oder einfach kurz telefonisch.
-                            </p>
+                            <h3>Online-Tischreservierung</h3>
+                            <p>Wähle Datum, Personenanzahl, Uhrzeit und deinen Wunschbereich – freie Tische werden direkt im Plan grün angezeigt.</p>
+                        </div>
+                        <span class="kalender-status-pill offen" id="buchungAussenBadge">Wintermodus: nur Innenbereich</span>
+                    </div>
 
-                            <div class="widget-platzhalter" id="reservierungsWidget">
-                                <strong>Online-Tischbuchung (bis 8 Personen)</strong><br>
-                                Unser Buchungs-Widget wird in Kürze hier eingebunden. Bis dahin reservieren wir euch euren Tisch sehr gerne per Telefon oder E-Mail!
+                    <div class="buchung-filter-grid">
+                        <div class="form-gruppe">
+                            <label for="buchungDatum">Datum *</label>
+                            <input type="date" id="buchungDatum" required>
+                        </div>
+
+                        <div class="form-gruppe">
+                            <label for="buchungPersonen">Personen *</label>
+                            <select id="buchungPersonen">
+                                <option value="1">1 Person</option>
+                                <option value="2" selected>2 Personen</option>
+                                <option value="3">3 Personen</option>
+                                <option value="4">4 Personen</option>
+                                <option value="5">5 Personen</option>
+                                <option value="6">6 Personen</option>
+                                <option value="7">7 Personen</option>
+                                <option value="8">8 Personen</option>
+                                <option value="9">Mehr als 8 Personen (individuelle Anfrage)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-gruppe">
+                            <label for="buchungUhrzeit">Ankunftszeit *</label>
+                            <select id="buchungUhrzeit">
+                                <option value="17:00">17:00 Uhr</option>
+                                <option value="17:30">17:30 Uhr</option>
+                                <option value="18:00">18:00 Uhr</option>
+                                <option value="18:30">18:30 Uhr</option>
+                                <option value="19:00" selected>19:00 Uhr</option>
+                                <option value="19:30">19:30 Uhr</option>
+                                <option value="20:00">20:00 Uhr</option>
+                                <option value="20:30">20:30 Uhr</option>
+                                <option value="21:00">21:00 Uhr</option>
+                                <option value="21:30">21:30 Uhr</option>
+                                <option value="22:00">22:00 Uhr</option>
+                            </select>
+                        </div>
+
+                        <div class="form-gruppe">
+                            <label>Bereich</label>
+                            <div class="buchung-bereich-gruppe" role="group" aria-label="Sitzbereich wählen">
+                                <button type="button" class="buchung-bereich-btn aktiv" id="bereichInnenBtn" data-bereich="innen">Innen</button>
+                                <button type="button" class="buchung-bereich-btn" id="bereichAussenBtn" data-bereich="aussen">Außen</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hinweis bei > 8 Personen -->
+                    <div class="buchung-hinweis-box" id="buchungGrossHinweis" role="status">
+                        <strong>Reservierungen für mehr als 8 Personen:</strong><br>
+                        Für größere Gruppen stellen wir gerne Tische individuell für euch zusammen. Bitte fragt dazu kurz über unser
+                        Veranstaltungsformular oder direkt telefonisch bei uns an!
+                        <div class="buchung-hinweis-aktionen">
+                            <a href="#veranstaltungen" class="btn btn-blau">Zum Anfrageformular</a>
+                            <a href="tel:+4922180132835" class="btn btn-outline-dunkel">Anrufen: 0221 80132835</a>
+                        </div>
+                    </div>
+
+                    <!-- Hinweis bei Ruhetag / Geschlossener Gesellschaft -->
+                    <div class="buchung-hinweis-box sperre" id="buchungSperrHinweis" role="status"></div>
+
+                    <!-- Interaktiver Tischplan + Buchungsformular -->
+                    <div class="tischplan-layout" id="buchungHauptBereich">
+                        <div class="tischplan-panel">
+                            <div class="tischplan-titelzeile">
+                                <strong id="tischplanBereichTitel">Tischplan · Innenbereich</strong>
+                                <div class="tischplan-legende">
+                                    <span><i class="tp-dot tp-dot-frei"></i> Frei</span>
+                                    <span><i class="tp-dot tp-dot-aktiv"></i> Ausgewählt</span>
+                                    <span><i class="tp-dot tp-dot-belegt"></i> Belegt</span>
+                                    <span><i class="tp-dot tp-dot-klein"></i> Zu klein</span>
+                                </div>
+                            </div>
+                            <div class="tischplan-canvas" id="tischplanCanvas" role="group" aria-label="Interaktiver Tischplan"></div>
+                            <p class="tischplan-fuss" id="tischplanFuss">
+                                Klick auf einen grünen Tisch im Plan. Die Uhrzeit hilft unserem Team bei der Planung – aktuell gibt es kein festes Zeitlimit am Tisch.
+                            </p>
+                        </div>
+
+                        <div class="buchung-form-panel">
+                            <div class="buchung-auswahl-badge" id="buchungAuswahlBadge">
+                                Bitte wähle links einen freien (grünen) Tisch aus.
                             </div>
 
-                            <p style="font-size: 0.92rem; color: var(--text-gedaempft);">
-                                <strong>Ab 9 Personen:</strong> Bitte nutzt unser <a href="#veranstaltungen" style="color: var(--blau); text-decoration: underline;">Anfrageformular</a> oder ruft uns direkt an.
+                            <form id="buchungForm" class="buchung-form-stack">
+                                <div class="form-gruppe">
+                                    <label for="buchungName">Dein Name *</label>
+                                    <input type="text" id="buchungName" maxlength="100" placeholder="Max Mustermann" required>
+                                </div>
+                                <div class="form-gruppe">
+                                    <label for="buchungTelefon">Telefonnummer *</label>
+                                    <input type="tel" id="buchungTelefon" maxlength="40" placeholder="z. B. 0170 1234567" required>
+                                </div>
+                                <div class="form-gruppe">
+                                    <label for="buchungEmail">E-Mail (optional)</label>
+                                    <input type="email" id="buchungEmail" maxlength="120" placeholder="name@beispiel.de">
+                                </div>
+                                <div class="form-gruppe">
+                                    <label for="buchungNotiz">Wunsch / Hinweis (optional)</label>
+                                    <input type="text" id="buchungNotiz" maxlength="300" placeholder="z. B. Kinderstuhl, Geburtstag ...">
+                                </div>
+                                <button type="submit" class="btn btn-gold" id="buchungSubmitBtn" disabled>Verbindlich reservieren</button>
+                            </form>
+
+                            <div class="buchung-fehler-box" id="buchungFehlerBox" role="alert"></div>
+                            <div class="buchung-erfolg-box" id="buchungErfolgBox" role="status"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kontakt-grid reveal">
+                    <!-- Karte 1: Tischreservierung Infos -->
+                    <div class="info-karte">
+                        <div>
+                            <h3>Telefonische Reservierung</h3>
+                            <p>
+                                <strong>Bis 8 Personen:</strong> Direkt oben im interaktiven Tischplan online buchbar
+                                – oder einfach kurz telefonisch.
+                            </p>
+
+                            <p style="font-size: 0.92rem; color: var(--text-gedaempft); margin-top: 12px;">
+                                <strong>Ab 9 Personen:</strong> Bitte nutzt unser <a href="#veranstaltungen" style="color: var(--blau); text-decoration: underline;">Anfrageformular</a> oder ruft uns direkt an, damit wir euch passende Tische zusammenstellen können.
                             </p>
                         </div>
 
@@ -3588,69 +4224,137 @@
                 </form>
             </div>
 
-            <!-- Ansicht 2: Termine anlegen, bearbeiten & löschen -->
+            <!-- Ansicht 2: Mitarbeiterterminal mit 3 Tabs (Kalender, Reservierungen, Einstellungen) -->
             <div id="teamEditorAnsicht" style="display: none;">
-                <p class="team-hinweis">
-                    Wähle einfach ein Datum und eine Schnellvorlage (oder trag eigene Infos ein) und klick auf „Termin speichern“.
-                </p>
-
-                <div class="team-presets" aria-label="Schnellvorlagen">
-                    <button type="button" class="team-preset-btn preset-rot" data-preset="geschlossen">Geschlossene Gesellschaft</button>
-                    <button type="button" class="team-preset-btn" data-preset="event">Besonderes Event</button>
-                    <button type="button" class="team-preset-btn" data-preset="offen">Geänderte Zeiten</button>
-                    <button type="button" class="team-preset-btn" data-preset="ruhe">Extra Ruhetag</button>
+                <div class="team-tabs" role="tablist" aria-label="Mitarbeiterterminal Bereiche">
+                    <button type="button" class="team-tab-btn aktiv" data-team-tab="kalender" role="tab" aria-selected="true">Kalender &amp; Events</button>
+                    <button type="button" class="team-tab-btn" data-team-tab="reservierungen" role="tab" aria-selected="false">Reservierungen (<span id="teamResZaehler">0</span>)</button>
+                    <button type="button" class="team-tab-btn" data-team-tab="einstellungen" role="tab" aria-selected="false">Einstellungen</button>
                 </div>
 
-                <form id="teamTerminForm">
-                    <div class="team-form-grid">
-                        <div class="form-gruppe">
-                            <label for="teamDatum">Datum *</label>
-                            <input type="date" id="teamDatum" required>
+                <!-- TAB 1: KLICKBARER KALENDER & CUSTOM TERMINE -->
+                <div class="team-tab-panel aktiv" id="teamTabKalender" role="tabpanel">
+                    <p class="team-hinweis">
+                        Klick links direkt auf einen Tag im Kalender, wähle eine Schnellvorlage (oder trag eigene Infos ein) und speichere.
+                    </p>
+
+                    <div class="team-kal-layout">
+                        <!-- Klickbarer Monatskalender wie auf der Website -->
+                        <div class="team-kal-mini" aria-label="Team-Kalender zur Tagesauswahl">
+                            <div class="kalender-kopf">
+                                <span class="kalender-monat" id="teamKalenderMonat">Dezember 2026</span>
+                                <div class="kalender-nav-gruppe">
+                                    <button type="button" class="kalender-heute-btn" id="teamKalenderHeute">Heute</button>
+                                    <button type="button" class="kalender-nav-btn" id="teamKalenderPrev" aria-label="Vorheriger Monat">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                                    </button>
+                                    <button type="button" class="kalender-nav-btn" id="teamKalenderNext" aria-label="Nächster Monat">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="kalender-wochentage" aria-hidden="true">
+                                <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+                            </div>
+                            <div class="kalender-tage" id="teamKalenderTage"></div>
+                            <div class="team-kal-gewaehlt" id="teamKalenderGewaehltInfo">Gewählter Tag: –</div>
                         </div>
 
-                        <div class="form-gruppe">
-                            <label for="teamTyp">Kategorie</label>
-                            <select id="teamTyp">
-                                <option value="geschlossen">Geschlossene Gesellschaft</option>
-                                <option value="event">Event / Special</option>
-                                <option value="offen">Geänderte Öffnungszeiten</option>
-                                <option value="snack">Snackkarte / Aktion</option>
-                                <option value="ruhe">Extra Ruhetag</option>
-                            </select>
-                        </div>
+                        <!-- Rechts: Schnellvorlagen & Formular für den angeklickten Tag -->
+                        <div>
+                            <div class="team-presets" aria-label="Schnellvorlagen">
+                                <button type="button" class="team-preset-btn preset-rot" data-preset="geschlossen">Geschlossene Gesellschaft</button>
+                                <button type="button" class="team-preset-btn" data-preset="event">Besonderes Event</button>
+                                <button type="button" class="team-preset-btn" data-preset="offen">Geänderte Zeiten</button>
+                                <button type="button" class="team-preset-btn" data-preset="ruhe">Extra Ruhetag</button>
+                            </div>
 
-                        <div class="form-gruppe">
-                            <label for="teamStatusLabel">Status-Badge</label>
-                            <input type="text" id="teamStatusLabel" maxlength="60" placeholder="z. B. Geschlossene Gesellschaft">
-                        </div>
+                            <form id="teamTerminForm">
+                                <div class="team-form-grid">
+                                    <div class="form-gruppe">
+                                        <label for="teamDatum">Datum *</label>
+                                        <input type="date" id="teamDatum" required>
+                                    </div>
 
-                        <div class="form-gruppe">
-                            <label for="teamTitel">Überschrift *</label>
-                            <input type="text" id="teamTitel" maxlength="120" placeholder="z. B. Geschlossene Gesellschaft" required>
-                        </div>
+                                    <div class="form-gruppe">
+                                        <label for="teamTyp">Kategorie</label>
+                                        <select id="teamTyp">
+                                            <option value="geschlossen">Geschlossene Gesellschaft</option>
+                                            <option value="event">Event / Special</option>
+                                            <option value="offen">Geänderte Öffnungszeiten</option>
+                                            <option value="snack">Snackkarte / Aktion</option>
+                                            <option value="ruhe">Extra Ruhetag</option>
+                                        </select>
+                                    </div>
 
-                        <div class="form-gruppe voll">
-                            <label for="teamZeiten">Zeiten / Kurzinfo</label>
-                            <input type="text" id="teamZeiten" maxlength="120" placeholder="z. B. Heute leider kein regulärer Betrieb">
-                        </div>
+                                    <div class="form-gruppe">
+                                        <label for="teamStatusLabel">Status-Badge</label>
+                                        <input type="text" id="teamStatusLabel" maxlength="60" placeholder="z. B. Geschlossene Gesellschaft">
+                                    </div>
 
-                        <div class="form-gruppe voll">
-                            <label for="teamBeschreibung">Hinweis für Gäste</label>
-                            <textarea id="teamBeschreibung" maxlength="500" placeholder="z. B. An diesem Tag feiern wir in geschlossener Gesellschaft. Ab dem nächsten Öffnungstag sind wir wieder wie gewohnt für euch da!"></textarea>
+                                    <div class="form-gruppe">
+                                        <label for="teamTitel">Überschrift *</label>
+                                        <input type="text" id="teamTitel" maxlength="120" placeholder="z. B. Geschlossene Gesellschaft" required>
+                                    </div>
+
+                                    <div class="form-gruppe voll">
+                                        <label for="teamZeiten">Zeiten / Kurzinfo</label>
+                                        <input type="text" id="teamZeiten" maxlength="120" placeholder="z. B. Heute leider kein regulärer Betrieb">
+                                    </div>
+
+                                    <div class="form-gruppe voll">
+                                        <label for="teamBeschreibung">Hinweis für Gäste</label>
+                                        <textarea id="teamBeschreibung" maxlength="500" placeholder="z. B. An diesem Tag feiern wir in geschlossener Gesellschaft. Ab dem nächsten Öffnungstag sind wir wieder wie gewohnt für euch da!"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="team-aktionen">
+                                    <button type="submit" class="btn btn-blau" id="teamSpeichernBtn">Termin speichern</button>
+                                    <button type="button" class="btn btn-outline-dunkel" id="teamAbmeldenBtn">Abmelden</button>
+                                </div>
+
+                                <div class="team-status" id="teamStatus" role="status"></div>
+                            </form>
                         </div>
                     </div>
 
-                    <div class="team-aktionen">
-                        <button type="submit" class="btn btn-blau" id="teamSpeichernBtn">Termin speichern</button>
-                        <button type="button" class="btn btn-outline-dunkel" id="teamAbmeldenBtn">Abmelden</button>
+                    <div class="team-eintraege-wrap">
+                        <h4>Aktuelle Sondereinträge</h4>
+                        <ul class="team-eintraege-liste" id="teamEintraegeListe"></ul>
                     </div>
+                </div>
 
-                    <div class="team-status" id="teamStatus" role="status"></div>
-                </form>
+                <!-- TAB 2: TISCHRESERVIERUNGEN VERWALTEN -->
+                <div class="team-tab-panel" id="teamTabReservierungen" role="tabpanel">
+                    <div class="team-res-kopf">
+                        <p class="team-hinweis" style="margin:0;">
+                            Übersicht aller gebuchten Tische inkl. Ankunftszeit, Bereich und Kontaktdaten.
+                        </p>
+                        <div class="team-res-filter">
+                            <input type="date" id="teamResDatumFilter" aria-label="Reservierungen nach Datum filtern">
+                            <button type="button" class="team-mini-btn" id="teamResAlleBtn">Alle anzeigen</button>
+                        </div>
+                    </div>
+                    <div class="team-status" id="teamResStatus" role="status" style="margin-bottom:12px;"></div>
+                    <div id="teamResListe"></div>
+                </div>
 
-                <div class="team-eintraege-wrap">
-                    <h4>Aktuelle Sondereinträge</h4>
-                    <ul class="team-eintraege-liste" id="teamEintraegeListe"></ul>
+                <!-- TAB 3: EINSTELLUNGEN (AUSSENBEREICH WINTERSCHALTER) -->
+                <div class="team-tab-panel" id="teamTabEinstellungen" role="tabpanel">
+                    <div class="team-toggle-card">
+                        <div>
+                            <h4>Außenbereich (Biergarten) für Reservierungen freigeben</h4>
+                            <p>
+                                Schalte den Biergarten in den Wintermonaten einfach aus – Gäste können dann automatisch
+                                nur noch Tische im Innenbereich reservieren. Im Frühling/Sommer mit einem Klick wieder aktivieren.
+                            </p>
+                        </div>
+                        <label class="team-switch" aria-label="Außenbereich für Reservierungen umschalten">
+                            <input type="checkbox" id="teamAussenToggle">
+                            <span class="team-switch-slider"></span>
+                        </label>
+                    </div>
+                    <div class="team-status" id="teamSettingsStatus" role="status"></div>
                 </div>
             </div>
         </div>
@@ -4911,7 +5615,12 @@
                         bearbBtn.className = 'team-mini-btn';
                         bearbBtn.textContent = 'Bearbeiten';
                         bearbBtn.addEventListener('click', () => {
-                            if (teamDatumInput) teamDatumInput.value = datum;
+                            const [j, m, t] = datum.split('-').map(Number);
+                            if (j && m && t && typeof waehleTeamKalenderTag === 'function') {
+                                waehleTeamKalenderTag(new Date(j, m - 1, t));
+                            } else if (teamDatumInput) {
+                                teamDatumInput.value = datum;
+                            }
                             if (teamTypInput) teamTypInput.value = e.typ || 'event';
                             if (teamStatusLabelInput) teamStatusLabelInput.value = e.statusLabel || '';
                             if (teamTitelInput) teamTitelInput.value = e.titel || '';
@@ -4936,6 +5645,8 @@
                                     datum
                                 });
                                 uebernehmeTermine(res.termine);
+                                if (typeof renderTeamKalender === 'function') renderTeamKalender();
+                                if (typeof aktualisiereBuchungsAnsicht === 'function') aktualisiereBuchungsAnsicht();
                                 zeigeTeamMeldung(
                                     teamStatusBox,
                                     'erfolg',
@@ -5027,6 +5738,8 @@
                                 teamDatumInput.value = datumKey(ausgewaehltesDatum);
                             }
                             uebernehmeTermine(res.termine);
+                            if (typeof ladeTeamReservierungen === 'function') ladeTeamReservierungen();
+                            if (typeof renderTeamKalender === 'function') renderTeamKalender();
                             zeigeTeamMeldung(teamStatusBox, '', '');
                         } catch (err) {
                             zeigeTeamMeldung(teamLoginFehler, 'fehler', err.message);
@@ -5084,9 +5797,14 @@
                                 ansichtJahr = j;
                                 ansichtMonat = m - 1;
                                 ausgewaehltesDatum = new Date(j, m - 1, t);
+                                teamKalJahr = j;
+                                teamKalMonat = m - 1;
+                                teamKalDatum = new Date(j, m - 1, t);
                             }
 
                             uebernehmeTermine(res.termine);
+                            if (typeof renderTeamKalender === 'function') renderTeamKalender();
+                            if (typeof aktualisiereBuchungsAnsicht === 'function') aktualisiereBuchungsAnsicht();
                             zeigeTeamMeldung(
                                 teamStatusBox,
                                 'erfolg',
@@ -5112,9 +5830,749 @@
                     });
                 }
 
+                /* ------------------------------------------------------------
+                   9B. KLICKBARER TEAM-KALENDER & TABS IM MITARBEITERTERMINAL
+                   ------------------------------------------------------------ */
+                const teamTabBtns = document.querySelectorAll('[data-team-tab]');
+                const teamTabPanels = {
+                    kalender: document.getElementById('teamTabKalender'),
+                    reservierungen: document.getElementById('teamTabReservierungen'),
+                    einstellungen: document.getElementById('teamTabEinstellungen')
+                };
+
+                teamTabBtns.forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const ziel = btn.dataset.teamTab;
+                        teamTabBtns.forEach(b => {
+                            const aktiv = b === btn;
+                            b.classList.toggle('aktiv', aktiv);
+                            b.setAttribute('aria-selected', String(aktiv));
+                        });
+                        Object.keys(teamTabPanels).forEach(key => {
+                            if (teamTabPanels[key]) {
+                                teamTabPanels[key].classList.toggle('aktiv', key === ziel);
+                            }
+                        });
+                        if (ziel === 'reservierungen' && teamPasswortAktiv) {
+                            ladeTeamReservierungen();
+                        }
+                    });
+                });
+
+                const teamKalMonatEl = document.getElementById('teamKalenderMonat');
+                const teamKalTageEl = document.getElementById('teamKalenderTage');
+                const teamKalPrevBtn = document.getElementById('teamKalenderPrev');
+                const teamKalNextBtn = document.getElementById('teamKalenderNext');
+                const teamKalHeuteBtn = document.getElementById('teamKalenderHeute');
+                const teamKalInfoEl = document.getElementById('teamKalenderGewaehltInfo');
+
+                let teamKalJahr = heuteDatum.getFullYear();
+                let teamKalMonat = heuteDatum.getMonth();
+                let teamKalDatum = new Date(heuteDatum);
+
+                function waehleTeamKalenderTag(d) {
+                    teamKalDatum = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+                    teamKalJahr = teamKalDatum.getFullYear();
+                    teamKalMonat = teamKalDatum.getMonth();
+                    const key = datumKey(teamKalDatum);
+
+                    if (teamDatumInput) teamDatumInput.value = key;
+                    const bestehend = kalenderSondertermine[key];
+                    if (bestehend) {
+                        if (teamTypInput) teamTypInput.value = bestehend.typ || 'event';
+                        if (teamStatusLabelInput) teamStatusLabelInput.value = bestehend.statusLabel || '';
+                        if (teamTitelInput) teamTitelInput.value = bestehend.titel || '';
+                        if (teamZeitenInput) teamZeitenInput.value = bestehend.zeiten || '';
+                        if (teamBeschreibungInput) teamBeschreibungInput.value = bestehend.beschreibung || '';
+                    } else {
+                        if (teamStatusLabelInput) teamStatusLabelInput.value = '';
+                        if (teamTitelInput) teamTitelInput.value = '';
+                        if (teamZeitenInput) teamZeitenInput.value = '';
+                        if (teamBeschreibungInput) teamBeschreibungInput.value = '';
+                    }
+                    zeigeTeamMeldung(teamStatusBox, '', '');
+                    renderTeamKalender();
+                }
+
+                function renderTeamKalender() {
+                    if (!teamKalMonatEl || !teamKalTageEl) return;
+                    teamKalMonatEl.textContent = `${monatsNamen[teamKalMonat]} ${teamKalJahr}`;
+                    teamKalTageEl.innerHTML = '';
+
+                    const ersterTag = new Date(teamKalJahr, teamKalMonat, 1);
+                    const startOffset = (ersterTag.getDay() + 6) % 7;
+                    const tageImMonat = new Date(teamKalJahr, teamKalMonat + 1, 0).getDate();
+
+                    for (let i = 0; i < startOffset; i++) {
+                        const leer = document.createElement('span');
+                        leer.className = 'kalender-tag leer';
+                        leer.setAttribute('aria-hidden', 'true');
+                        teamKalTageEl.appendChild(leer);
+                    }
+
+                    for (let tag = 1; tag <= tageImMonat; tag++) {
+                        const d = new Date(teamKalJahr, teamKalMonat, tag);
+                        const info = holeTagesInfo(d);
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'kalender-tag';
+                        btn.textContent = String(tag);
+                        btn.setAttribute('aria-label', `${tag}. ${monatsNamen[teamKalMonat]} ${teamKalJahr} auswählen`);
+
+                        if (info.typ === 'geschlossen') btn.classList.add('geschlossen');
+                        if (info.typ === 'ruhe') btn.classList.add('ruhetag');
+                        if (info.typ === 'event') btn.classList.add('hat-event');
+                        if (info.typ === 'snack') btn.classList.add('snacktag');
+                        if (istGleichTag(d, heuteDatum)) btn.classList.add('heute');
+                        if (istGleichTag(d, teamKalDatum)) btn.classList.add('ausgewaehlt');
+
+                        btn.addEventListener('click', () => waehleTeamKalenderTag(d));
+                        teamKalTageEl.appendChild(btn);
+                    }
+
+                    if (teamKalInfoEl) {
+                        const info = holeTagesInfo(teamKalDatum);
+                        const wt = wochentagsNamen[teamKalDatum.getDay()];
+                        teamKalInfoEl.innerHTML = `<strong>${escapeHtml(wt)}, ${escapeHtml(formatiereDeutschesDatum(datumKey(teamKalDatum)))}</strong><br>${escapeHtml(info.titel)}`;
+                    }
+                }
+
+                if (teamKalPrevBtn) {
+                    teamKalPrevBtn.addEventListener('click', () => {
+                        teamKalMonat--;
+                        if (teamKalMonat < 0) { teamKalMonat = 11; teamKalJahr--; }
+                        renderTeamKalender();
+                    });
+                }
+                if (teamKalNextBtn) {
+                    teamKalNextBtn.addEventListener('click', () => {
+                        teamKalMonat++;
+                        if (teamKalMonat > 11) { teamKalMonat = 0; teamKalJahr++; }
+                        renderTeamKalender();
+                    });
+                }
+                if (teamKalHeuteBtn) {
+                    teamKalHeuteBtn.addEventListener('click', () => waehleTeamKalenderTag(heuteDatum));
+                }
+                if (teamDatumInput) {
+                    teamDatumInput.addEventListener('change', () => {
+                        const [j, m, t] = teamDatumInput.value.split('-').map(Number);
+                        if (j && m && t) waehleTeamKalenderTag(new Date(j, m - 1, t));
+                    });
+                }
+
+                /* ------------------------------------------------------------
+                   9C. INTERAKTIVES TISCHBUCHUNGSSYSTEM (INNEN & AUSSEN)
+                   PHP: reservierungen.php | Lokal-Testmodus: localStorage
+                   ------------------------------------------------------------ */
+                const TISCHPLAENE = {
+                    innen: [
+                        // Exakt nach dem hochgeladenen Innenbereich-Tischplan (ca. 53 + 5 Thekenplätze)
+                        { id: 'innen-1',  nr: '1',  plaetze: 6, x: 2,  y: 41, w: 9,   h: 25 },
+                        { id: 'innen-2',  nr: '2',  plaetze: 5, x: 18, y: 4,  w: 9,   h: 22 },
+                        { id: 'innen-3',  nr: '3',  plaetze: 8, x: 33, y: 4,  w: 9,   h: 29 },
+                        { id: 'innen-4',  nr: '4',  plaetze: 5, x: 49, y: 5,  w: 9,   h: 25 },
+                        { id: 'innen-5',  nr: '5',  plaetze: 6, x: 75, y: 5,  w: 9,   h: 23 },
+                        { id: 'innen-6',  nr: '6',  plaetze: 5, x: 70, y: 34, w: 14,  h: 13 },
+                        { id: 'innen-7',  nr: '7',  plaetze: 5, x: 71, y: 51, w: 13,  h: 12 },
+                        { id: 'innen-8',  nr: '8',  plaetze: 4, x: 72, y: 67, w: 11,  h: 12 },
+                        { id: 'innen-9',  nr: '9',  plaetze: 4, x: 72, y: 83, w: 12,  h: 14 },
+                        { id: 'innen-10', nr: '10', plaetze: 2, x: 57, y: 84, w: 7,   h: 12 },
+                        { id: 'innen-11', nr: '11', plaetze: 3, x: 50, y: 44, w: 7,   h: 18 },
+                        { id: 'innen-16', nr: '16', plaetze: 1, x: 17, y: 65, w: 5.8, h: 12 },
+                        { id: 'innen-15', nr: '15', plaetze: 1, x: 24, y: 65, w: 5.8, h: 12 },
+                        { id: 'innen-14', nr: '14', plaetze: 1, x: 31, y: 65, w: 5.8, h: 12 },
+                        { id: 'innen-13', nr: '13', plaetze: 1, x: 38, y: 65, w: 5.8, h: 12 },
+                        { id: 'innen-12', nr: '12', plaetze: 1, x: 45, y: 65, w: 5.8, h: 12 }
+                    ],
+                    aussen: [
+                        // Biergarten / Außenbereich (~90 Sitzplätze; leicht an finalen Außenplan anpassbar)
+                        { id: 'aussen-A1',  nr: 'A1',  plaetze: 6, x: 4,  y: 8,  w: 13, h: 16 },
+                        { id: 'aussen-A2',  nr: 'A2',  plaetze: 6, x: 21, y: 8,  w: 13, h: 16 },
+                        { id: 'aussen-A3',  nr: 'A3',  plaetze: 8, x: 39, y: 8,  w: 17, h: 16 },
+                        { id: 'aussen-A4',  nr: 'A4',  plaetze: 8, x: 61, y: 8,  w: 17, h: 16 },
+                        { id: 'aussen-A5',  nr: 'A5',  plaetze: 6, x: 82, y: 8,  w: 14, h: 16 },
+                        { id: 'aussen-A6',  nr: 'A6',  plaetze: 6, x: 4,  y: 34, w: 13, h: 16 },
+                        { id: 'aussen-A7',  nr: 'A7',  plaetze: 4, x: 22, y: 34, w: 11, h: 15 },
+                        { id: 'aussen-A8',  nr: 'A8',  plaetze: 4, x: 38, y: 34, w: 11, h: 15 },
+                        { id: 'aussen-A9',  nr: 'A9',  plaetze: 4, x: 54, y: 34, w: 11, h: 15 },
+                        { id: 'aussen-A10', nr: 'A10', plaetze: 4, x: 70, y: 34, w: 11, h: 15 },
+                        { id: 'aussen-A11', nr: 'A11', plaetze: 6, x: 84, y: 34, w: 12, h: 16 },
+                        { id: 'aussen-A12', nr: 'A12', plaetze: 6, x: 6,  y: 62, w: 14, h: 16 },
+                        { id: 'aussen-A13', nr: 'A13', plaetze: 8, x: 25, y: 62, w: 18, h: 16 },
+                        { id: 'aussen-A14', nr: 'A14', plaetze: 6, x: 48, y: 62, w: 14, h: 16 },
+                        { id: 'aussen-A15', nr: 'A15', plaetze: 4, x: 67, y: 62, w: 11, h: 16 },
+                        { id: 'aussen-A16', nr: 'A16', plaetze: 4, x: 82, y: 62, w: 12, h: 16 }
+                    ]
+                };
+
+                const LOKAL_RES_KEY = 'herzblatt_reservierungen_lokal_v1';
+                const LOKAL_SETTINGS_KEY = 'herzblatt_einstellungen_lokal_v1';
+
+                const buchungDatumInput = document.getElementById('buchungDatum');
+                const buchungPersonenSelect = document.getElementById('buchungPersonen');
+                const buchungUhrzeitSelect = document.getElementById('buchungUhrzeit');
+                const bereichInnenBtn = document.getElementById('bereichInnenBtn');
+                const bereichAussenBtn = document.getElementById('bereichAussenBtn');
+                const buchungAussenBadge = document.getElementById('buchungAussenBadge');
+                const buchungGrossHinweis = document.getElementById('buchungGrossHinweis');
+                const buchungSperrHinweis = document.getElementById('buchungSperrHinweis');
+                const buchungHauptBereich = document.getElementById('buchungHauptBereich');
+                const tischplanBereichTitel = document.getElementById('tischplanBereichTitel');
+                const tischplanCanvas = document.getElementById('tischplanCanvas');
+                const buchungAuswahlBadge = document.getElementById('buchungAuswahlBadge');
+                const buchungForm = document.getElementById('buchungForm');
+                const buchungNameInput = document.getElementById('buchungName');
+                const buchungTelefonInput = document.getElementById('buchungTelefon');
+                const buchungEmailInput = document.getElementById('buchungEmail');
+                const buchungNotizInput = document.getElementById('buchungNotiz');
+                const buchungSubmitBtn = document.getElementById('buchungSubmitBtn');
+                const buchungFehlerBox = document.getElementById('buchungFehlerBox');
+                const buchungErfolgBox = document.getElementById('buchungErfolgBox');
+
+                const teamResZaehler = document.getElementById('teamResZaehler');
+                const teamResDatumFilter = document.getElementById('teamResDatumFilter');
+                const teamResAlleBtn = document.getElementById('teamResAlleBtn');
+                const teamResListe = document.getElementById('teamResListe');
+                const teamResStatus = document.getElementById('teamResStatus');
+                const teamAussenToggle = document.getElementById('teamAussenToggle');
+                const teamSettingsStatus = document.getElementById('teamSettingsStatus');
+
+                let buchungEinstellungen = { aussenAktiv: false };
+                let aktiverBereich = 'innen';
+                let belegteTischeFuerTag = [];
+                let ausgewaehlterTisch = null;
+                let teamReservierungen = [];
+
+                function findeNaechstenOffenenTag() {
+                    const d = new Date(heuteDatum);
+                    for (let i = 0; i < 14; i++) {
+                        const info = holeTagesInfo(d);
+                        if (info.typ !== 'ruhe' && info.typ !== 'geschlossen') {
+                            return datumKey(d);
+                        }
+                        d.setDate(d.getDate() + 1);
+                    }
+                    return datumKey(heuteDatum);
+                }
+
+                function ladeLokaleReservierungen() {
+                    try {
+                        const raw = localStorage.getItem(LOKAL_RES_KEY);
+                        const parsed = raw ? JSON.parse(raw) : [];
+                        return Array.isArray(parsed) ? parsed : [];
+                    } catch (e) {
+                        return [];
+                    }
+                }
+
+                function speichereLokaleReservierungen(liste) {
+                    try { localStorage.setItem(LOKAL_RES_KEY, JSON.stringify(liste)); } catch (e) {}
+                }
+
+                function ladeLokaleEinstellungen() {
+                    try {
+                        const raw = localStorage.getItem(LOKAL_SETTINGS_KEY);
+                        const parsed = raw ? JSON.parse(raw) : { aussenAktiv: false };
+                        return { aussenAktiv: !!(parsed && parsed.aussenAktiv) };
+                    } catch (e) {
+                        return { aussenAktiv: false };
+                    }
+                }
+
+                function speichereLokaleEinstellungen(obj) {
+                    try { localStorage.setItem(LOKAL_SETTINGS_KEY, JSON.stringify(obj)); } catch (e) {}
+                }
+
+                function findeTischById(tischId) {
+                    const alle = [...TISCHPLAENE.innen, ...TISCHPLAENE.aussen];
+                    return alle.find(t => t.id === tischId) || null;
+                }
+
+                function verarbeiteLokalReservierung(payload) {
+                    const settings = ladeLokaleEinstellungen();
+                    const alle = ladeLokaleReservierungen();
+
+                    if (payload.action === 'book') {
+                        const tisch = findeTischById(payload.tischId);
+                        if (!tisch) throw new Error('Bitte wähle einen verfügbaren Tisch aus.');
+                        const bereich = payload.tischId.startsWith('aussen-') ? 'aussen' : 'innen';
+                        if (bereich === 'aussen' && !settings.aussenAktiv) {
+                            throw new Error('Der Außenbereich ist aktuell (Winterpause) nicht freigegeben.');
+                        }
+                        if (payload.personen > 8) {
+                            throw new Error('Für mehr als 8 Personen bitte individuell anfragen.');
+                        }
+                        if (alle.some(r => r.datum === payload.datum && r.tischId === payload.tischId)) {
+                            throw new Error('Dieser Tisch ist an diesem Tag bereits reserviert.');
+                        }
+                        const buchung = {
+                            id: 'HB-' + payload.datum.replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+                            datum: payload.datum,
+                            uhrzeit: payload.uhrzeit,
+                            dauerMinuten: null,
+                            bereich,
+                            tischId: payload.tischId,
+                            tischNummer: tisch.nr,
+                            personen: payload.personen,
+                            name: payload.name,
+                            telefon: payload.telefon,
+                            email: payload.email || '',
+                            notiz: payload.notiz || '',
+                            erstelltAm: new Date().toISOString()
+                        };
+                        alle.push(buchung);
+                        alle.sort((a, b) => (a.datum + ' ' + a.uhrzeit).localeCompare(b.datum + ' ' + b.uhrzeit));
+                        speichereLokaleReservierungen(alle);
+                        return { ok: true, buchung };
+                    }
+
+                    if ((payload.passwort || '') !== LOKAL_TEST_PASSWORT) {
+                        throw new Error('Das Passwort stimmt leider nicht.');
+                    }
+                    if (payload.action === 'list') {
+                        return { ok: true, reservierungen: alle, einstellungen: settings };
+                    }
+                    if (payload.action === 'delete') {
+                        const neu = alle.filter(r => r.id !== payload.id);
+                        speichereLokaleReservierungen(neu);
+                        return { ok: true, reservierungen: neu, einstellungen: settings };
+                    }
+                    if (payload.action === 'settings') {
+                        const neuSettings = { aussenAktiv: !!payload.aussenAktiv };
+                        speichereLokaleEinstellungen(neuSettings);
+                        return { ok: true, einstellungen: neuSettings };
+                    }
+                    throw new Error('Unbekannte Aktion.');
+                }
+
+                async function sendeReservierungsAnfrage(payload) {
+                    if (nutztLokalTestmodus && istLokaleVorschau) {
+                        return verarbeiteLokalReservierung(payload);
+                    }
+                    let res;
+                    let text;
+                    try {
+                        res = await fetch('reservierungen.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        text = await res.text();
+                    } catch (err) {
+                        if (istLokaleVorschau) {
+                            nutztLokalTestmodus = true;
+                            aktualisiereLokalHinweis();
+                            return verarbeiteLokalReservierung(payload);
+                        }
+                        throw new Error('Verbindung zum Reservierungs-Server fehlgeschlagen.');
+                    }
+
+                    let json;
+                    try {
+                        json = JSON.parse(text);
+                    } catch (err) {
+                        if (istLokaleVorschau) {
+                            nutztLokalTestmodus = true;
+                            aktualisiereLokalHinweis();
+                            return verarbeiteLokalReservierung(payload);
+                        }
+                        throw new Error('PHP ist auf dieser Vorschau nicht aktiv.');
+                    }
+
+                    if (!res.ok || !json.ok) {
+                        throw new Error(json.fehler || 'Reservierung konnte nicht gespeichert werden.');
+                    }
+                    return json;
+                }
+
+                async function ladeVerfuegbarkeit(datum) {
+                    if (!nutztLokalTestmodus && window.location.protocol !== 'file:') {
+                        try {
+                            const res = await fetch(`reservierungen.php?datum=${encodeURIComponent(datum)}&_=${Date.now()}`, { cache: 'no-store' });
+                            const text = await res.text();
+                            const json = JSON.parse(text);
+                            if (res.ok && json && json.ok) {
+                                buchungEinstellungen = json.einstellungen || { aussenAktiv: false };
+                                belegteTischeFuerTag = Array.isArray(json.belegteTische) ? json.belegteTische : [];
+                                return;
+                            }
+                        } catch (e) {
+                            // Fallback auf Lokal-Testmodus
+                        }
+                    }
+
+                    if (istLokaleVorschau) {
+                        nutztLokalTestmodus = true;
+                        buchungEinstellungen = ladeLokaleEinstellungen();
+                        belegteTischeFuerTag = ladeLokaleReservierungen()
+                            .filter(r => r.datum === datum)
+                            .map(r => r.tischId);
+                    }
+                }
+
+                function aktualisiereBereichButtons() {
+                    const aussenAn = !!buchungEinstellungen.aussenAktiv;
+                    if (teamAussenToggle) teamAussenToggle.checked = aussenAn;
+
+                    if (bereichAussenBtn) {
+                        bereichAussenBtn.disabled = !aussenAn;
+                        bereichAussenBtn.textContent = aussenAn ? 'Außen (Biergarten)' : 'Außen (Winterpause)';
+                    }
+                    if (!aussenAn && aktiverBereich === 'aussen') {
+                        aktiverBereich = 'innen';
+                    }
+                    if (bereichInnenBtn) bereichInnenBtn.classList.toggle('aktiv', aktiverBereich === 'innen');
+                    if (bereichAussenBtn) bereichAussenBtn.classList.toggle('aktiv', aktiverBereich === 'aussen');
+
+                    if (buchungAussenBadge) {
+                        buchungAussenBadge.textContent = aussenAn
+                            ? 'Innen- & Außenbereich buchbar'
+                            : 'Wintermodus: nur Innenbereich';
+                    }
+                }
+
+                function aktualisiereAuswahlAnzeige() {
+                    if (!buchungAuswahlBadge || !buchungSubmitBtn) return;
+                    if (!ausgewaehlterTisch) {
+                        buchungAuswahlBadge.innerHTML = 'Bitte wähle links einen freien (grünen) Tisch aus.';
+                        buchungSubmitBtn.disabled = true;
+                        return;
+                    }
+                    const datum = buchungDatumInput ? buchungDatumInput.value : '';
+                    const uhr = buchungUhrzeitSelect ? buchungUhrzeitSelect.value : '19:00';
+                    const pers = buchungPersonenSelect ? Number(buchungPersonenSelect.value) : 2;
+                    const bereichName = aktiverBereich === 'aussen' ? 'Außenbereich (Biergarten)' : 'Innenbereich';
+                    buchungAuswahlBadge.innerHTML = `
+                        <strong>Gewählt:</strong> Tisch ${escapeHtml(ausgewaehlterTisch.nr)} (${ausgewaehlterTisch.plaetze} Plätze · ${bereichName})<br>
+                        <span>${escapeHtml(formatiereDeutschesDatum(datum))} ab ${escapeHtml(uhr)} Uhr · ${pers} ${pers === 1 ? 'Person' : 'Personen'}</span>
+                    `;
+                    buchungSubmitBtn.disabled = false;
+                }
+
+                function renderTischplan() {
+                    if (!tischplanCanvas) return;
+                    const personen = buchungPersonenSelect ? Number(buchungPersonenSelect.value) : 2;
+                    const tische = TISCHPLAENE[aktiverBereich] || [];
+
+                    if (tischplanBereichTitel) {
+                        tischplanBereichTitel.textContent = aktiverBereich === 'aussen'
+                            ? 'Tischplan · Außenbereich (Biergarten)'
+                            : 'Tischplan · Innenbereich';
+                    }
+
+                    tischplanCanvas.innerHTML = '';
+
+                    if (ausgewaehlterTisch) {
+                        const nochGueltig = tische.some(t =>
+                            t.id === ausgewaehlterTisch.id
+                            && t.plaetze >= personen
+                            && !belegteTischeFuerTag.includes(t.id)
+                        );
+                        if (!nochGueltig) ausgewaehlterTisch = null;
+                    }
+
+                    tische.forEach((t) => {
+                        const istBelegt = belegteTischeFuerTag.includes(t.id);
+                        const istZuKlein = t.plaetze < personen;
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'tisch-btn';
+                        btn.style.left = `${t.x}%`;
+                        btn.style.top = `${t.y}%`;
+                        btn.style.width = `${t.w}%`;
+                        btn.style.height = `${t.h}%`;
+                        btn.dataset.tischId = t.id;
+                        btn.innerHTML = `<span class="tisch-nr">${escapeHtml(t.nr)}</span><span class="tisch-plaetze">${t.plaetze} Pl.</span>`;
+
+                        if (istBelegt) {
+                            btn.classList.add('belegt');
+                            btn.disabled = true;
+                            btn.title = `Tisch ${t.nr} (${t.plaetze} Plätze) – bereits belegt`;
+                        } else if (istZuKlein) {
+                            btn.classList.add('zu-klein');
+                            btn.disabled = true;
+                            btn.title = `Tisch ${t.nr} (${t.plaetze} Plätze) – zu klein für ${personen} Personen`;
+                        } else {
+                            btn.classList.add('verfuegbar');
+                            if (ausgewaehlterTisch && ausgewaehlterTisch.id === t.id) {
+                                btn.classList.add('ausgewaehlt');
+                            }
+                            btn.title = `Tisch ${t.nr} (${t.plaetze} Plätze) auswählen`;
+                            btn.addEventListener('click', () => {
+                                ausgewaehlterTisch = t;
+                                renderTischplan();
+                                aktualisiereAuswahlAnzeige();
+                            });
+                        }
+
+                        tischplanCanvas.appendChild(btn);
+                    });
+
+                    aktualisiereAuswahlAnzeige();
+                }
+
+                async function aktualisiereBuchungsAnsicht() {
+                    if (!buchungDatumInput) return;
+                    const datum = buchungDatumInput.value || findeNaechstenOffenenTag();
+                    const personen = buchungPersonenSelect ? Number(buchungPersonenSelect.value) : 2;
+
+                    if (buchungFehlerBox) buchungFehlerBox.classList.remove('sichtbar');
+
+                    // 1. Prüfung: Mehr als 8 Personen -> individueller Hinweis
+                    if (personen > 8) {
+                        if (buchungGrossHinweis) buchungGrossHinweis.classList.add('sichtbar');
+                        if (buchungSperrHinweis) buchungSperrHinweis.classList.remove('sichtbar');
+                        if (buchungHauptBereich) buchungHauptBereich.style.display = 'none';
+                        return;
+                    }
+                    if (buchungGrossHinweis) buchungGrossHinweis.classList.remove('sichtbar');
+
+                    // 2. Prüfung: Ruhetag oder Geschlossene Gesellschaft aus dem Kalender
+                    const [j, m, t] = datum.split('-').map(Number);
+                    if (j && m && t) {
+                        const info = holeTagesInfo(new Date(j, m - 1, t));
+                        if (info.typ === 'geschlossen' || info.typ === 'ruhe') {
+                            if (buchungSperrHinweis) {
+                                buchungSperrHinweis.innerHTML = `<strong>${escapeHtml(info.titel)} (${escapeHtml(formatiereDeutschesDatum(datum))}):</strong><br>${escapeHtml(info.beschreibung)}`;
+                                buchungSperrHinweis.classList.add('sichtbar');
+                            }
+                            if (buchungHauptBereich) buchungHauptBereich.style.display = 'none';
+                            return;
+                        }
+                    }
+                    if (buchungSperrHinweis) buchungSperrHinweis.classList.remove('sichtbar');
+                    if (buchungHauptBereich) buchungHauptBereich.style.display = 'grid';
+
+                    await ladeVerfuegbarkeit(datum);
+                    aktualisiereBereichButtons();
+                    renderTischplan();
+                }
+
+                if (buchungDatumInput) {
+                    const heuteIso = datumKey(heuteDatum);
+                    buchungDatumInput.min = heuteIso;
+                    buchungDatumInput.value = findeNaechstenOffenenTag();
+                    buchungDatumInput.addEventListener('change', () => {
+                        ausgewaehlterTisch = null;
+                        if (buchungErfolgBox) buchungErfolgBox.classList.remove('sichtbar');
+                        aktualisiereBuchungsAnsicht();
+                    });
+                }
+
+                if (buchungPersonenSelect) {
+                    buchungPersonenSelect.addEventListener('change', () => {
+                        if (buchungErfolgBox) buchungErfolgBox.classList.remove('sichtbar');
+                        aktualisiereBuchungsAnsicht();
+                    });
+                }
+
+                if (buchungUhrzeitSelect) {
+                    buchungUhrzeitSelect.addEventListener('change', aktualisiereAuswahlAnzeige);
+                }
+
+                if (bereichInnenBtn) {
+                    bereichInnenBtn.addEventListener('click', () => {
+                        aktiverBereich = 'innen';
+                        ausgewaehlterTisch = null;
+                        aktualisiereBereichButtons();
+                        renderTischplan();
+                    });
+                }
+
+                if (bereichAussenBtn) {
+                    bereichAussenBtn.addEventListener('click', () => {
+                        if (!buchungEinstellungen.aussenAktiv) return;
+                        aktiverBereich = 'aussen';
+                        ausgewaehlterTisch = null;
+                        aktualisiereBereichButtons();
+                        renderTischplan();
+                    });
+                }
+
+                if (buchungForm) {
+                    buchungForm.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        if (!ausgewaehlterTisch) return;
+                        if (buchungFehlerBox) buchungFehlerBox.classList.remove('sichtbar');
+                        if (buchungErfolgBox) buchungErfolgBox.classList.remove('sichtbar');
+
+                        const datum = buchungDatumInput ? buchungDatumInput.value : '';
+                        const uhrzeit = buchungUhrzeitSelect ? buchungUhrzeitSelect.value : '19:00';
+                        const personen = buchungPersonenSelect ? Number(buchungPersonenSelect.value) : 2;
+                        const name = buchungNameInput ? buchungNameInput.value.trim() : '';
+                        const telefon = buchungTelefonInput ? buchungTelefonInput.value.trim() : '';
+                        const email = buchungEmailInput ? buchungEmailInput.value.trim() : '';
+                        const notiz = buchungNotizInput ? buchungNotizInput.value.trim() : '';
+
+                        if (!name || !telefon) {
+                            if (buchungFehlerBox) {
+                                buchungFehlerBox.textContent = 'Bitte gib deinen Namen und deine Telefonnummer an.';
+                                buchungFehlerBox.classList.add('sichtbar');
+                            }
+                            return;
+                        }
+
+                        if (buchungSubmitBtn) buchungSubmitBtn.disabled = true;
+                        try {
+                            const res = await sendeReservierungsAnfrage({
+                                action: 'book',
+                                datum,
+                                uhrzeit,
+                                personen,
+                                tischId: ausgewaehlterTisch.id,
+                                name,
+                                telefon,
+                                email,
+                                notiz
+                            });
+                            const b = res.buchung;
+                            const bereichLabel = b.bereich === 'aussen' ? 'Außenbereich' : 'Innenbereich';
+                            if (buchungErfolgBox) {
+                                buchungErfolgBox.innerHTML = `
+                                    <strong>Vielen Dank, ${escapeHtml(name)}! Dein Tisch ist reserviert.</strong><br>
+                                    Tisch ${escapeHtml(b.tischNummer)} (${bereichLabel}) am <strong>${escapeHtml(formatiereDeutschesDatum(b.datum))}</strong> ab <strong>${escapeHtml(b.uhrzeit)} Uhr</strong> für ${b.personen} ${b.personen === 1 ? 'Person' : 'Personen'}.<br>
+                                    <span>Buchungscode: <strong>${escapeHtml(b.id)}</strong></span>
+                                `;
+                                buchungErfolgBox.classList.add('sichtbar');
+                            }
+                            buchungForm.reset();
+                            ausgewaehlterTisch = null;
+                            await aktualisiereBuchungsAnsicht();
+                        } catch (err) {
+                            if (buchungFehlerBox) {
+                                buchungFehlerBox.textContent = err.message;
+                                buchungFehlerBox.classList.add('sichtbar');
+                            }
+                            if (buchungSubmitBtn) buchungSubmitBtn.disabled = false;
+                        }
+                    });
+                }
+
+                /* ------------------------------------------------------------
+                   9D. TEAM-RESERVIERUNGEN & WINTER-SCHALTER (AUSSENBEREICH)
+                   ------------------------------------------------------------ */
+                function renderTeamReservierungen() {
+                    if (!teamResListe) return;
+                    const filterDatum = teamResDatumFilter ? teamResDatumFilter.value.trim() : '';
+                    const gefiltert = filterDatum
+                        ? teamReservierungen.filter(r => r.datum === filterDatum)
+                        : teamReservierungen;
+
+                    if (teamResZaehler) teamResZaehler.textContent = String(teamReservierungen.length);
+                    teamResListe.innerHTML = '';
+
+                    if (gefiltert.length === 0) {
+                        teamResListe.innerHTML = '<p style="font-size:0.86rem; color:var(--text-gedaempft); font-style:italic;">Aktuell liegen keine Tischreservierungen für diese Auswahl vor.</p>';
+                        return;
+                    }
+
+                    gefiltert.forEach((r) => {
+                        const card = document.createElement('div');
+                        card.className = 'team-res-karte';
+                        const bereichText = r.bereich === 'aussen' ? 'Außen (Biergarten)' : 'Innen';
+                        card.innerHTML = `
+                            <div class="team-res-meta">
+                                <strong>${escapeHtml(formatiereDeutschesDatum(r.datum))} · ab ${escapeHtml(r.uhrzeit)} Uhr · Tisch ${escapeHtml(r.tischNummer)} (${bereichText})</strong>
+                                <span>${escapeHtml(r.name)} · ${r.personen} ${r.personen === 1 ? 'Person' : 'Personen'} · Tel: ${escapeHtml(r.telefon)}${r.email ? ' · ' + escapeHtml(r.email) : ''}</span>
+                                ${r.notiz ? `<span>Hinweis: ${escapeHtml(r.notiz)}</span>` : ''}
+                            </div>
+                        `;
+
+                        const stornoBtn = document.createElement('button');
+                        stornoBtn.type = 'button';
+                        stornoBtn.className = 'team-mini-btn loeschen';
+                        stornoBtn.textContent = 'Stornieren';
+                        stornoBtn.addEventListener('click', async () => {
+                            if (!teamPasswortAktiv) return;
+                            stornoBtn.disabled = true;
+                            try {
+                                const res = await sendeReservierungsAnfrage({
+                                    action: 'delete',
+                                    passwort: teamPasswortAktiv,
+                                    id: r.id
+                                });
+                                teamReservierungen = Array.isArray(res.reservierungen) ? res.reservierungen : [];
+                                renderTeamReservierungen();
+                                aktualisiereBuchungsAnsicht();
+                                zeigeTeamMeldung(teamResStatus, 'erfolg', `Reservierung für ${r.name} (Tisch ${r.tischNummer}) wurde storniert.`);
+                            } catch (err) {
+                                zeigeTeamMeldung(teamResStatus, 'fehler', err.message);
+                            } finally {
+                                stornoBtn.disabled = false;
+                            }
+                        });
+
+                        card.appendChild(stornoBtn);
+                        teamResListe.appendChild(card);
+                    });
+                }
+
+                async function ladeTeamReservierungen() {
+                    if (!teamPasswortAktiv) return;
+                    try {
+                        const res = await sendeReservierungsAnfrage({
+                            action: 'list',
+                            passwort: teamPasswortAktiv
+                        });
+                        teamReservierungen = Array.isArray(res.reservierungen) ? res.reservierungen : [];
+                        if (res.einstellungen) {
+                            buchungEinstellungen = res.einstellungen;
+                            aktualisiereBereichButtons();
+                        }
+                        renderTeamReservierungen();
+                    } catch (err) {
+                        zeigeTeamMeldung(teamResStatus, 'fehler', err.message);
+                    }
+                }
+
+                if (teamResDatumFilter) {
+                    teamResDatumFilter.addEventListener('change', renderTeamReservierungen);
+                }
+                if (teamResAlleBtn) {
+                    teamResAlleBtn.addEventListener('click', () => {
+                        if (teamResDatumFilter) teamResDatumFilter.value = '';
+                        renderTeamReservierungen();
+                    });
+                }
+
+                if (teamAussenToggle) {
+                    teamAussenToggle.addEventListener('change', async () => {
+                        if (!teamPasswortAktiv) return;
+                        const neuerWert = teamAussenToggle.checked;
+                        teamAussenToggle.disabled = true;
+                        try {
+                            const res = await sendeReservierungsAnfrage({
+                                action: 'settings',
+                                passwort: teamPasswortAktiv,
+                                aussenAktiv: neuerWert
+                            });
+                            buchungEinstellungen = res.einstellungen || { aussenAktiv: neuerWert };
+                            aktualisiereBereichButtons();
+                            aktualisiereBuchungsAnsicht();
+                            zeigeTeamMeldung(
+                                teamSettingsStatus,
+                                'erfolg',
+                                neuerWert
+                                    ? 'Außenbereich (Biergarten) ist ab sofort für Reservierungen freigeschaltet.'
+                                    : 'Außenbereich ist deaktiviert (Winterpause) – Gäste sehen nur den Innenbereich.'
+                            );
+                        } catch (err) {
+                            teamAussenToggle.checked = !neuerWert;
+                            zeigeTeamMeldung(teamSettingsStatus, 'fehler', err.message);
+                        } finally {
+                            teamAussenToggle.disabled = false;
+                        }
+                    });
+                }
+
                 renderKalender();
                 renderKalenderDetail(ausgewaehltesDatum);
-                ladeSondertermine();
+                renderTeamKalender();
+                ladeSondertermine().then(() => {
+                    renderTeamKalender();
+                    aktualisiereBuchungsAnsicht();
+                });
             }
 
             /* ----------------------------------------------------------------

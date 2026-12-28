@@ -13,13 +13,13 @@ declare(strict_types=1);
  */
 
 // =============================================================================
-// 1. KONFIGURATION – Passwort bitte vor dem Live-Gang auf Strato anpassen!
+// 1. KONFIGURATION – Passwort zentral in team-config.php anpassen!
 // =============================================================================
 $TEAM_PASSWORT = 'Herzblatt2026!';
-
-// Optional: statt Klartext kann hier auch ein password_hash()-String stehen:
-// $TEAM_PASSWORT_HASH = '';
 $TEAM_PASSWORT_HASH = '';
+if (file_exists(__DIR__ . '/team-config.php')) {
+    require_once __DIR__ . '/team-config.php';
+}
 
 $DATEI_PFAD = __DIR__ . '/termine.json';
 
